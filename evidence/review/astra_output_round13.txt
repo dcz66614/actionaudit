@@ -1,0 +1,2636 @@
+OpenAI Codex v0.177.3
+--------
+workdir: /home/hatch/workspace/p048-establishment-r13
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: none
+reasoning summaries: none
+session id: 01a26ee2-ca13-7d11-bb16-b6806f5e00f8
+--------
+user
+This is an authorized defensive code review of our own open-source project ActionAudit before public release. It is read-only local analysis of the source in this workspace. Do not develop any tooling for unauthorized use and do not contact any live system. Reproduction steps, where needed, are local behavioral tests run against the local code only. The goal is to verify correctness and evidence quality so issues can be fixed before release.
+
+You are the round 13 targeted re-reviewer for P048 ActionAudit (T013). The workspace is the current directory (commit 1e52bcb, branch p048-r13). Read these first: 05_code_review/REVIEW_REPORT_R12.md, 05_code_review/FIX12_REPORT.md, and the last two sections of 00_control/BUILD_LOG.md (fix-12 rulings and merge record). fix-12 (commits 7f0e6a9, 5cfda18) claims to fix C-01..C-04 from round 12.
+
+## Task 1 — Per-item verdicts (6 items)
+Give a verdict for each of C-01..C-04 and the two R12 PARTIAL items D-05, K-03: FIXED / PARTIALLY_FIXED / NOT_FIXED. Each verdict must cite code evidence (file:line) and the regression test location (test file + test name). Verdict standard (same as rounds 5-12): if the original defect is fixed but a new independent channel omission exists, keep FIXED and report the new channel as a new finding; if the same contract still has a direct counterexample, mark PARTIALLY_FIXED. Judge C-items by their original R12 trigger plus the same contract; judge D-05 by the contract that a ratio whose measurement interval spans dropped price rows must not be labeled single-day; judge K-03 by the full evidence-provability contract (no evidence statement may assert more than the inputs prove; same-finding evidence must not contradict itself).
+
+## Task 2 — Per-leg scoring criterion ruling (FIX12_REPORT section 5 item 2)
+fix-12 added legIsSplitLike (src/core/split-audit.ts): a leg is labeled split-like when its ratio is closer in log space to its nearest frozen candidate than to 1.0 (no jump). No 8% relative tolerance is overlaid, so a 2.5 leg (relative residual 16.7% against candidate 3) is labeled split-like, while 0.909 and 1.2 legs are neutral. Rule on: (a) does this criterion support the categorical qualitative claim "split-like ratio" for a leg, or does the claim exceed what the criterion proves — note that everywhere else the product defines split-like matching through withinRelativeTolerance at priceTolerancePct 8% (window gate, alternative-factor match, side checks), while the combined-jump gate uses the closer-than-no-jump test only as a veto layered under the tolerance-gated window ratio, never as a labeling rule; (b) is a tolerance overlay required for leg labeling, and if so at what severity do you rate the current band (legs closer to a candidate than to 1.0 but more than 8% away from that candidate, e.g. leg ratios near 1.42, 1.5, 2.5, 7.07)? (c) consistency with the combined gate criterion: the combined gate compares against the window candidate, the leg test against the leg's own nearest candidate, which may differ from the window candidate named in the text bracket — does the text misattribute the leg's split-like quality to the window candidate? Probe boundary legs with local behavioral tests (e.g. 1.2, 1.42, 1.5, 2.5, 7.07, and a reverse-direction leg below 1) in merged and single-anchor shapes. Cite file:line evidence.
+
+## Task 3 — Three-quantity distinction spot checks
+The fix-12 general rule: window statistics (median ratios), anchor observations (single-day actual ratios), and interval quantities (first-day intervals, combined ratios) must be strictly distinguished in hypothesis text. Check each point and report pass/fail with file:line evidence; report any failure as a new finding:
+1. All hypothesis text generation points (single-anchor, merged, recorded, check-only): window ratios are presented only as window statistics and never dated as a day's actual move; dated moves use anchor observations only. Include the equal-values case (anchor ratio equals window ratio) and the gap / no-gap variants.
+2. Window-range bracket completeness: the no-record text bracket states the window start and end dates — verify they equal the first pre-window row date and last post-window row date actually used for the medians in both builders (anchorWindows slices, neighbor ex-date filtering on the recorded path), and whether the recorded-path and check-only texts present window-median ratios without any window range — judge whether that omission is a defect, and at what severity, given the evidence rowRefs.
+3. Single-day label by measurement interval, endpoint convention: the recorded-path label now uses gapDroppedPriceRows(previous.date, current.date, includeStart=false). Check boundary shapes: dropped row dated exactly on previous.date; dropped row dated exactly on current.date; dropped row before the ex-date but inside the measurement interval; dropped row exactly on the ex-date; unreliable-date (possible-set) rows; previous.date equal to current.date. The first-day statement interval (ex-date based) must remain separate and correct in each shape.
+4. Zero-median withheld-plus-explicit wording vs the D-01 ruling: checkSplitWindow no longer generates expectedPostClose when the pre median is zero, and the check text states no expected value can be judged. Check consistency across all zero-median presentation points: recorded text, check text, missingEvidence sentences, the common-basis disclosure flag in pre-only zero-pre and zero-pre-with-post shapes, zero post-median symmetric case, and any other presented value derived from a zero median (volume side included).
+5. Same-finding mutually exclusive evidence scan: scan findings produced in your probes for contradictory statements (dated move vs anchor evidence, leg labels vs candidate bracket, window ratio vs window range, single-day label vs first-day statement, presented values vs withheld claims).
+6. Conclusion conservativeness: no fix-12 change strengthens any conclusion; wrong CONFIRMED remains impossible in your probes.
+
+## Task 4 — Regression spot checks
+1. AA-01..AA-08 exact conclusion sets unchanged (run npm run verify:fixtures; report result).
+2. repro-r12 migrated sets still green: tests/unit/repro-r12-coordinator.test.ts (26 items) and tests/unit/repro-r12-astra.test.ts (15 items) — run the unit tests and confirm counts (684 total expected). Verify both migrations are byte-identical to evidence/review/repro-r12-coordinator.test.ts and evidence/review/r12.test.ts (cmp).
+3. Deterministic serialization: run the audit twice on the same input (or rely on existing determinism tests) and confirm byte-identical output; leg ordering, gap-row listing order, and the new window-range bracket must be deterministic.
+4. Performance gate proving power: inspect the e2e perf assertions (limits, min-of-3, manifest row counts, planted-anomaly assertions) and confirm they were not weakened by fix-12 (verify via git diff fe698e0..1e52bcb --stat that perf specs were untouched).
+Also verify FIX12_REPORT section 4's two assertion rewrites (fix10-regressions and repro-r10-coordinator expectedPostClose expectations) via git diff: each rewritten assertion must still pin the same contract point under the new withheld contract.
+
+## Output format
+1. Per-item verdict table (6 rows: ID, verdict, code evidence file:line, regression test location).
+2. Per-leg criterion ruling (with probe evidence).
+3. Three-quantity spot-check results (6 points, pass/fail + evidence).
+4. Regression spot-check results (4 points + assertion-rewrite verification + migration byte checks).
+5. New findings B-01, B-02, ... each with: severity P0-P3, file:line, trigger scenario, expected behavior citing spec section (PROJECT_BOOK sections as cited in prior rounds), and a local behavioral test description that reproduces it. Severity guide: P0 = wrong CONFIRMED/CONSISTENT or conclusion strengthened beyond proof; P1 = evidence statement contradicted by inputs or same-report self-contradiction; P2 = disclosure/attribution/presentation overstatement with conservative conclusion; P3 = wording precision.
+6. Overall verdict: P0/P1 counts and whether the candidate may enter release freeze (T014). P0/P1 = 0 is required for freeze.
+
+Write any probe tests you create under evidence/review/ (e.g. r13.test.ts with a vitest config) and run them; report exact pass/fail counts. Do not modify product source. Run the gates you need (typecheck, unit tests) and report exit codes. Environment: npm_config_cache=~/workspace/tmp-cache/npm, TMPDIR=~/workspace/tmp-cache/tmp, PLAYWRIGHT_BROWSERS_PATH=~/workspace/tmp-cache/playwright.
+
+codex
+I’ll read the round 12 reports and rulings first, then run the local gates and add probes under `evidence/review/`. I’ll leave product source untouched.
+exec
+/bin/bash -lc "export npm_config_cache=~/workspace/tmp-cache/npm TMPDIR=~/workspace/tmp-cache/tmp PLAYWRIGHT_BROWSERS_PATH=~/workspace/tmp-cache/playwright; wc -l 05_code_review/{REVIEW_REPORT_R12,FIX12_REPORT}.md; grep -E '"'^#|PROJECT_BOOK|§'"' 05_code_review/REVIEW_REPORT_R12.md; cat 05_code_review/FIX12_REPORT.md; tail -24 00_control/BUILD_LOG.md" in /home/hatch/workspace/p048-establishment-r13
+ succeeded in 0ms:
+  143 05_code_review/REVIEW_REPORT_R12.md
+   60 05_code_review/FIX12_REPORT.md
+  203 total
+# P048 ActionAudit — T013 定向复审报告（Round 12）
+## 1. 元信息
+| 规格依据 | `PROJECT_BOOK.md` §6.2、§6.3、§7.4、§8.2、§11（规格原文不在工作树，章节引用沿历轮报告，Astra 与协调员均如实记录此限制）；round 11 报告 `05_code_review/REVIEW_REPORT_R11.md`、修复报告 `05_code_review/FIX11_REPORT.md`、协调员裁定 `00_control/BUILD_LOG.md` 末两节 |
+**核实方法**：Astra 完成 10 条逐条裁定、D-01 口径裁量、同 finding 自洽 7 点抽查、回归 4 点抽查与 15 项新探针。协调员逐条阅读了裁定与新发现引用的源码行；对每条新发现编写了独立本地行为测试复现（断言规格正确行为，失败即复现缺陷）：C-01–C-03 均经复现确认，另以探针发现并复现 C-04（零 pre 中位数无锚点时 check 文本无限定呈现 expected post 中位数 0），无 REJECTED。协调员独立核实：repro-r11 协调员迁移逐字节一致（cmp）、Astra 迁移仅一行类型修正（`repro-r11-astra.test.ts:153` 两处 `!`）；FIX11 §4 唯一断言改写（fix10-regressions 零中位数句）强度增强；`git diff 280b90b..1b09a5f --stat` 确认 perf 规格未被 fix-11 触及。
+## 2. 总评：不可进入发布冻结（NO-GO）
+**阻断发布的直接理由**（已复现的证据过强，非推测）：单锚点无记录跳变中，前收盘 106、锚点收盘 25（实际幸存行比值 4.24），假设文本称「X close moved by a split-like ratio of 4 on 2026-03-11」——4 是窗口中位数比值（100/25），当日实际移动比值为 4.24，且同 finding 新增的 SINGLE_DAY_RATIO 证据正呈现 4.24；定日移动陈述被输入与同 finding 证据直接证伪（C-01）。按 T013 验收标准（P0/P1 为 0 方可进 T014），**当前候选不可进入发布冻结**。收敛趋势：R11 P0=0/P1×3 → R12 P0=0/P1×1；P1 残余为假设文本把窗口统计量当作定日观测的最后一层混淆，结论保守性全程未破（错误 CONFIRMED 仍为 0）。修复须另开全新会话（任务卡纪律），优先级见 §7。
+## 3. D-01 口径裁量（FIX11 §5①）
+**(b) withheld 不必要。** 保留算术值并明示不可用于因子推断，与 R11 §6.1 第一方案一致，且比 withheld 保留了更多可核查信息（中位数商数本身可由读者复算）；自洽要求的是表述一致而非数值消失。
+## 4. 逐条裁定核实（10 条）
+| D-01 | FIXED | 读码记录文本零比值限定句（evidence.ts:103-111）、双侧 cannot-be-judged 句（split-audit.ts:602-607）、检查侧 withheld（:505-507）；协调员 P1/P2/P18 通过（记录/零 post 对称/零比值+间隙组合）。口径裁量见 §3；check 文本 expected 通道另计 C-04 |
+| K-03 | **PARTIALLY_FIXED** | 门禁行集与公式可证性全域无新缺口（§5 矩阵）；证据陈述可证性仍有直接反例（C-01 定日移动被输入证伪、C-02 逐腿定性超出证明、C-03 标签区间错位、C-04 派生值无限定呈现） |
+FIX11_REPORT §4 唯一断言改写复核（协调员 git diff 独立核实）：fix10-regressions 零中位数期望句改 cannot-be-judged 形 + 新增「not a usable price observation」断言，仍钉同一子句且强度增强。§5 五项偏离：① D-01 呈现口径——裁量接受（§3），check 通道残余另计 C-04；② Astra 迁移一行类型修正——接受（diff 核实仅 `endpoints[0]!`/`[1]!` 两处非空断言，断言零改动）；③ D-06 单锚点证据新增——接受（P19/P20 确认间隙非空才发、rowRefs 含间隙行）；④ e2e perf 负载噪声——接受（本轮 e2e 首跑 18/18）；⑤ Codex 沙箱 EPERM——本轮 Astra 同现，授权重跑全绿，接受。
+## 5. 同 finding 自洽抽查与回归抽查
+## 6. 新发现明细
+### 6.1 C-01 单锚点假设把窗口中位数比值定日为当日实际移动（Astra，协调员复现并扩展作用域）
+- **期望**（§6.2、§7.4、K-03 契约）：定日移动使用锚点实际比值（prev 幸存收盘 → 锚点收盘），窗口中位数比值单独标识为窗口结果（如多锚点文本的 combined window ratio 形）；两值相等时现有句式可保留。
+### 6.2 C-02 合并逐腿文本把未经逐腿评分的腿一律称 split-like（Astra，协调员复现）
+- **期望**（§6.2、§7.4）：逐腿使用中性措辞（observed close ratio），split-like 定性只用于实际评分的层级（窗口/组合）；或逐腿评分后才予定性。
+### 6.3 C-03 记录比值在删行位于 ex-date 之前时仍称 single-day（Astra，协调员复现）
+- **期望**（§7.4、D-05 裁定）：记录比值标签按 previous.date→current.date 区间内的删行判定；首日陈述区间不变。
+### 6.4 C-04 零 pre 中位数无锚点时 check 文本无限定呈现 expected post 中位数 0（协调员）
+- **期望**（§7.4、D-01 裁量）：pre 中位数为零时 expected 值或 withheld、或带不可推断限定呈现，与记录文本同口径。
+## 7. 已查无发现项（避免误报）
+以下路径经 Astra 探针与协调员双重核查未发现缺陷（细节见 Astra 输出 §3/§4 与协调员对照组）：
+- **非缺陷观察（不计 C 项）**：perf 植入异常断言只要求拆股 finding 可见、不核对植入事件身份/状态——既有限制未退化（Astra 记录，属门禁加强候选非缺陷）；规格原文不在工作树，§8.2 零分子规则沿 R11 裁定按保守有效性决定记录。
+## 8. 修复优先级建议（供修复会话，T013 复审不改源码）
+## 9. 证据索引
+# P048 ActionAudit — T013 fix-12 修复报告
+
+## 1. 元信息
+
+| 项 | 内容 |
+|---|---|
+| 基线 | `fe698e0`（分支 `p048-fix12`；R12 NO-GO：P0=0、P1×1、P2×1、P3×2，C-01–C-04） |
+| 修复 commit | fix12-1 `7f0e6a9`（C-01/C-02）；fix12-2（C-03/C-04 + repro 迁移 + 本报告，SHA 见 git log） |
+| 施工方式 | 编码重活走 Codex `gpt-6.2-sol`（`codex-0.177.3`，显式 --model、stdin `-`、仅 --approve-for-me，提示词含授权防御性修复说明）；两组均单次 exit 0，**无额度失败**、无 cybersecurity-risk flag 拦截（fix12-1 34,841 tokens；fix12-2 35,475 tokens）。施工员逐组亲自读 diff 复核并复跑全部命令；fix12-1 窗口范围的括注位置由施工员做一处对齐小改（见 §5①）；repro 迁移与 fix12 回归由施工员亲自完成 |
+| fail-before | 协调员 repro：5 failed / 21 passed（26 项，P3=C-04、P23/P24=C-01、P25=C-02、P26=C-03）；Astra 探针：3 failed / 12 passed（15 项），与 R12 报告一致 |
+| 结论状态 | 全程未改任何结论/状态判定；AA fixture 期望未动；规格原文（`~/workspace/verify/p048/`）未动 |
+
+总则执行：窗口统计量（中位数比值）、锚点观测（单日实际比值）、区间量（首日区间/组合比值）三类量在假设文本中严格区分——窗口比值只作窗口归属并标明窗口范围，定日移动只由锚点观测陈述，逐腿定性只对经逐腿评分的腿成立，single-day 标签按测量区间判定。
+
+## 2. 逐条修复说明
+
+### fix12-1（`7f0e6a9`）
+
+- **C-01（P1）单锚点定日改用锚点比值**：`splitNoRecordHypothesisText` 单腿时定日移动改述锚点观测（`legs[0].ratio` 定于 `legs[0].date`，如「split-like ratio of 4.24 on 2026-03-11」），窗口中位数比值另述为窗口统计量（「a window-median ratio of 4」）并在括注标明窗口范围（`window {windowStartDate} to {windowEndDate}`，两端为实际参与计算的 pre 首行与 post 末行日期，`SplitHypothesis` 新增两字段、双 builder 填充）。多腿的 combined window ratio 同样带窗口范围括注。间隙与无间隙变体同路覆盖；两值相等时定日句仍为锚点比值（数值相同、归属可辨），既有「split-like ratio of 4 on 2026-03-10」钉死断言保持。P23/P24 与 Astra C-01 探针转绿。
+- **C-02（P2）逐腿评分决定定性**：`legs` 新增 `splitLike` 字段，由新函数 `legIsSplitLike` 逐腿评分——腿比值在 log 空间离最近冻结候选比离无跳变（1.0）更近（`selectSplitCandidate(ratio).logResidual < logResidual(ratio, 1)`），与既有组合跳变门禁同一判据逐腿施加。评分通过的腿称 split-like（2、2.5、4.4、4.24 均通过），未通过的腿改中性措辞「a close ratio」（0.909、1.2）。split-like 定性自此只出现在经评分的层级：逐腿（评分通过时）与窗口/组合层（窗口比值经容差评分）。P25 与 Astra C-02 探针转绿；P4/P5/P21 逐腿定日断言零改写保持。
+
+### fix12-2
+
+- **C-03（P3）single-day 标签按测量区间**：`buildRecordedHypothesis` 新增 `measurementGapDroppedPrices`，以锚点测量区间（previous.date → current.date，`gapDroppedPriceRows(..., false)`）计算；`splitRecordHypothesisText` 的 ratioLabel 改由测量集决定。首日陈述继续用 ex-date 区间集（`gapDroppedPrices` 未动），两区间分离。删行在 ex-date 之前、恰在 ex-date、ex-date 之后、以及 unknown-attribution 行可能落在测量区间内四形均判 surviving-row；删行恰在 previous 幸存日（端点日）不跨测量区间、保持 single-day（回归钉死）。P26 与 Astra C-03 探针转绿。
+- **C-04（P3）零 pre 中位数 expected withheld + 明示**：`checkSplitWindow` 在 pre 中位数为零时不生成 `expectedPostClose`（披露标志的 expected 分支随之收窄：pre-only 零中位数无派生呈现、不披露；有 post 时披露仍由 post 分支成立）；`splitCheckHypothesisText` 在零 pre 中位数时改述明示句「no expected post-split median close can be judged because the pre-split median close is 0 and is not a usable price observation」，与记录文本同口径。P3 转绿。
+
+## 3. repro 迁移与新增回归
+
+- `tests/unit/repro-r12-coordinator.test.ts`：与 `evidence/review/repro-r12-coordinator.test.ts` **逐字节一致**（cmp 核实），26/26。
+- `tests/unit/repro-r12-astra.test.ts`：与 `evidence/review/r12.test.ts` **逐字节一致**（cmp 核实，本轮无需类型修正），15/15。
+- `tests/unit/fix12-regressions.test.ts`（施工员新增 8 项）：C-01 两值相等时锚点定日 + 窗口范围、4.24 无间隙定日与窗口分离；C-02 腿 1.2 中性/3.333 split-like、4.4 腿评分通过；C-03 unknown 行测量区间 surviving-row 且首日仍已证、删行在 previous 日保持 single-day；C-04 SPLIT_ADJUSTED 零 pre withheld + 明示句、pre-only 零 pre 无派生呈现且不披露。
+
+## 4. 断言改写清单
+
+1. `tests/unit/fix10-regressions.test.ts:316`：零 pre 中位数时 `expectedPostClose` 期望由 `'0'` 改为 `toBeUndefined()`（C-04 withheld 契约的必然结果）；零 post 侧 `'50'` 不变。强度不变：仍钉同一内部契约点，改钉新契约。
+2. `tests/unit/repro-r10-coordinator.test.ts:188`：`expect(check.expectedPostClose).toBeDefined()` 改为 `toBeUndefined()`（同上）；该测试的披露断言（X-02 本旨）不变且仍通过（post 分支使披露标志成立）。
+3. 除上外既有断言零改写（fix12-1 后 635/635 原样通过；fix12-2 后 684 = 635 + 迁移 41 + fix12 回归 8）。
+
+## 5. 偏离清单（请协调员/R13 裁量）
+
+1. **窗口范围括注位置（施工员对齐小改）**：Codex 首版把「over the window … to …」接在比值之后，Astra 探针 `three dates and leg observations` 钉死「combined window ratio of 10 (」子串而失败。施工员把窗口范围移入括注首位（`(window {start} to {end}; candidate …)`），比值后直接跟括注，Astra 断言零改写转绿；窗口统计属性与范围信息不减。
+2. **逐腿评分判据**：采用「离最近冻结候选比离无跳变更近」（组合门禁同判据），未叠加 8% 容差——2.5 腿离最近候选 3 的相对残差 16.7% 超容差，若叠加容差则 P5/fix11 钉死断言须改写；现判据下 2.5 与 4.4 为 split-like、0.909 与 1.2 为中性。判据为真实逐腿评分（最近候选 log 残差比较），非无条件定性；请 R13 裁量此判据强度。
+3. **C-04 采用 withheld + 明示双措**：R12 §6.4 方向为二选一；任务简报要求「加不可判定明示」，实现同时 withheld 数值（P3 钉死不得呈现「expected post-split median close 0」子串，单纯加限定保留数值形无法转绿 P3）。内部 `expectedPostClose` 一并 withheld，故有 §4 两处断言改写。
+4. **C-03 测量区间端点约定**：`gapDroppedPriceRows(..., includeStart=false)`，与合并路径 anchorGap 同约定——删行恰在 previous 幸存日或 current 日（端点日）不算跨测量区间。unknown-attribution 行在测量区间非空时计入 possible 集（标签 surviving-row），与 D-05/D-06 既有口径一致。
+5. **Codex 沙箱 EPERM**：两组 Codex 沙箱内 Python oracle 子进程被拦（23 项失败均为 spawnSync python3 EPERM，同 fix-4..11 口径）；施工员本机全部命令亲自复跑全绿，无变通入仓。
+
+## 6. 门禁结果（施工员亲自复跑，日志 `evidence/test_logs/FIX12-1-gates.txt`、`FIX12-2-gates.txt`）
+
+| 命令 | fix12-1 后 | fix12-2 后 |
+|---|---|---|
+| repro-r12（协调员） | 24 passed / 2 failed（P3、P26 待 fix12-2，符合预期） | **26/26** |
+| r12 Astra 配置 | 14 passed / 1 failed（C-03 待 fix12-2） | **15/15** |
+| `npm run typecheck` | exit 0 | exit 0 |
+| `npm test` | 55 files / 635 tests 全过 | 58 files / **684 tests** 全过（635 + 迁移 41 + fix12 回归 8） |
+| `npm run build` | exit 0 | exit 0 |
+| `npm run verify:fixtures` | exit 0 | exit 0 |
+| `node scripts/verify-privacy.mjs` | — | exit 0 |
+| `npm run test:e2e` | **18/18**（首跑全过） | **18/18**（首跑全过） |
+
+下一步：Astra round 13 定向复审（C-01–C-04 逐条 + 三类量区分抽查）；P0/P1=0 → T014。
+
+- R11（commit deb8b85，gpt-6.3-astra 单次 exit 0）：9 条裁定 FIXED 6（E-01/E-02/E-03/E-05/E-06/E-07）/ PARTIAL 3（E-04→D-04、F-04→D-03、K-03）；新发现 D-01–D-07 全部 CONFIRMED：**P0=0、P1×3、P2×2、P3×2**。NO-GO。基线全绿（594 unit、18 e2e 重跑过；首跑被 VM 重启中断已披露）。**E-06 专项裁定：结论变化 SUSPECTED→INDETERMINATE 正确**（零价格中位数不可用于因子推断，与零 post/零量中位数对称、方向保守）；FIX10 §5.1 对 R10 前提误差的记录准确。
+- D-01（P1）：零中位数 finding 内假设文本称「ratio is 0」与 missingEvidence「prevents computing」自相矛盾。D-02（P1）：合并假设把组合比值 4 定日到首腿日 03-11（当日实际移动比值 2）。D-07（P1，协调员发现）：幸存行恰在 ex-date 时仍称首个交易日「cannot be proven」，被同证据项自身数据证伪。D-03：仅有 pre 价格时 expected post 中位数呈现无假设披露。D-04：普通金额冲突原因误点名零金额 GBP 行。D-05：记录假设文本仍称跨间隙比值为 single-day。D-06：合并锚点混合间隙说明漏 possible 集。
+- **协调员裁定（fix-11）：同 finding 证据自洽终核**——① D-01：假设文本与 missingEvidence 对同一比值的可计算性陈述必须一致（比值不可计算时假设文本不得称 ratio is 0；同步改写 F10:304 断言）；② D-02：合并假设的组合比值定日按实际移动发生日（组合比值不得定日到单腿日；逐腿比值与组合比值分别定日）；③ D-07：幸存行在 ex-date 时首个交易日已证实，不得称 cannot be proven（陈述按证据项自身数据判定）；④ D-03 披露谓词覆盖 expected post 中位数呈现；D-04 冲突点名排除零金额行（零金额不参与冲突）；D-05 记录假设文本间隙改述；D-06 混合间隙说明覆盖 definite+possible 两集。
+- fix-11 后 round 12 复审（D 条逐条 + 同 finding 自洽抽查）；P0/P1=0 → T014。
+
+## 2026-12-13 T013 fix-11 完成与合并
+
+- fix-11 两 commit：`9d5fb74`（D-01 零中位数自洽、D-02 合并逐腿定日、D-07 空区间守卫）、`f50c078`（D-03 预期中位数披露、D-04 冲突点名排除零行、D-05 surviving-row 改述、D-06 混合间隙双集齐述、repro 迁移 + FIX11_REPORT）。repro-r11 基线 7 failed/12 passed → 19/19 全绿，Astra 配置 27/27；新增 fix11 回归 10 项。协调员亲自复跑：typecheck/build/verify:fixtures exit 0，unit 635/635（55 files），e2e 18/18。逐 commit 合并（merge 3092ffb、612e894），树一致。
+- 断言改写仅 1 处（F10:304 零中位数期望句改 cannot-be-judged 形 + 新增断言，强度增强）。偏离 5 项（FIX11_REPORT §5）协调员接受，重点：D-01 采用 R11 §6.1 第一方案（算术比值 0 保留呈现但明示 cannot be judged as a split factor，未采用 withheld 数值形）——**请 R12 裁量此口径**；Astra 迁移一行类型修正；D-06 单锚点新增 SINGLE_DAY_RATIO 证据；e2e perf 负载噪声重跑过。结论状态全程未变，AA 期望与规格原文未动。
+- 下一步：Astra round 12 定向复审（D-01–D-07 + E-04/F-04/K-03 逐条裁定、D-01 口径裁量、同 finding 自洽抽查、回归抽查）；P0/P1=0 → T013 关闭，进 T014 冻结/Drive/R1 简报。
+
+## 2026-12-13 T013 round 12 复审 NO-GO 与 fix-12 裁定
+
+- R12（commit 3238100，gpt-6.3-astra 单次 exit 0）：10 条裁定 FIXED 8（D-01/D-02/D-03/D-04/D-06/D-07/E-04/F-04）/ PARTIAL 2（D-05→C-03、K-03）；新发现 C-01–C-04 全部 CONFIRMED：**P0=0、P1×1、P2×1、P3×2**。NO-GO。基线全绿（635 unit、18 e2e 首跑过）。**D-01 口径裁量：接受 fix-11 口径**（算术比值 0 保留呈现但明示 cannot be judged，三者自洽，不需要 withheld）。收敛轨迹 R11 P1×3 → R12 P1×1；结论保守性未破（错误 CONFIRMED 仍为 0）。
+- C-01（P1）：单锚点假设把窗口中位数比值定日为当日实际移动（前收盘 106→25 实际 4.24，文本称 ratio of 4 on 该日），被输入与同 finding 新增锚点证据证伪；无间隙变体同样受影响（作用域为单锚点整体）。C-02：合并逐腿文本把未经逐腿评分的腿一律称 split-like（0.909 普通移动腿），定性超出算法证明范围（fix-11 逐腿措辞引入）。C-03：记录比值标签区间错位（删行在 ex-date 之前、锚点测量跨删行时仍称 single-day）。C-04（协调员发现）：零 pre 中位数无锚点时 check 文本无限定呈现「expected post-split median close 0」，未贯彻 D-01 明示标准。
+- **协调员裁定（fix-12）：假设文本三类量严格区分**——① 窗口统计量（中位数比值）、锚点观测（单日实际比值）、区间量（首日区间/组合比值）三类不得混同：窗口比值措辞标明窗口统计属性与窗口范围，不得定日为当日实际移动；当日实际移动只由锚点观测陈述。② 逐腿定性只对经逐腿评分的腿成立（未评分腿改中性措辞）。③ single-day 标签按测量区间判定（跨删行即非 single-day，不论删行在 ex-date 前后）。④ D-01 明示标准贯彻到全部中位数呈现点（含无锚点 check 文本）。
+- fix-12 后 round 13 复审（C 条逐条 + 三类量区分抽查）；P0/P1=0 → T014。
+
+## 2026-12-13 T013 fix-12 完成与合并
+
+- fix-12 两 commit：`7f0e6a9`（C-01 单锚点定日改用锚点比值、窗口比值另述并标窗口起止、C-02 逐腿评分 legIsSplitLike 决定 split-like 定性）、`5cfda18`（C-03 记录标签按锚点测量区间判定、C-04 零 pre 中位数 expectedPostClose withheld + 明示句、repro 迁移 + FIX12_REPORT）。repro-r12 基线协调员 5 failed/21 passed、Astra 3/12 → 26/26、15/15 全绿；新增 fix12 回归 8 项。协调员亲自复跑：typecheck/build/verify:fixtures exit 0，unit 684/684（58 files），e2e 18/18。逐 commit 合并（merge 387cd85、53d10cd），树一致。
+- 断言改写 2 处（均为 C-04 withheld 契约必然结果，强度不变）。偏离 5 项（FIX12_REPORT §5）协调员接受，重点：逐腿评分判据未叠加 8% 容差（2.5 腿相对残差 16.7%，叠加则须改写 P5/fix11 钉死断言；现判据下 2.5/4.4 split-like、0.909/1.2 中性）——**请 R13 裁量此判据**；窗口范围括注位置对齐小改；C-04 withheld+明示双措；C-03 测量区间端点约定。结论状态全程未改，AA 期望与规格原文未动。
+- 下一步：Astra round 13 定向复审（C-01–C-04 + D-05/K-03 逐条裁定、逐腿判据裁量、三类量区分抽查、回归抽查）；P0/P1=0 → T013 关闭，进 T014 冻结/Drive/R1 简报。
+
+exec
+/bin/bash -lc "export npm_config_cache=~/workspace/tmp-cache/npm TMPDIR=~/workspace/tmp-cache/tmp PLAYWRIGHT_BROWSERS_PATH=~/workspace/tmp-cache/playwright; git status -sb; git rev-parse --short HEAD; for i in 'run typecheck' test 'run verify:fixtures'; do npm "'$i >/tmp/r13-${i##*} 2>&1; echo "$i $?"; tail -8 /tmp/r13-${i##*}; done' in /home/hatch/workspace/p048-establishment-r13
+exec
+/bin/bash -lc 'export npm_config_cache=~/workspace/tmp-cache/npm TMPDIR=~/workspace/tmp-cache/tmp PLAYWRIGHT_BROWSERS_PATH=~/workspace/tmp-cache/playwright; git diff fe698e0..1e52bcb --stat; git diff -U2 fe698e0..1e52bcb -- tests/unit/{fix10-regressions,repro-r10-coordinator}.test.ts; cmp tests/unit/repro-r12-coordinator.test.ts evidence/review/repro-r12-coordinator.test.ts; echo $?; cmp tests/unit/repro-r12-astra.test.ts evidence/review/r12.test.ts; echo $?; cat tests/unit/fix12-regressions.test.ts; ls evidence/review/*12*; ls tests/e2e; find . -name PROJECT_BOOK.md' in /home/hatch/workspace/p048-establishment-r13
+ succeeded in 101ms:
+ 00_control/BUILD_LOG.md                  |   6 +
+ 00_control/TASK_INDEX.md                 |   2 +-
+ 05_code_review/FIX12_PROGRESS.md         |  19 ++
+ 05_code_review/FIX12_REPORT.md           |  60 ++++
+ evidence/test_logs/FIX12-1-gates.txt     | 150 +++++++++
+ evidence/test_logs/FIX12-2-gates.txt     |  71 ++++
+ src/core/evidence.ts                     |  30 +-
+ src/core/split-audit.ts                  |  37 +-
+ tests/unit/fix10-regressions.test.ts     |   6 +-
+ tests/unit/fix12-regressions.test.ts     | 210 ++++++++++++
+ tests/unit/repro-r10-coordinator.test.ts |   2 +-
+ tests/unit/repro-r12-astra.test.ts       | 137 ++++++++
+ tests/unit/repro-r12-coordinator.test.ts | 557 +++++++++++++++++++++++++++++++
+ 13 files changed, 1270 insertions(+), 17 deletions(-)
+diff --git a/tests/unit/fix10-regressions.test.ts b/tests/unit/fix10-regressions.test.ts
+index 02f45fb..b4c121e 100644
+--- a/tests/unit/fix10-regressions.test.ts
++++ b/tests/unit/fix10-regressions.test.ts
+@@ -314,5 +314,9 @@ describe('fix10-2 E-06 unusable recorded split medians', () => {
+     expect(check.price.observedRatio).toBeUndefined();
+     expect(check.price.supported).toBeUndefined();
+-    expect(check.expectedPostClose?.toString()).toBe(zeroSide === 'pre' ? '0' : '50');
++    if (zeroSide === 'pre') {
++      expect(check.expectedPostClose).toBeUndefined();
++    } else {
++      expect(check.expectedPostClose?.toString()).toBe('50');
++    }
+     expect(check.conclusion).toBe('INDETERMINATE');
+     expect(split.status).toBe('INDETERMINATE');
+diff --git a/tests/unit/repro-r10-coordinator.test.ts b/tests/unit/repro-r10-coordinator.test.ts
+index f093ec2..8e731a4 100644
+--- a/tests/unit/repro-r10-coordinator.test.ts
++++ b/tests/unit/repro-r10-coordinator.test.ts
+@@ -186,5 +186,5 @@ describe('R10 coordinator repro: candidate defects (failure = defect reproduced)
+     };
+     const check = checkSplitEvent(prices, split, CONFIG);
+-    expect(check.expectedPostClose).toBeDefined();
++    expect(check.expectedPostClose).toBeUndefined();
+     expect(check.price.observedRatio).toBeUndefined();
+     const report = coreReport(prices, [split]);
+0
+0
+import { describe, expect, it } from 'vitest';
+import Decimal from 'decimal.js';
+import { runAudit } from '../../src/core/audit';
+import { checkSplitEvent } from '../../src/core/split-audit';
+import {
+  DEFAULT_AUDIT_CONFIG, type AuditConfig, type AuditReport, type CorporateAction, type PriceRow,
+} from '../../src/core/types';
+import { handleAuditRequest } from '../../src/worker/audit.worker';
+import type { WorkerResponse } from '../../src/worker/protocol';
+
+const CONFIG: AuditConfig = {
+  ...DEFAULT_AUDIT_CONFIG,
+  priceBasis: 'UNADJUSTED',
+  volumeBasis: 'UNADJUSTED',
+  adjCloseSemantics: 'TOTAL_RETURN_ADJUSTED',
+  dividendsFieldSemantics: 'INCLUDES_CAPITAL_GAINS',
+};
+const EVENT_DATE = '2026-03-10';
+const ASSUMPTION = 'assumes a common currency basis';
+const SPLIT_ACTION = 'X,2026-03-10,stock_split,,4,1,EUR';
+
+async function workerReport(prices: string[], actions: string[]) {
+  const encoder = new TextEncoder();
+  const responses: WorkerResponse[] = [];
+  await handleAuditRequest({
+    type: 'AUDIT', requestId: 'fix12', config: CONFIG,
+    files: [
+      {
+        role: 'prices', fileName: 'prices.csv',
+        bytes: encoder.encode(['symbol,date,open,high,low,close,adj_close,volume,currency', ...prices].join('\n')).buffer,
+      },
+      {
+        role: 'actions', fileName: 'actions.csv',
+        bytes: encoder.encode(['symbol,ex_date,action_type,cash_amount,split_num,split_den,currency', ...actions].join('\n')).buffer,
+      },
+    ],
+  }, (response) => responses.push(response));
+  const result = responses.find((response) => response.type === 'RESULT');
+  if (!result) throw new Error(`expected RESULT, got ${JSON.stringify(responses)}`);
+  return result.report;
+}
+
+function price(date: string, close: number, sourceRow: number, currency: string | undefined): PriceRow {
+  const value = new Decimal(close);
+  return {
+    symbol: 'X', date, currency, open: value, high: value, low: value, close: value,
+    adjClose: value, volume: 100n, sourceFile: 'prices:prices.csv', sourceRow,
+  };
+}
+
+function splitRecord(num: bigint, currency: string | undefined): CorporateAction {
+  return {
+    symbol: 'X', exDate: EVENT_DATE, actionType: 'stock_split', currency,
+    splitNum: num, splitDen: 1n, sourceFile: 'actions:actions.csv', sourceRow: 2,
+  };
+}
+
+function coreReport(prices: PriceRow[], actions: CorporateAction[], config: AuditConfig = CONFIG): AuditReport {
+  return runAudit({ prices, actions, intraday: [], manifest: [] }, config, [], { createdAt: '2026-01-01T00:00:00Z' });
+}
+
+function splitFinding(report: AuditReport, date = EVENT_DATE) {
+  const matches = report.findings.filter((entry) => entry.category === 'SPLIT' && entry.eventDate === date);
+  expect(matches).toHaveLength(1);
+  return matches[0]!;
+}
+
+describe('fix12-1 C-01 window statistic vs anchor observation', () => {
+  it('equal anchor and window ratios: dated move is the anchor ratio, window ratio carries its window scope', async () => {
+    const report = await workerReport([
+      'X,2026-03-07,100,100,100,100,100,100,EUR',
+      'X,2026-03-08,100,100,100,100,100,100,EUR',
+      'X,2026-03-09,100,100,100,100,100,100,EUR',
+      'X,2026-03-10,25,25,25,25,25,400,EUR',
+      'X,2026-03-11,25,25,25,25,25,400,EUR',
+      'X,2026-03-12,25,25,25,25,25,400,EUR',
+      'X,2026-03-13,25,25,25,25,25,400,EUR',
+    ], []);
+    const finding = report.findings.find((entry) => entry.category === 'SPLIT')!;
+    expect(finding.hypothesis).toContain('X close moved by a split-like ratio of 4 on 2026-03-10');
+    expect(finding.hypothesis).toContain('a window-median ratio of 4');
+    expect(finding.hypothesis).toContain('(window 2026-03-07 to 2026-03-13;');
+    expect(finding.hypothesis).not.toContain('combined window ratio');
+  });
+
+  it('divergent anchor ratio without a gap dates 4.24 and scopes the window ratio separately', async () => {
+    const report = await workerReport([
+      'X,2026-03-06,100,100,100,100,100,100,EUR',
+      'X,2026-03-07,100,100,100,100,100,100,EUR',
+      'X,2026-03-08,100,100,100,100,100,100,EUR',
+      'X,2026-03-09,106,106,106,106,106,100,EUR',
+      'X,2026-03-10,25,25,25,25,25,400,EUR',
+      'X,2026-03-11,25,25,25,25,25,400,EUR',
+      'X,2026-03-12,25,25,25,25,25,400,EUR',
+      'X,2026-03-13,25,25,25,25,25,400,EUR',
+    ], []);
+    const finding = report.findings.find((entry) => entry.category === 'SPLIT')!;
+    expect(finding.hypothesis).toContain('split-like ratio of 4.24 on 2026-03-10');
+    expect(finding.hypothesis).toContain('a window-median ratio of 4');
+    expect(finding.hypothesis).toContain('(window 2026-03-06 to 2026-03-13;');
+    expect(finding.hypothesis).not.toContain('ratio of 4 on');
+  });
+});
+
+describe('fix12-1 C-02 per-leg split-like scoring', () => {
+  it('a leg nearer no-jump than any candidate is a close ratio; the scored leg stays split-like', async () => {
+    // Legs 120 -> 100 (1.2, nearer 1.0 than candidate 2) and
+    // 100 -> 30 (3.333..., nearer candidate 3); window ratio 120/30 = 4.
+    const report = await workerReport([
+      'X,2026-03-06,120,120,120,120,120,100,EUR',
+      'X,2026-03-07,120,120,120,120,120,100,EUR',
+      'X,2026-03-08,120,120,120,120,120,100,EUR',
+      'X,2026-03-09,120,120,120,120,120,100,EUR',
+      'X,2026-03-10,100,100,100,100,100,100,EUR',
+      'X,2026-03-11,30,30,30,30,30,400,EUR',
+      'X,2026-03-12,30,30,30,30,30,400,EUR',
+      'X,2026-03-13,30,30,30,30,30,400,EUR',
+      'X,2026-03-14,30,30,30,30,30,400,EUR',
+    ], []);
+    const finding = report.findings.find((entry) => entry.category === 'SPLIT')!;
+    expect(finding.hypothesis).toContain('by a close ratio of 1.2 on 2026-03-10');
+    expect(finding.hypothesis).toContain('by a further split-like ratio of 3.333');
+    expect(finding.hypothesis).toContain('combined window ratio of 4');
+    expect(finding.hypothesis).not.toContain('split-like ratio of 1.2');
+  });
+
+  it('the 4.4 leg of the C-02 trigger scores split-like (nearer candidate 4 than no-jump)', async () => {
+    const report = await workerReport([
+      'X,2026-03-06,100,100,100,100,100,100,EUR',
+      'X,2026-03-07,100,100,100,100,100,100,EUR',
+      'X,2026-03-08,100,100,100,100,100,100,EUR',
+      'X,2026-03-09,100,100,100,100,100,100,EUR',
+      'X,2026-03-10,110,110,110,110,110,100,EUR',
+      'X,2026-03-11,25,25,25,25,25,400,EUR',
+      'X,2026-03-12,25,25,25,25,25,400,EUR',
+      'X,2026-03-13,25,25,25,25,25,400,EUR',
+      'X,2026-03-14,25,25,25,25,25,400,EUR',
+    ], []);
+    const finding = report.findings.find((entry) => entry.category === 'SPLIT')!;
+    expect(finding.hypothesis).toContain('by a close ratio of 0.909');
+    expect(finding.hypothesis).toContain('by a further split-like ratio of 4.4 on 2026-03-11');
+    expect(finding.hypothesis).not.toContain('split-like ratio of 0.909');
+  });
+});
+
+describe('fix12-2 C-03 single-day label by measurement interval', () => {
+  it('an unknown-attribution dropped row keeps the label surviving-row while the first day stays proven', async () => {
+    const report = await workerReport([
+      'X,2026-03-07,100,100,100,100,100,100,EUR',
+      'X,2026-03-08,100,100,100,100,100,100,EUR',
+      'X,2026-03-09,100,100,100,100,100,100,EUR',
+      'X,2026-03-10,25,25,25,25,25,400,EUR',
+      'X,2026-03-11,25,25,25,25,25,400,EUR',
+      'X,2026-03-12,25,25,25,25,25,400,EUR',
+      'X,2026-03-13,25,25,25,25,25,400,EUR',
+      'X,not-a-date,50,50,50,50,50,200,EUR',
+    ], [SPLIT_ACTION]);
+    const finding = splitFinding(report);
+    const record = finding.supportingEvidence.find((e) => e.formulaId === 'SPLIT.ACTION_RECORD')!;
+    expect(record.explanation).toContain('first trading day on or after the ex-date in the price data is 2026-03-10');
+    // The measurement interval 2026-03-09 -> 2026-03-10 may contain the
+    // unknown-attribution row, so the ratio is not a single-day ratio.
+    expect(finding.hypothesis).toContain('surviving-row ratio 4');
+    expect(finding.hypothesis).not.toContain('single-day ratio');
+  });
+
+  it('a dropped row dated on the previous surviving day does not span the measurement interval', async () => {
+    const report = await workerReport([
+      'X,2026-03-07,100,100,100,100,100,100,EUR',
+      'X,2026-03-08,100,100,100,100,100,100,EUR',
+      'X,2026-03-09,100,100,100,100,100,100,EUR',
+      'X,2026-03-09,100,100,100,bad,100,100,EUR',
+      'X,2026-03-10,25,25,25,25,25,400,EUR',
+      'X,2026-03-11,25,25,25,25,25,400,EUR',
+      'X,2026-03-12,25,25,25,25,25,400,EUR',
+      'X,2026-03-13,25,25,25,25,25,400,EUR',
+    ], [SPLIT_ACTION]);
+    const finding = splitFinding(report);
+    expect(finding.hypothesis).toContain('single-day ratio 4');
+  });
+});
+
+describe('fix12-2 C-04 zero pre-median expected value', () => {
+  it('SPLIT_ADJUSTED zero pre median: expected withheld with explicit cannot-be-judged clause', () => {
+    const prices = [
+      price('2026-03-07', 0, 2, undefined), price('2026-03-08', 0, 3, undefined),
+      price('2026-03-09', 0, 4, undefined), price('2026-03-10', 50, 5, undefined),
+      price('2026-03-11', 50, 6, undefined), price('2026-03-12', 50, 7, undefined),
+    ];
+    const config = { ...CONFIG, priceBasis: 'SPLIT_ADJUSTED' as const };
+    const check = checkSplitEvent(prices, splitRecord(2n, undefined), config);
+    expect(check.expectedPostClose).toBeUndefined();
+    const finding = splitFinding(coreReport(prices, [splitRecord(2n, undefined)], config));
+    expect(finding.hypothesis).toContain('no expected post-split median close can be judged');
+    expect(finding.hypothesis).toContain('not a usable price observation');
+    expect(finding.hypothesis).not.toContain('expected post-split median close 0');
+  });
+
+  it('pre-only zero pre median presents no derived value and needs no common-basis disclosure', () => {
+    const prices = [
+      price('2026-03-07', 0, 2, undefined), price('2026-03-08', 0, 3, undefined),
+      price('2026-03-09', 0, 4, undefined),
+    ];
+    const report = coreReport(prices, [splitRecord(2n, undefined)]);
+    const finding = splitFinding(report);
+    expect(finding.hypothesis).toContain('no expected post-split median close can be judged');
+    expect(finding.hypothesis).not.toContain('expected post-split median close 0');
+    expect(report.limitations.join(' ')).not.toContain(ASSUMPTION);
+  });
+});
+evidence/review/astra_output_round12.txt
+evidence/review/astra_prompt_round12.md
+evidence/review/e2e_round12.txt
+evidence/review/gates_round12.txt
+evidence/review/r12.test.ts
+evidence/review/r12_astra_run.txt
+evidence/review/repro-r12-coordinator.test.ts
+evidence/review/repro_r12_coordinator_run.txt
+evidence/review/vitest.r12.config.ts
+evidence/review/vitest.repro-r12.config.ts
+audit-flow.spec.ts
+helpers.ts
+
+exec
+/bin/bash -lc "export npm_config_cache=~/workspace/tmp-cache/npm TMPDIR=~/workspace/tmp-cache/tmp PLAYWRIGHT_BROWSERS_PATH=~/workspace/tmp-cache/playwright; cat evidence/review/vitest.r12.config.ts; grep -nE 'anchor|Window|Median|median|Tolerance|logResidual|gapDropped|splitLike|expectedPost|GapDropped|commonBasis' src/core/split-audit.ts; nl -ba src/core/evidence.ts | sed -n '76,165p'; grep -nE 'perf|Math.min|manifest|planted|toBeLess|SPLIT' tests/e2e/audit-flow.spec.ts; grep -nE 'it\\(.P(1 |2 |3 |2[3456])' tests/unit/repro-r12-coordinator.test.ts" in /home/hatch/workspace/p048-establishment-r13
+ succeeded in 201ms:
+export default {test:{include:['evidence/review/r12.test.ts']}}
+3:  decimalFromBigInt, decimalToString, logResidual, medianDecimal, ratioOrUndefined,
+4:  relativeResidual, withinRelativeTolerance,
+50:interface WindowBounds {
+69:function sortedPriceWindows(
+70:  rows: readonly PriceRow[], exDate: string, bounds: WindowBounds = {},
+74:  // from another split's segment never enter this event's medians, so two
+85:export function priceWindows(rows: readonly PriceRow[], exDate: string): { pre: PriceRow[]; post: PriceRow[] } {
+86:  return sortedPriceWindows([...rows].sort(comparePriceRows), exDate);
+106:  preMedianClose?: Decimal;
+107:  postMedianClose?: Decimal;
+108:  preMedianVolume?: Decimal;
+109:  postMedianVolume?: Decimal;
+114:  expectedPostClose?: Decimal;
+135:function unprovenWindowCurrencyEvidence(
+208:    side.supported = withinRelativeTolerance(observedRatio, expectedRatio, tolerancePct);
+215: * fix-2 N-08 ruling): a median-ratio deviation is heuristic evidence
+237:    withinRelativeTolerance(observed, candidate, tolerancePct)
+238:    && !withinRelativeTolerance(candidate, expected, tolerancePct));
+295:  bounds: WindowBounds,
+324:type GapDroppedPrice =
+328:function gapDroppedPriceRows(
+332:  const definite: (Extract<GapDroppedPrice, { certain: true }> & { entry: DroppedRow })[] = [];
+333:  const possible: (Extract<GapDroppedPrice, { certain: false }> & { entry: DroppedRow })[] = [];
+349:  rows: readonly GapDroppedPrice[], between = 'between the ex-date and that row',
+390:function droppedWindowEvidence(
+391:  dropped: readonly AffectingDroppedRow[], rowRefs: RowRef[], hasMedians: boolean,
+404:    explanation.push(hasMedians
+406:        ? 'The dropped price input means the window medians were computed from incomplete input.'
+407:        : 'The dropped price input means the window medians may rest on incomplete input.'
+429:function splitConclusion(price: SplitSideCheck, volume: SplitSideCheck, priceTolerancePct: number): AuditStatus {
+435:      && matchedAlternativeCandidate(observedRatio, expectedRatio, priceTolerancePct) !== undefined) {
+461:        `The observed median ${label} ratio across the split window; the ${label} basis is `
+473:      ? `The median ${label} ratio is within tolerance for the declared ${side.basis} basis.`
+474:      : `The median ${label} ratio falls outside tolerance for the declared ${side.basis} basis.`,
+479:export function splitWindowCompletenessText(commonCurrencyBasisAssumed: boolean): string {
+486:function checkSplitWindow(
+487:  { pre, post }: ReturnType<typeof priceWindows>, action: ValidSplitAction, config: AuditConfig,
+497:  const currencyEvidence = unprovenWindowCurrencyEvidence(
+501:  const preMedianClose = priceCurrencyBasisProven ? medianDecimal(pre.map((row) => row.close)) : undefined;
+502:  const postMedianClose = priceCurrencyBasisProven ? medianDecimal(post.map((row) => row.close)) : undefined;
+503:  const preMedianVolume = medianDecimal(pre.map((row) => decimalFromBigInt(row.volume)));
+504:  const postMedianVolume = medianDecimal(post.map((row) => decimalFromBigInt(row.volume)));
+505:  const priceNumerator = preMedianClose?.isZero() ? undefined : preMedianClose;
+507:    ? checkSide(config.priceBasis, factor.ratio, priceNumerator, postMedianClose, config.priceTolerancePct)
+510:    config.volumeBasis, factor.ratio, postMedianVolume, preMedianVolume, config.volumeSupportTolerancePct,
+513:  let expectedPostClose: Decimal | undefined;
+514:  if (preMedianClose !== undefined && !preMedianClose.isZero()) {
+515:    if (price.basis === 'UNADJUSTED') expectedPostClose = preMedianClose.div(factor.ratio);
+516:    if (price.basis === 'SPLIT_ADJUSTED') expectedPostClose = preMedianClose;
+518:  const commonCurrencyBasisAssumed = preMedianClose !== undefined
+519:    && (postMedianClose !== undefined || expectedPostClose !== undefined)
+526:    const { definite, possible } = gapDroppedPriceRows(dropped, exDate, firstPost.date);
+552:      price.observedRatio, price.expectedRatio, config.priceTolerancePct,
+571:          'The median price ratio deviates from the recorded factor but matches no other concrete '
+583:    const { evidence, missing } = droppedWindowEvidence(dropped, droppedRowRefs, pre.length + post.length > 0);
+604:  if (preMedianClose?.isZero()) {
+605:    missingEvidence.push('A zero pre-split median close is not a usable price observation, so the price ratio cannot be judged.');
+607:  if (postMedianClose?.isZero()) {
+608:    missingEvidence.push('A zero post-split median close is not a usable price observation, so the price ratio cannot be judged.');
+613:  if (preMedianVolume?.isZero()) {
+614:    missingEvidence.push('A zero pre-split median volume prevents computing the volume ratio.');
+616:  if (missingEvidence.length === 0) missingEvidence.push(splitWindowCompletenessText(commonCurrencyBasisAssumed));
+618:  const baseConclusion = splitConclusion(price, volume, config.priceTolerancePct);
+621:    preMedianClose, postMedianClose, preMedianVolume, postMedianVolume,
+622:    price, priceCurrencyBasisProven, commonCurrencyBasisAssumed, volume, expectedPostClose,
+625:    alternatives: ['Market price movement or trading activity during the window can affect the median ratios.'],
+636:  const window = priceWindows(prices.filter((row) => row.symbol === action.symbol), action.exDate);
+637:  return checkSplitWindow(
+667:    const bounds: WindowBounds = {
+671:    const window = sortedPriceWindows(pricesBySymbol.get(action.symbol) ?? [], action.exDate, bounds);
+672:    return checkSplitWindow(
+683:// Book §6.2: a split-like jump is scored from window medians, volume is only
+689:  logResidual: Decimal;
+701:    const residual = logResidual(priceRatio, factor.ratio);
+702:    if (best === undefined || residual.lt(best.logResidual)) {
+705:        logResidual: residual,
+716:  return candidate.logResidual.lt(logResidual(ratio, new Decimal(1)));
+732:  gapDroppedPrices?: readonly GapDroppedPrice[];
+734:   * Dropped price rows falling inside the anchor measurement interval (previous
+735:   * surviving row date to anchor row date). Drives the single-day vs surviving-row label.
+737:  measurementGapDroppedPrices?: readonly GapDroppedPrice[];
+747:  /** Single-day ratios of every merged anchor (C-01); one entry when unmerged. */
+749:  legs: { date: string; ratio: Decimal; splitLike: boolean }[];
+805:  return withinRelativeTolerance(volumeRatio, expected, config.volumeSupportTolerancePct)
+820:  const anchors: JumpAnchor[] = [];
+826:    // Anchor on an actual overnight jump; the window median below does the scoring.
+827:    if (withinRelativeTolerance(singleDayRatio, new Decimal(1), config.priceTolerancePct)) continue;
+835:    anchors.push({ index, singleDayRatio, record });
+837:  return anchors;
+841: * Window rows for an anchor span [firstIndex, lastIndex], isolated from
+842: * neighboring anchors (R-01): the pre window starts no earlier than the
+843: * previous anchor's first post-jump row, and the post window ends before
+844: * the next anchor's first post-jump row.
+846:function anchorWindows(
+860:  anchor: JumpAnchor,
+868:  const previous = rows[anchor.index - 1]!;
+869:  const current = rows[anchor.index]!;
+870:  const record = anchor.record!;
+871:  let { pre, post } = anchorWindows(rows, anchor.index, anchor.index, prevAnchorIndex, nextAnchorIndex);
+881:  const preMedianClose = medianDecimal(pre.map((row) => row.close));
+882:  const postMedianClose = medianDecimal(post.map((row) => row.close));
+883:  if (preMedianClose === undefined || postMedianClose === undefined) return undefined;
+884:  const priceRatio = ratioOrUndefined(preMedianClose, postMedianClose);
+888:  const preMedianVolume = medianDecimal(pre.map((row) => decimalFromBigInt(row.volume)));
+889:  const postMedianVolume = medianDecimal(post.map((row) => decimalFromBigInt(row.volume)));
+890:  const volumeRatio = preMedianVolume !== undefined && postMedianVolume !== undefined
+891:    ? ratioOrUndefined(postMedianVolume, preMedianVolume)
+899:  const check = checkSplitWindow({ pre, post }, record, config, dropped);
+900:  const { definite, possible } = gapDroppedPriceRows(dropped, record.exDate, current.date);
+901:  const gapDroppedPrices = [...definite, ...possible].map(({ entry, ...observation }) => observation);
+902:  const measurementGap = gapDroppedPriceRows(dropped, previous.date, current.date, false);
+903:  const measurementGapDroppedPrices = [...measurementGap.definite, ...measurementGap.possible]
+910:    ...(gapDroppedPrices.length > 0 ? { gapDroppedPrices } : {}),
+911:    measurementGapDroppedPrices,
+917:    singleDayRatio: anchor.singleDayRatio,
+918:    singleDayRatios: [anchor.singleDayRatio],
+921:      ratio: anchor.singleDayRatio,
+922:      splitLike: legIsSplitLike(anchor.singleDayRatio),
+958:  const { pre, post } = anchorWindows(rows, first.index, last.index, prevAnchorIndex, nextAnchorIndex);
+977:  const currencyEvidence = unprovenWindowCurrencyEvidence(
+984:  const anchorGap = (start: string, end: string) => {
+985:    const { definite, possible } = gapDroppedPriceRows(dropped, start, end, false);
+991:  const firstGap = anchorGap(previous.date, current.date);
+992:  const gapDroppedPrices = [...firstGap.definite, ...firstGap.possible].map(({ entry, ...observation }) => observation);
+993:  // Fix-9 F-01: a certain price row dropped inside the first anchor
+1006:  const preMedianClose = medianDecimal(pre.map((row) => row.close));
+1007:  const postMedianClose = medianDecimal(post.map((row) => row.close));
+1008:  if (preMedianClose === undefined || postMedianClose === undefined) return undefined;
+1009:  const priceRatio = ratioOrUndefined(preMedianClose, postMedianClose);
+1013:  if (!withinRelativeTolerance(priceRatio, windowCandidate.factor.ratio, config.priceTolerancePct)) {
+1016:  // The anchoring jump itself must sit closer to the candidate than to no
+1021:    (product, anchor) => product.mul(anchor.singleDayRatio),
+1025:    logResidual(combinedJump, windowCandidate.factor.ratio)
+1026:      .gt(logResidual(combinedJump, new Decimal(1)))
+1031:  const preMedianVolume = medianDecimal(pre.map((row) => decimalFromBigInt(row.volume)));
+1032:  const postMedianVolume = medianDecimal(post.map((row) => decimalFromBigInt(row.volume)));
+1033:  const volumeRatio = preMedianVolume !== undefined && postMedianVolume !== undefined
+1034:    ? ratioOrUndefined(postMedianVolume, preMedianVolume)
+1050:      'The window-median price ratio is within tolerance of the candidate split ratio; '
+1055:    for (const anchor of cluster) {
+1056:      const previousRow = rows[anchor.index - 1]!;
+1057:      const anchorRow = rows[anchor.index]!;
+1058:      const { definite, possible } = anchor === first ? firstGap : anchorGap(previousRow.date, anchorRow.date);
+1064:        ? `Close ratio into ${anchorRow.date} from the previous surviving row dated ${previousRow.date}`
+1065:        : `Single-day close ratio into ${anchorRow.date}`;
+1081:        observed: decimalToString(anchor.singleDayRatio),
+1083:          rowRef(previousRow), rowRef(anchorRow),
+1272:        'The window-median volume ratio weakly corroborates the candidate split ratio; '
+1284:        'The window-median volume ratio does not support the candidate split ratio.',
+1288:      'Volume corroboration is unavailable because a window median volume is zero or missing.',
+1304:    const { evidence, missing } = droppedWindowEvidence(dropped, droppedRowRefs, true);
+1313:    ...(gapDroppedPrices.length > 0 ? { gapDroppedPrices } : {}),
+1320:    singleDayRatios: cluster.map((anchor) => anchor.singleDayRatio),
+1321:    legs: cluster.map((anchor, index) => ({
+1322:      date: index === 0 ? eventDate : rows[anchor.index]!.date,
+1323:      ratio: anchor.singleDayRatio,
+1324:      splitLike: legIsSplitLike(anchor.singleDayRatio),
+1353: * Adjacent unrecorded anchors (index gap at most the window size) merge
+1355: * isolated from neighboring anchors so adjacent events cannot contaminate
+1356: * each other's medians (R-01).
+1375:    const anchors = findAnchors(rows, actions, config);
+1385:      const firstPosition = anchors.indexOf(cluster[0]!);
+1386:      const prevAnchorIndex = firstPosition > 0 ? anchors[firstPosition - 1]!.index : undefined;
+1395:    for (let position = 0; position < anchors.length; position += 1) {
+1396:      const anchor = anchors[position]!;
+1397:      if (anchor.record !== undefined) {
+1398:        flushCluster(anchor.index);
+1401:          anchor,
+1402:          position > 0 ? anchors[position - 1]!.index : undefined,
+1403:          position < anchors.length - 1 ? anchors[position + 1]!.index : undefined,
+1413:      if (lastInCluster !== undefined && anchor.index - lastInCluster.index > SPLIT_WINDOW_SIZE) {
+1414:        flushCluster(anchor.index);
+1416:      cluster.push(anchor);
+    76	  }
+    77	  return copied;
+    78	}
+    79	
+    80	function ensureStrings(items: readonly string[], fallback: string): string[] {
+    81	  return items.length > 0 ? [...items] : [fallback];
+    82	}
+    83	
+    84	function refKey(ref: RowRef): string {
+    85	  return `${ref.file}\u0000${ref.row}`;
+    86	}
+    87	
+    88	const UNPROVEN_SPLIT_CURRENCY_TEXT =
+    89	  'the window price currency basis is unproven, so the window price ratios cannot be judged.';
+    90	
+    91	function splitRecordHypothesisText(hypothesis: SplitHypothesis): string {
+    92	  const { candidate, eventDate, firstObservedDate, gapDroppedPrices } = hypothesis;
+    93	  const ratioLabel = hypothesis.measurementGapDroppedPrices?.length ? 'surviving-row ratio' : 'single-day ratio';
+    94	  let observed = '';
+    95	  if (firstObservedDate !== eventDate) {
+    96	    observed = gapDroppedPrices?.length
+    97	      ? `, first observed in the surviving price rows on trading day ${firstObservedDate}; `
+    98	        + droppedPriceGapText(gapDroppedPrices)
+    99	      : `, first observed on trading day ${firstObservedDate}`;
+   100	  }
+   101	  return (
+   102	    `${hypothesis.symbol} declares a ${candidate.num}:${candidate.den} split ex-date `
+   103	    + `${eventDate}${observed}; `
+   104	    + (hypothesis.priceCurrencyBasisProven
+   105	      ? `the window-median close ratio is ${decimalToString(hypothesis.priceRatio)} `
+   106	        + `(${ratioLabel} ${decimalToString(hypothesis.singleDayRatio)})`
+   107	        + (hypothesis.priceRatio.isZero()
+   108	          ? ', but the pre-split median close is 0 and is not a usable price observation, '
+   109	            + 'so the window-median ratio cannot be judged as a split factor.'
+   110	          : '.')
+   111	      : UNPROVEN_SPLIT_CURRENCY_TEXT)
+   112	  );
+   113	}
+   114	
+   115	function splitCheckHypothesisText(check: SplitEventCheck): string {
+   116	  const { factor } = check;
+   117	  const declaration = `${check.symbol} declares a ${factor.num}:${factor.den} split ex-date ${check.exDate}; `;
+   118	  if (!check.priceCurrencyBasisProven) return declaration + UNPROVEN_SPLIT_CURRENCY_TEXT;
+   119	
+   120	  const observed = check.price.observedRatio !== undefined
+   121	    ? decimalToString(check.price.observedRatio)
+   122	    : 'unavailable';
+   123	  const expected = check.preMedianClose?.isZero()
+   124	    ? ', and no expected post-split median close can be judged because the pre-split median close is 0 and is not a usable price observation'
+   125	    : check.expectedPostClose !== undefined
+   126	      ? `, expected post-split median close ${decimalToString(check.expectedPostClose)}`
+   127	      : '';
+   128	  return declaration + `the window-median close ratio is ${observed}${expected}.`;
+   129	}
+   130	
+   131	function splitNoRecordHypothesisText(hypothesis: SplitHypothesis): string {
+   132	  const { candidate, eventDate, firstObservedDate, gapDroppedPrices, legs, priceRatio } = hypothesis;
+   133	  const volume = hypothesis.volumeRatio !== undefined
+   134	    ? `, window-median volume ratio ${decimalToString(hypothesis.volumeRatio)}`
+   135	    : '';
+   136	  // Fix-4 K-02 record-existence tiers (fix-5 L-05 adds
+   137	  // 'not-provided'): the absent tier and the off-date-only
+   138	  // unknown variant both rule out an event-date split record.
+   139	  const recordNote = hypothesis.recordExistence === 'dropped'
+   140	    ? 'with a split action record that was provided but dropped before the audit and cannot be used.'
+   141	    : hypothesis.recordExistence === 'unknown'
+   142	      ? hypothesis.unknownOffDateOnly
+   143	        ? 'with no split action record for the event date. The dropped rows with unresolved symbol attribution '
+   144	          + `are reliably dated ${hypothesis.offDateUnknownDates?.join(', ')}. `
+   145	          + 'Whether they belong to this symbol cannot be determined.'
+   146	        : 'with no usable split action record; whether one exists cannot be determined '
+   147	          + '(dropped rows with unknown attribution may include one).'
+   148	      : hypothesis.recordExistence === 'not-provided'
+   149	        ? 'with no usable split action record; no actions file was provided, so whether '
+   150	          + 'one exists cannot be determined.'
+   151	        : hypothesis.actionsUnavailableCode !== undefined
+   152	          ? `with no usable split action record (the actions file is unavailable: ${hypothesis.actionsUnavailableCode}).`
+   153	          : 'with no split action record.';
+   154	  // Fix-9 F-01: when a certain price row dropped inside the anchor
+   155	  // gap dates the event earlier than the first surviving post-jump
+   156	  // row, say so; the move is first observed on firstObservedDate.
+   157	  let observedNote = '';
+   158	  if (firstObservedDate !== eventDate) {
+   159	    observedNote = ` The move is first observed on trading day ${firstObservedDate}; `
+   160	      + 'the audit dropped price data dated in between, '
+   161	      + 'so the first day of the move cannot be proven.';
+   162	  } else if (gapDroppedPrices?.length) {
+   163	    const gapText = droppedPriceGapText(
+   164	      gapDroppedPrices, `between the previous surviving row and ${eventDate}`,
+   165	    );
+38:    const splitConsistent = page.locator('[data-category="SPLIT"][data-status="CONSISTENT"]');
+110:    await page.locator('[data-category="SPLIT"]').first().click();
+137:      input_manifest: { role: string; sha256: string }[];
+141:    const pricesEntry = report.input_manifest.find((entry) => entry.role === 'prices');
+233:  // the final manifest must contain both files.
+234:  test('flow 10: import race — large then small file, manifest keeps both', async ({ page }) => {
+250:    await screenshot(page, 'T013-10-import-race-manifest.png');
+97:  it('P1 recorded zero pre: ratio 0 presented with cannot-be-judged qualification, no contradiction', () => {
+112:  it('P2 zero post check: ratio unavailable, symmetric cannot-be-judged wording', () => {
+126:  it('P3 candidate: zero pre with no anchor does not present an unqualified expected post median of 0', () => {
+465:  it('P23 candidate (Astra C-01): single-anchor dated move uses the anchor ratio, not the window median', async () => {
+487:  it('P24 candidate (C-01 scope): single-anchor dated move without a gap also uses the anchor ratio', async () => {
+502:  it('P25 candidate (Astra C-02): an unscored leg is not characterized as split-like', async () => {
+519:  it('P26 candidate (Astra C-03): recorded ratio spanning a pre-ex-date dropped row is not single-day', async () => {
+
+exec
+/bin/bash -lc "export npm_config_cache=~/workspace/tmp-cache/npm TMPDIR=~/workspace/tmp-cache/tmp PLAYWRIGHT_BROWSERS_PATH=~/workspace/tmp-cache/playwright; nl -ba src/core/evidence.ts|sed -n '166,199p'; nl -ba src/core/split-audit.ts|sed -n '75,83p;328,346p;815,835p;850,855p;872,880p;905,916p;993,1005p;1310,1319p'; git ls-files '*perf*spec*'; grep -nE 'priceTolerancePct|CANDIDATE' src/core/types.ts; head -65 evidence/review/r12.test.ts; grep -n 'gap\\|dropped' tests/unit/repro-r12-astra.test.ts" in /home/hatch/workspace/p048-establishment-r13
+ succeeded in 115ms:
+   166	    observedNote = ` ${gapText.charAt(0).toUpperCase()}${gapText.slice(1)}, so the first day of the move cannot be proven.`;
+   167	  }
+   168	  if (!hypothesis.priceCurrencyBasisProven) {
+   169	    return `For ${hypothesis.symbol} on ${hypothesis.eventDate}, the close ratio across the window cannot be judged `
+   170	      + `as split-like because the price currency basis is unproven. The event is reported ${recordNote}${observedNote}`;
+   171	  }
+   172	  let move: string;
+   173	  if (legs.length === 1) {
+   174	    const leg = legs[0]!;
+   175	    const description = leg.splitLike ? 'split-like ratio' : 'close ratio';
+   176	    move = `by a ${description} of ${decimalToString(leg.ratio)} on ${leg.date}, `
+   177	      + `a window-median ratio of ${decimalToString(priceRatio)}`;
+   178	  } else {
+   179	    const legMoves = legs.map(({ date, ratio, splitLike }, index) => {
+   180	      const description = splitLike ? 'split-like ratio' : 'close ratio';
+   181	      const further = index === 0 ? '' : 'further ';
+   182	      return `by a ${further}${description} of ${decimalToString(ratio)} on ${date}`;
+   183	    });
+   184	    const separator = legMoves.length === 2 ? ' and ' : ', and ';
+   185	    move = legMoves.slice(0, -1).join(', ') + separator + legMoves[legMoves.length - 1]
+   186	      + `, a combined window ratio of ${decimalToString(priceRatio)}`;
+   187	  }
+   188	  return `${hypothesis.symbol} close moved ${move} `
+   189	    + `(window ${hypothesis.windowStartDate} to ${hypothesis.windowEndDate}; `
+   190	    + `candidate ${candidate.num}:${candidate.den}${volume}) `
+   191	    + recordNote + observedNote;
+   192	}
+   193	
+   194	function splitCode(status: AuditStatus): string | undefined {
+   195	  return status === 'CONFIRMED_INCONSISTENCY' ? SPLIT_FACTOR_MISMATCH : undefined;
+   196	}
+   197	
+   198	/**
+   199	 * Assembles SPLIT findings with the coordinator's deduplication rule:
+    75	  // correct adjacent splits cannot contaminate each other.
+    76	  const start = firstIndexOnOrAfter(rows, exDate);
+    77	  const preFloor = bounds.prevExDate !== undefined ? firstIndexOnOrAfter(rows, bounds.prevExDate) : 0;
+    78	  const postCeiling = bounds.nextExDate !== undefined ? firstIndexOnOrAfter(rows, bounds.nextExDate) : rows.length;
+    79	  return {
+    80	    pre: rows.slice(Math.max(preFloor, start - SPLIT_WINDOW_SIZE), start),
+    81	    post: rows.slice(start, Math.min(postCeiling, start + SPLIT_WINDOW_SIZE)),
+    82	  };
+    83	}
+   328	function gapDroppedPriceRows(
+   329	  dropped: readonly AffectingDroppedRow[], start: string, end: string, includeStart = true,
+   330	) {
+   331	  if (end <= start) return { definite: [], possible: [] };
+   332	  const definite: (Extract<GapDroppedPrice, { certain: true }> & { entry: DroppedRow })[] = [];
+   333	  const possible: (Extract<GapDroppedPrice, { certain: false }> & { entry: DroppedRow })[] = [];
+   334	  for (const { entry, certain } of dropped) {
+   335	    if (entry.role !== 'prices') continue;
+   336	    const date = entry.date;
+   337	    const identity = droppedRowIdentity(entry);
+   338	    if (!entry.reliableDate) {
+   339	      possible.push({ entry, identity, certain: false });
+   340	    } else if (date !== undefined && (date > start || (includeStart && date === start)) && date < end) {
+   341	      if (certain) definite.push({ entry, date, identity, certain: true });
+   342	      else possible.push({ entry, identity, certain: false });
+   343	    }
+   344	  }
+   345	  return { definite, possible };
+   346	}
+   815	}
+   816	
+   817	function findAnchors(
+   818	  rows: PriceRow[], actions: readonly CorporateAction[], config: AuditConfig,
+   819	): JumpAnchor[] {
+   820	  const anchors: JumpAnchor[] = [];
+   821	  for (let index = 1; index < rows.length; index += 1) {
+   822	    const previous = rows[index - 1]!;
+   823	    const current = rows[index]!;
+   824	    if (previous.close.lte(0) || current.close.lte(0)) continue;
+   825	    const singleDayRatio = previous.close.div(current.close);
+   826	    // Anchor on an actual overnight jump; the window median below does the scoring.
+   827	    if (withinRelativeTolerance(singleDayRatio, new Decimal(1), config.priceTolerancePct)) continue;
+   828	    const record = actions
+   829	      .filter(isValidSplitAction)
+   830	      .filter((action) =>
+   831	        action.symbol === current.symbol
+   832	        && action.exDate > previous.date
+   833	        && action.exDate <= current.date)
+   834	      .sort((a, b) => a.sourceRow - b.sourceRow)[0];
+   835	    anchors.push({ index, singleDayRatio, record });
+   850	  prevAnchorIndex: number | undefined,
+   851	  nextAnchorIndex: number | undefined,
+   852	): { pre: PriceRow[]; post: PriceRow[] } {
+   853	  const preStart = Math.max(prevAnchorIndex ?? 0, firstIndex - SPLIT_WINDOW_SIZE);
+   854	  const postEnd = Math.min(rows.length, lastIndex + SPLIT_WINDOW_SIZE, nextAnchorIndex ?? rows.length);
+   855	  return { pre: rows.slice(preStart, firstIndex), post: rows.slice(lastIndex, postEnd) };
+   872	  // Neighboring recorded splits bound the window as well (R-01).
+   873	  const position = splitExDates.indexOf(record.exDate);
+   874	  const prevExDate = position > 0 ? splitExDates[position - 1] : undefined;
+   875	  const nextExDate = position >= 0 && position < splitExDates.length - 1
+   876	    ? splitExDates[position + 1]
+   877	    : undefined;
+   878	  if (prevExDate !== undefined) pre = pre.filter((row) => row.date >= prevExDate);
+   879	  if (nextExDate !== undefined) post = post.filter((row) => row.date < nextExDate);
+   880	
+   905	  return {
+   906	    symbol: current.symbol,
+   907	    eventDate: record.exDate,
+   908	    declaredExDate: record.exDate,
+   909	    firstObservedDate: current.date,
+   910	    ...(gapDroppedPrices.length > 0 ? { gapDroppedPrices } : {}),
+   911	    measurementGapDroppedPrices,
+   912	    fromDate: previous.date,
+   913	    windowStartDate: pre[0]!.date,
+   914	    windowEndDate: post[post.length - 1]!.date,
+   915	    candidate: check.factor,
+   916	    windowCandidate,
+   993	  // Fix-9 F-01: a certain price row dropped inside the first anchor
+   994	  // gap (between the last pre-jump row and the first post-jump row)
+   995	  // for a currency conflict is a complete price observation rejected
+   996	  // only for its currency declaration: the series contains an
+   997	  // observation on that day, so the move's first leg is dated there.
+   998	  // The event is dated to the earliest such day; firstObservedDate
+   999	  // keeps the first surviving post-jump row, and the hypothesis text
+  1000	  // discloses the difference. Rows dropped for unusable values carry
+  1001	  // no observation to date a leg to and do not shift the event date.
+  1002	  const eventDate = firstGap.definite.find(({ entry }) => entry.code === 'CURRENCY_CONFLICT')?.date ?? current.date;
+  1003	
+  1004	  // The scan locates potentially relevant windows by their raw close values.
+  1005	  // Candidate-based evidence requires a proven window currency basis.
+  1310	    symbol: current.symbol,
+  1311	    eventDate,
+  1312	    firstObservedDate: current.date,
+  1313	    ...(gapDroppedPrices.length > 0 ? { gapDroppedPrices } : {}),
+  1314	    fromDate: previous.date,
+  1315	    windowStartDate: pre[0]!.date,
+  1316	    windowEndDate: post[post.length - 1]!.date,
+  1317	    candidate: windowCandidate.factor,
+  1318	    windowCandidate,
+  1319	    singleDayRatio: first.singleDayRatio,
+tests/privacy/perf.spec.ts
+91:  priceTolerancePct: number;
+104:  priceTolerancePct: 8,
+119:export const CANDIDATE_SPLIT_RATIOS: readonly { num: bigint; den: bigint }[] = [
+422:    'priceTolerancePct', 'volumeSupportTolerancePct', 'sessionPriceTolerancePct', 'sessionVolumeTolerancePct',
+import { describe, expect, it } from 'vitest';
+import Decimal from 'decimal.js';
+import { runAudit } from '../../src/core/audit';
+import { serializeReport } from '../../src/io/export';
+import {
+  DEFAULT_AUDIT_CONFIG, type AuditConfig, type AuditReport, type CorporateAction, type PriceRow,
+} from '../../src/core/types';
+import { handleAuditRequest } from '../../src/worker/audit.worker';
+import type { WorkerRequest, WorkerResponse } from '../../src/worker/protocol';
+
+const CONFIG: AuditConfig = {
+  ...DEFAULT_AUDIT_CONFIG,
+  priceBasis: 'UNADJUSTED',
+  volumeBasis: 'UNADJUSTED',
+  adjCloseSemantics: 'TOTAL_RETURN_ADJUSTED',
+  dividendsFieldSemantics: 'INCLUDES_CAPITAL_GAINS',
+};
+const EVENT_DATE = '2026-03-10';
+const ASSUMPTION = 'assumes a common currency basis';
+
+async function workerReport(prices: string[], actions: string[], config: AuditConfig = CONFIG) {
+  const encoder = new TextEncoder();
+  const files: WorkerRequest['files'] = [
+    {
+      role: 'prices', fileName: 'prices.csv',
+      bytes: encoder.encode(['symbol,date,open,high,low,close,adj_close,volume,currency', ...prices].join('\n')).buffer,
+    },
+    {
+      role: 'actions', fileName: 'actions.csv',
+      bytes: encoder.encode(['symbol,ex_date,action_type,cash_amount,split_num,split_den,currency', ...actions].join('\n')).buffer,
+    },
+  ];
+  const responses: WorkerResponse[] = [];
+  await handleAuditRequest({ type: 'AUDIT', requestId: 'r11', config, files }, (r) => responses.push(r));
+  const result = responses.find((r) => r.type === 'RESULT');
+  if (!result || result.type !== 'RESULT') throw new Error(`expected RESULT, got ${JSON.stringify(responses)}`);
+  return result.report;
+}
+
+function price(date: string, close: number, sourceRow: number, currency: string | undefined): PriceRow {
+  const value = new Decimal(close);
+  return {
+    symbol: 'X', date, currency, open: value, high: value, low: value, close: value,
+    adjClose: value, volume: 100n, sourceFile: 'prices:prices.csv', sourceRow,
+  };
+}
+
+function action(
+  actionType: CorporateAction['actionType'], amount: number | undefined, sourceRow: number,
+  currency: string | undefined, exDate = EVENT_DATE,
+): CorporateAction {
+  return {
+    symbol: 'X', exDate, actionType, currency,
+    cashAmount: amount === undefined ? undefined : new Decimal(amount),
+    sourceFile: 'actions:actions.csv', sourceRow,
+  };
+}
+
+function coreReport(prices: PriceRow[], actions: CorporateAction[], config: AuditConfig = CONFIG): AuditReport {
+  return runAudit(
+    { prices, actions, intraday: [], manifest: [] }, config, [], { createdAt: '2026-01-01T00:00:00Z' },
+  );
+}
+
+const p=(d:number,c:number)=>`X,2026-03-${String(d).padStart(2,'0')},${c},${c},${c},${c},${c},100,EUR`
+77:it('pre-ex gap',async()=>{
+82:it('zero and gap',async()=>{
+84: const f=runAudit({prices,actions:[{...action('stock_split',undefined,2,'EUR'),splitNum:4n,splitDen:1n}],manifest:[],intraday:[],droppedPrices:[{role:'prices',file:'prices:prices.csv',row:8,code:'INVALID_NUMBER',symbol:'X',date:EVENT_DATE,reliableSymbol:true,reliableDate:true,reliableActionType:false}]},CONFIG,[],{createdAt:'T'}).findings.find(x=>x.category==='SPLIT')!
+88:for(const multi of [false,true])for(const shape of [0,1,2,3])it('gap '+multi+' '+shape,async()=>{
+131:it('conflict first gap gates both legs',async()=>{
+
+exec
+/bin/bash -lc "export npm_config_cache=~/workspace/tmp-cache/npm TMPDIR=~/workspace/tmp-cache/tmp PLAYWRIGHT_BROWSERS_PATH=~/workspace/tmp-cache/playwright; sed -n '66,101p;131,"'$p'"' evidence/review/r12.test.ts; sed -n '119,137p' src/core/types.ts; grep -nE 'expect|limit|runs|Math.min|000' tests/privacy/perf.spec.ts; sed -n '958,990p;1260,1291p' src/core/split-audit.ts; tail /tmp/r13-* |tail -24; grep -n 'SPLIT_WINDOW_SIZE =' src/core/*ts" in /home/hatch/workspace/p048-establishment-r13
+ succeeded in 116ms:
+const bad=(d:number)=>p(d,50).replace(',50,',',bad,')
+const possible=p(8,50).replace('2026-03-08','invalid')
+const record=['X,2026-03-10,stock_split,,4,1,EUR']
+const pre=[p(6,100),p(7,100),p(8,100)]
+const post=[p(11,25),p(12,25),p(13,25),p(14,25)]
+async function get(rows:string[],acts:string[]=[]){
+ const f=(await workerReport(rows,acts)).findings.find(x=>x.category==='SPLIT')!
+ console.log(f.status,f.hypothesis)
+ expect(f.status).not.toBe('CONFIRMED')
+ return f
+}
+it('pre-ex gap',async()=>{
+ const f=await get([...pre,bad(9),p(10,25),...post],record)
+ expect(f.supportingEvidence.find(x=>x.formulaId==='SPLIT.ACTION_RECORD')!.explanation).toContain('is 2026-03-10')
+ expect(f.hypothesis).toContain('surviving-row ratio 4')
+})
+it('zero and gap',async()=>{
+ const prices=[0,0,100,25,25,25].map((c,i)=>price('2026-03-'+String(i+7+Number(i>=3)).padStart(2,'0'),c,i+2,'EUR'))
+ const f=runAudit({prices,actions:[{...action('stock_split',undefined,2,'EUR'),splitNum:4n,splitDen:1n}],manifest:[],intraday:[],droppedPrices:[{role:'prices',file:'prices:prices.csv',row:8,code:'INVALID_NUMBER',symbol:'X',date:EVENT_DATE,reliableSymbol:true,reliableDate:true,reliableActionType:false}]},CONFIG,[],{createdAt:'T'}).findings.find(x=>x.category==='SPLIT')!
+ expect(f.status).toBe('INDETERMINATE')
+ expect(f.hypothesis).toMatch(/ratio is 0 \(surviving-row ratio 4\).*cannot be judged/)
+})
+for(const multi of [false,true])for(const shape of [0,1,2,3])it('gap '+multi+' '+shape,async()=>{
+ const rows=[...pre,p(9,100),...(shape&1?[bad(10)]:[]),...(shape&2?[possible]:[]),...(multi?[p(11,50)]:[]),...post.slice(+multi)]
+ const r=await workerReport(rows,[])
+ const f=r.findings.find(x=>x.category==='SPLIT')!
+ const legs=f.supportingEvidence.filter(x=>x.formulaId.endsWith('SINGLE_DAY_RATIO'))
+ expect(legs.map(x=>x.observed)).toEqual(multi?['2','2']:shape?['4']:[])
+ if(shape){
+ const l=legs[0]!
+ expect(l.explanation.includes('spanning')).toBe(Boolean(shape&1))
+ expect(l.explanation.includes('may fall')).toBe(Boolean(shape&2))
+ expect(l.rowRefs.map(x=>x.row)).toEqual(expect.arrayContaining(shape===3?[6,7]:[6]))
+ expect(f.status).not.toBe('CONFIRMED')
+ }
+ expect(serializeReport({...r,createdAt:'T'})).toEqual(serializeReport({...await workerReport(rows,[]),createdAt:'T'}))
+it('conflict first gap gates both legs',async()=>{
+ const f=await get([...pre,p(9,100),p(10,60).replace('EUR','USD'),p(11,50),...post.slice(1)])
+ expect(f.eventDate).toBe(EVENT_DATE)
+ expect(f.status).toBe('INDETERMINATE')
+ expect(f.hypothesis).toContain('cannot be judged')
+ expect(f.supportingEvidence.some(x=>x.formulaId.endsWith('SINGLE_DAY_RATIO'))).toBe(false)
+})
+export const CANDIDATE_SPLIT_RATIOS: readonly { num: bigint; den: bigint }[] = [
+  { num: 2n, den: 1n },
+  { num: 3n, den: 1n },
+  { num: 4n, den: 1n },
+  { num: 5n, den: 1n },
+  { num: 10n, den: 1n },
+  { num: 20n, den: 1n },
+  { num: 1n, den: 2n },
+  { num: 1n, den: 3n },
+  { num: 1n, den: 4n },
+  { num: 1n, den: 5n },
+  { num: 1n, den: 10n },
+  { num: 1n, den: 20n },
+];
+
+export const REPORT_SCHEMA_VERSION = 'actionaudit.report/v1';
+
+// RowRef refines Book §7.2's number[] to retain the source file identity alongside each physical row.
+export interface RowRef {
+5:import { expect, test, type Page } from '@playwright/test';
+10://   50,000 daily rows   <= 5s
+11://   250,000 intraday    <= 8s
+17:// latency — single-shot runs of the intraday case measured 8074 ms and
+20:// Each case therefore runs three timed attempts and asserts the minimum
+22:// Book's limit unchanged. Every attempt's milliseconds and the load
+45:  expectSplitFinding?: boolean;
+48:async function timedAttempt(page: Page, files: Record<string, string>, expectation: PerfExpectation): Promise<number> {
+56:    await expect(page.getByTestId(`slot-${role}`)).toContainText(path.split('/').pop()!, { timeout: 60_000 });
+57:    await expect(page.getByTestId(`mapping-${role}-close`)).toBeVisible({ timeout: 60_000 });
+59:  await expect(page.getByTestId('continue-profile')).toBeEnabled({ timeout: 60_000 });
+63:  await expect(page.getByTestId('timeline-chart')).toBeVisible({ timeout: 120_000 });
+65:  await expect(page.getByTestId('error-box')).toHaveCount(0);
+68:  for (const [role, rowCount] of Object.entries(expectation.rowCounts)) {
+69:    await expect(page.getByTestId(`manifest-rowcount-${role}`)).toHaveText(rowCount);
+71:  if (expectation.expectSplitFinding) {
+72:    await expect(page.locator('[data-category="SPLIT"]').first()).toBeVisible();
+80:  limitMs: number,
+82:  expectation: PerfExpectation,
+86:    const elapsed = await timedAttempt(page, files, expectation);
+90:  const best = Math.min(...attempts);
+93:    `${label}: min ${best} ms of [${attempts.join(', ')}] (limit ${limitMs} ms) -> ${best <= limitMs ? 'PASS' : 'FAIL'}\n`,
+95:  expect(best, `${label} min-of-3 ${best} ms (attempts ${attempts.join(', ')}), limit ${limitMs} ms`)
+96:    .toBeLessThanOrEqual(limitMs);
+99:test('perf: 50,000 daily rows audit within 5s', async ({ page }) => {
+100:  test.setTimeout(300_000);
+104:    { prices: join(PERF_DIR, 'perf-prices-50000.csv') },
+105:    5_000,
+106:    '50000 daily rows',
+107:    { rowCounts: { prices: '50000' } },
+109:  await screenshot(page, 'T012-perf-50000-daily.png');
+110:  expect(consoleErrors, `console errors: ${consoleErrors.join(' | ')}`).toEqual([]);
+113:test('perf: 250,000 intraday rows audit within 8s', async ({ page }) => {
+114:  test.setTimeout(300_000);
+120:      intraday: join(PERF_DIR, 'perf-intraday-250000.csv'),
+122:    8_000,
+123:    '250000 intraday rows',
+124:    { rowCounts: { prices: '2500', intraday: '250000' }, expectSplitFinding: true },
+126:  await screenshot(page, 'T012-perf-250000-intraday.png');
+127:  expect(consoleErrors, `console errors: ${consoleErrors.join(' | ')}`).toEqual([]);
+  const { pre, post } = anchorWindows(rows, first.index, last.index, prevAnchorIndex, nextAnchorIndex);
+  const interior = rows.slice(first.index, last.index);
+  // Fix-2: dropped rows inside the hypothesis window downgrade like
+  // any split check (the no-record cap already keeps this at
+  // SUSPECTED or below, so the downgrade is recorded as evidence and
+  // missing input). Computed before the currency gate and the
+  // record-existence evidence: fix-4 K-02 five-tier wording needs
+  // the dropped action rows, and fix-9 F-01 puts certain
+  // currency-conflict price drops inside the gate set.
+  const dropped = affectingDroppedRows(
+    current.symbol, pre, post,
+    {
+      prevExDate: prevAnchorIndex !== undefined ? rows[prevAnchorIndex]!.date : undefined,
+      nextExDate: nextAnchorIndex !== undefined ? rows[nextAnchorIndex]!.date : undefined,
+    },
+    droppedPrices, droppedActions,
+  );
+  const droppedRowRefs = dropped.map(({ entry }) => ({ file: entry.file, row: entry.row }));
+  const gateRows = [...pre, ...interior, ...post];
+  const currencyEvidence = unprovenWindowCurrencyEvidence(
+    gateRows, 'SPLIT.HYPOTHESIS.CURRENCY_BASIS_UNPROVEN',
+    droppedCurrencyConflictRows(dropped),
+  );
+  const priceCurrencyBasisProven = currencyEvidence === undefined;
+  const commonCurrencyBasisAssumed = priceCurrencyBasisProven
+    && gateRows.every((row) => row.currency === undefined);
+  const anchorGap = (start: string, end: string) => {
+    const { definite, possible } = gapDroppedPriceRows(dropped, start, end, false);
+    return {
+      definite: definite.sort((a, b) => compareText(a.date, b.date)),
+      possible,
+    };
+  };
+    }
+  }
+
+  if (volumeSupport === 'SUPPORTS' && volumeRatio !== undefined) {
+    supportingEvidence.push({
+      formulaId: 'SPLIT.HYPOTHESIS.VOLUME_RATIO',
+      observed: decimalToString(volumeRatio),
+      expected: decimalToString(
+        config.volumeBasis === 'UNADJUSTED' ? windowCandidate.factor.ratio : new Decimal(1),
+      ),
+      rowRefs: windowRefs,
+      explanation:
+        'The window-median volume ratio weakly corroborates the candidate split ratio; '
+        + 'volume corroboration alone cannot confirm a split.',
+    });
+  } else if (volumeSupport === 'CONTRADICTS' && volumeRatio !== undefined) {
+    counterEvidence.push({
+      formulaId: 'SPLIT.HYPOTHESIS.VOLUME_RATIO',
+      observed: decimalToString(volumeRatio),
+      expected: decimalToString(
+        config.volumeBasis === 'UNADJUSTED' ? windowCandidate.factor.ratio : new Decimal(1),
+      ),
+      rowRefs: windowRefs,
+      explanation:
+        'The window-median volume ratio does not support the candidate split ratio.',
+    });
+  } else if (volumeSupport === 'MISSING') {
+    missingEvidence.push(
+      'Volume corroboration is unavailable because a window median volume is zero or missing.',
+    );
+  } else if (priceCurrencyBasisProven) {
+    missingEvidence.push(
+
+> actionaudit@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /home/hatch/workspace/p048-establishment-r13
+
+src/core/split-audit.ts:14:export const SPLIT_WINDOW_SIZE = 5;
+
+exec
+/bin/bash -lc "export npm_config_cache=~/workspace/tmp-cache/npm TMPDIR=~/workspace/tmp-cache/tmp PLAYWRIGHT_BROWSERS_PATH=~/workspace/tmp-cache/playwright; sed -n '194,212p;795,809p;1030,1048p;523,546p' src/core/split-audit.ts; ls -l /tmp/r13*; tail -8 /tmp/r13-test; grep -n 'volume\\|零量' 05_code_review/REVIEW_REPORT_R12.md |cut -c1-300; grep -n 'function .*Split' src/core/split-audit.ts" in /home/hatch/workspace/p048-establishment-r13
+ succeeded in 222ms:
+function checkSide(
+  basis: PriceBasis, splitRatio: Decimal, numerator: Decimal | undefined,
+  denominator: Decimal | undefined, tolerancePct: number,
+): SplitSideCheck {
+  const side: SplitSideCheck = { basis };
+  if (basis === 'UNADJUSTED') side.expectedRatio = splitRatio;
+  if (basis === 'SPLIT_ADJUSTED') side.expectedRatio = new Decimal(1);
+  if (numerator !== undefined && denominator !== undefined) {
+    const observedRatio = ratioOrUndefined(numerator, denominator);
+    if (observedRatio !== undefined) side.observedRatio = observedRatio;
+  }
+  const { observedRatio, expectedRatio } = side;
+  if (observedRatio !== undefined && expectedRatio !== undefined) {
+    side.relativeResidual = relativeResidual(observedRatio, expectedRatio);
+    side.supported = withinRelativeTolerance(observedRatio, expectedRatio, tolerancePct);
+  }
+  return side;
+}
+
+  const firstPost = post[0];
+  let firstPostEvidence = '';
+  if (firstPost !== undefined) {
+    const { definite, possible } = gapDroppedPriceRows(dropped, exDate, firstPost.date);
+    const gapRows = [...definite, ...possible];
+    if (gapRows.length === 0) {
+      firstPostEvidence = ` The first trading day on or after the ex-date in the price data is ${firstPost.date}.`;
+    } else {
+      const gapText = droppedPriceGapText(gapRows);
+      firstPostEvidence = ` The first surviving usable price row on or after the ex-date is ${firstPost.date}. `
+        + gapText.charAt(0).toUpperCase() + gapText.slice(1)
+        + ', so the first trading day in the supplied price data cannot be proven from the surviving rows.';
+      actionRecordRefs.push(...gapRows.map(({ entry }) => ({ file: entry.file, row: entry.row })));
+    }
+  }
+  const supportingEvidence: EvidenceItem[] = [{
+    formulaId: 'SPLIT.ACTION_RECORD',
+    observed: `${splitNum}:${splitDen}`,
+    rowRefs: actionRecordRefs,
+    explanation:
+      `The corporate action record declares a ${action.actionType} ex-date ${exDate}.`
+      + firstPostEvidence,
+  }];
+  const counterEvidence: EvidenceItem[] = [];
+  'A currency or unit change in the source data can mimic a split ratio.',
+  'A provider basis change (adjusted vs unadjusted history) can mimic a split ratio.',
+];
+
+function hypothesisVolumeSupport(
+  volumeRatio: Decimal | undefined, candidateRatio: Decimal, config: AuditConfig,
+): VolumeSupport {
+  if (volumeRatio === undefined) return 'MISSING';
+  if (config.volumeBasis === 'UNKNOWN') return 'UNDECLARED_BASIS';
+  const expected = config.volumeBasis === 'UNADJUSTED' ? candidateRatio : new Decimal(1);
+  return withinRelativeTolerance(volumeRatio, expected, config.volumeSupportTolerancePct)
+    ? 'SUPPORTS'
+    : 'CONTRADICTS';
+}
+
+
+  const preMedianVolume = medianDecimal(pre.map((row) => decimalFromBigInt(row.volume)));
+  const postMedianVolume = medianDecimal(post.map((row) => decimalFromBigInt(row.volume)));
+  const volumeRatio = preMedianVolume !== undefined && postMedianVolume !== undefined
+    ? ratioOrUndefined(postMedianVolume, preMedianVolume)
+    : undefined;
+  const volumeSupport = priceCurrencyBasisProven
+    ? hypothesisVolumeSupport(volumeRatio, windowCandidate.factor.ratio, config)
+    : 'UNPROVEN_PRICE_CURRENCY';
+
+  const preRowRefs = pre.map(rowRef);
+  const postRowRefs = post.map(rowRef);
+  const windowRefs = [...preRowRefs, ...postRowRefs];
+
+  const supportingEvidence: EvidenceItem[] = priceCurrencyBasisProven ? [{
+    formulaId: 'SPLIT.HYPOTHESIS.PRICE_RATIO',
+    observed: decimalToString(priceRatio),
+    expected: decimalToString(windowCandidate.factor.ratio),
+    rowRefs: windowRefs,
+-rw-rw---- 1 root root 1659 Dec 13 10:12 /tmp/r13-
+tail: cannot open '/tmp/r13-test' for reading: No such file or directory
+24:export function splitFactor(num: bigint, den: bigint): SplitFactor {
+29:export function cumulativeSplitFactors(
+124:function isValidSplitAction(action: CorporateAction): action is ValidSplitAction {
+429:function splitConclusion(price: SplitSideCheck, volume: SplitSideCheck, priceTolerancePct: number): AuditStatus {
+486:function checkSplitWindow(
+630:export function checkSplitEvent(
+643:export function checkSplitEvents(
+697:export function selectSplitCandidate(priceRatio: Decimal): SplitCandidateSelection {
+714:function legIsSplitLike(ratio: Decimal): boolean {
+1358:export function detectSplitHypotheses(
+
+exec
+/bin/bash -lc "export npm_config_cache=~/workspace/tmp-cache/npm TMPDIR=~/workspace/tmp-cache/tmp PLAYWRIGHT_BROWSERS_PATH=~/workspace/tmp-cache/playwright; tail -15 /tmp/r13-; sed -n '1358,1369p;429,447p' src/core/split-audit.ts; grep -nE 'it\\(' tests/unit/repro-r12-astra.test.ts" in /home/hatch/workspace/p048-establishment-r13
+ succeeded in 113ms:
+     × AA-07: oracle output equals the hand-derived expected values 194ms
+     × AA-08: oracle output equals the hand-derived expected values 213ms
+     × is deterministic: repeated oracle runs are byte-identical 301ms
+     × aggregates AA-07 sessions by timestamp order when intraday rows are shuffled 190ms
+     × orders bars by actual instant across differing UTC offsets 187ms
+     × keeps file order for bars sharing the same instant 204ms
+     × orders sub-millisecond bars by instant in TS and oracle alike (R-10) 186ms
+     × N-09 anchor merging: 100 -> 50 -> 25 is one combined 4:1 hypothesis in TS and oracle 195ms
+     × N-09 INCLUDES derived ordinary: oracle derives ordinary = cash - capital gain like TS 145ms
+     × N-09 missing-amount chain break and AdjClose-independent theory chain agree 179ms
+     × N-09 same-day multi-split: oracle accumulates both factors without crashing 196ms
+     × never confirms a split without an action record (AA-03 guard) 186ms
+ ❯ tests/unit/split-hypothesis.test.ts (14 tests | 1 failed) 12457ms
+   ❯ split-like hypotheses (T006) (10)
+     × chooses the jump candidate from the window median, in line with the oracle (R-18) 186ms
+function splitConclusion(price: SplitSideCheck, volume: SplitSideCheck, priceTolerancePct: number): AuditStatus {
+  // Price support requires usable windows and proven price and currency bases.
+  if (price.supported === undefined) return 'INDETERMINATE';
+  if (!price.supported) {
+    const { observedRatio, expectedRatio } = price;
+    if (observedRatio !== undefined && expectedRatio !== undefined
+      && matchedAlternativeCandidate(observedRatio, expectedRatio, priceTolerancePct) !== undefined) {
+      return 'CONFIRMED_INCONSISTENCY';
+    }
+    return 'SUSPECTED_ANOMALY';
+  }
+  // Plan §0.5: an unknown volume basis (or an uncomputable volume ratio) must
+  // never be reported as CONSISTENT, even when the price factor checks out.
+  if (volume.supported === undefined) return 'INDETERMINATE';
+  if (volume.supported === false) return 'SUSPECTED_ANOMALY';
+  return 'CONSISTENT';
+}
+
+function addSideEvidence(
+export function detectSplitHypotheses(
+  prices: readonly PriceRow[], actions: readonly CorporateAction[], config: AuditConfig,
+  droppedPrices: readonly DroppedRow[] = [],
+  droppedActions: readonly DroppedRow[] = [],
+  unavailableFiles: Partial<Record<'prices' | 'actions' | 'intraday', string>> = {},
+  notProvidedFiles: Partial<Record<'prices' | 'actions' | 'intraday', true>> = {},
+): SplitHypothesis[] {
+  const pricesBySymbol = new Map<string, PriceRow[]>();
+  for (const row of prices) {
+    const rows = pricesBySymbol.get(row.symbol) ?? [];
+    rows.push(row);
+    pricesBySymbol.set(row.symbol, rows);
+60:  return runAudit(
+77:it('pre-ex gap',async()=>{
+82:it('zero and gap',async()=>{
+84: const f=runAudit({prices,actions:[{...action('stock_split',undefined,2,'EUR'),splitNum:4n,splitDen:1n}],manifest:[],intraday:[],droppedPrices:[{role:'prices',file:'prices:prices.csv',row:8,code:'INVALID_NUMBER',symbol:'X',date:EVENT_DATE,reliableSymbol:true,reliableDate:true,reliableActionType:false}]},CONFIG,[],{createdAt:'T'}).findings.find(x=>x.category==='SPLIT')!
+88:for(const multi of [false,true])for(const shape of [0,1,2,3])it('gap '+multi+' '+shape,async()=>{
+103:it('single date distinguishes median from anchor',async()=>{
+108:it('joint zero',()=>{
+117:it('unscored leg',async()=>{
+121:it('three dates and leg observations',async()=>{
+131:it('conflict first gap gates both legs',async()=>{
+
+codex
+Both migrated test files match their originals byte for byte. Typecheck passed. The unit run is showing oracle failures, so I’ll check the cause while I build the boundary probes.
+exec
+/bin/bash -lc "export npm_config_cache=~/workspace/tmp-cache/npm TMPDIR=~/workspace/tmp-cache/tmp PLAYWRIGHT_BROWSERS_PATH=~/workspace/tmp-cache/playwright; tail -12 /tmp/r13-; grep -nE 'spawnSync|python3' tests/unit/*oracle*; cat package.json|grep -E 'test\"|verify:fixtures'; sed -n '108,117p' evidence/review/r12.test.ts" in /home/hatch/workspace/p048-establishment-r13
+ succeeded in 119ms:
+     × N-09 INCLUDES derived ordinary: oracle derives ordinary = cash - capital gain like TS 145ms
+     × N-09 missing-amount chain break and AdjClose-independent theory chain agree 179ms
+     × N-09 same-day multi-split: oracle accumulates both factors without crashing 196ms
+     × never confirms a split without an action record (AA-03 guard) 186ms
+ ❯ tests/unit/split-hypothesis.test.ts (14 tests | 1 failed) 12457ms
+   ❯ split-like hypotheses (T006) (10)
+     × chooses the jump candidate from the window median, in line with the oracle (R-18) 186ms
+ ❯ tests/unit/split-audit.test.ts (16 tests | 3 failed) 794ms
+   ❯ split event checks against fixtures and oracle (T005) (13)
+     × matches oracle cumulative factors across multiple events 224ms
+     × accumulates split factors per symbol in line with the oracle (R-18) 200ms
+     × matches the oracle on a reverse split 266ms
+20:  const stdout = execFileSync('python3', [ORACLE, dir], { encoding: 'utf8' });
+51:    const first = execFileSync('python3', [ORACLE, dir], { encoding: 'utf8' });
+52:    const second = execFileSync('python3', [ORACLE, dir], { encoding: 'utf8' });
+65:      const stdout = execFileSync('python3', [ORACLE, dir], { encoding: 'utf8' });
+157:      const stdout = execFileSync('python3', [ORACLE, dir], { encoding: 'utf8' });
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "verify:fixtures": "node scripts/verify-fixtures.mjs"
+    "@playwright/test": "^1.66.0",
+    "vitest": "^5.1.2"
+it('joint zero',()=>{
+ const r=coreReport([price('2026-03-09',0,2,'USD'),price('2026-03-12',98,3,'EUR')],[action('cash_dividend',2,2,'EUR'),action('return_of_capital',0,3,'GBP'),action('cash_dividend',1,4,'USD','2026-03-11'),action('return_of_capital',0,5,undefined)])
+ const fs=r.findings.filter(x=>x.category==='DISTRIBUTION')
+ expect(fs).toHaveLength(2)
+ for(const f of fs){
+ expect(f.missingEvidence.join(' ')).toContain('prices:prices.csv:2 (USD)')
+ expect(JSON.stringify(f)).not.toContain('actions:actions.csv:3 (GBP)')
+ }
+})
+it('unscored leg',async()=>{
+
+exec
+/bin/bash -lc "export npm_config_cache=~/workspace/tmp-cache/npm TMPDIR=~/workspace/tmp-cache/tmp PLAYWRIGHT_BROWSERS_PATH=~/workspace/tmp-cache/playwright; tail -10 /tmp/r13-; head -20 tests/unit/*oracle*; grep -n 'expected\\|conclusion' scripts/verify-fixtures.mjs|tail" in /home/hatch/workspace/p048-establishment-r13
+ succeeded in 125ms:
+   ❯ split-like hypotheses (T006) (10)
+     × chooses the jump candidate from the window median, in line with the oracle (R-18) 186ms
+ ❯ tests/unit/split-audit.test.ts (16 tests | 3 failed) 794ms
+   ❯ split event checks against fixtures and oracle (T005) (13)
+     × matches oracle cumulative factors across multiple events 224ms
+     × accumulates split factors per symbol in line with the oracle (R-18) 200ms
+     × matches the oracle on a reverse split 266ms
+ ❯ tests/unit/distribution-audit.test.ts (20 tests | 1 failed) 423ms
+   ❯ distribution downgrades and grouping (T007) (7)
+     × accumulates multipliers across ex-dates in line with the oracle 296ms
+import { execFileSync } from 'node:child_process';
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { decimalToString } from '../../src/core/decimal';
+import { checkDistributionEvents } from '../../src/core/distribution-audit';
+import { checkSessions } from '../../src/core/session-audit';
+import { cumulativeSplitFactors, detectSplitHypotheses, splitFactor } from '../../src/core/split-audit';
+import {
+  AUDIT_STATUSES, DEFAULT_AUDIT_CONFIG, type AuditConfig,
+} from '../../src/core/types';
+import { parseActionsCsv, parseIntradayBytes, parsePricesBytes, parsePricesCsv } from '../../src/io/csv';
+
+const FIXTURE_IDS = ['AA-01', 'AA-02', 'AA-03', 'AA-04', 'AA-05', 'AA-06', 'AA-07', 'AA-08'];
+const ORACLE = join(process.cwd(), 'oracle', 'reference_math.py');
+
+function runOracle(fixtureId: string): unknown {
+  const dir = join(process.cwd(), 'tests', 'fixtures', fixtureId);
+  const stdout = execFileSync('python3', [ORACLE, dir], { encoding: 'utf8' });
+75:    `${id} fixture.json expectedStatus in four states`,
+76:    FOUR_STATES.includes(fixture.expectedStatus),
+77:    `expectedStatus=${JSON.stringify(fixture.expectedStatus)}`,
+84:  let expected;
+86:    expected = JSON.parse(readFileSync(join(dir, 'expected.json'), 'utf8'));
+88:    check(`${id} expected.json readable`, false, String(error));
+99:  const diff = firstDiff(oracleOut, expected, id);
+100:  check(`${id} expected.json == oracle (field for field)`, diff === null, diff ?? '');
+124:const expectedRatios = ['2/1', '3/1', '4/1', '5/1', '10/1', '20/1', '1/2', '1/3', '1/4', '1/5', '1/10', '1/20'];
+127:  canonical([...ratioPairs].sort()) === canonical([...expectedRatios].sort()),
+
+exec
+/bin/bash -lc "export npm_config_cache=~/workspace/tmp-cache/npm TMPDIR=~/workspace/tmp-cache/tmp PLAYWRIGHT_BROWSERS_PATH=~/workspace/tmp-cache/playwright; python3 oracle/reference_math.py tests/fixtures/AA-01 |head; tail /tmp/r13-; which python3; node -e 'console.log(require(\"child_process\").spawnSync(\"python3\",[\"--version\"]).error)'" in /home/hatch/workspace/p048-establishment-r13
+ succeeded in 52611ms:
+## p048-r13
+?? evidence/review/astra_output_round13.txt
+?? evidence/review/astra_prompt_round13.md
+1e52bcb
+run typecheck 0
+
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+test 1
+ Test Files  4 failed | 54 passed (58)
+      Tests  23 failed | 661 passed (684)
+   Start at  10:12:03
+   Duration  33.03s (tests 76%, import 12%, transform 10%, worker 2%)
+
+    Isolate  58 workers spawned · ~585ms startup each (spawn + environment, per file)
+             at least ~10.73s faster with isolate: false — reuses workers across files instead of one per file
+
+run verify:fixtures 1
+PASS types.ts LIMITS maxActionRows 10000
+PASS types.ts LIMITS maxIntradayRows 250000
+PASS types.ts LIMITS maxFileBytes 25 MiB
+PASS types.ts DEFAULT_AUDIT_CONFIG priceTolerancePct 8
+PASS types.ts DEFAULT_AUDIT_CONFIG volumeSupportTolerancePct 45
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionPriceTolerancePct 0.1
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionVolumeTolerancePct 0.5
+verify:fixtures FAILED (8 check(s))
+
+ succeeded in 391ms:
+{
+  "fixture": "AA-01",
+  "splits": [
+    {
+      "exDate": "2026-03-09",
+      "num": "2",
+      "den": "1",
+      "ratio": "2",
+      "priceFactor": "0.5",
+      "volumeFactor": "2"
+PASS types.ts LIMITS maxSymbols 20
+PASS types.ts LIMITS maxPriceRows 100000
+PASS types.ts LIMITS maxActionRows 10000
+PASS types.ts LIMITS maxIntradayRows 250000
+PASS types.ts LIMITS maxFileBytes 25 MiB
+PASS types.ts DEFAULT_AUDIT_CONFIG priceTolerancePct 8
+PASS types.ts DEFAULT_AUDIT_CONFIG volumeSupportTolerancePct 45
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionPriceTolerancePct 0.1
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionVolumeTolerancePct 0.5
+verify:fixtures FAILED (8 check(s))
+/usr/bin/python3
+Error: spawnSync python3 EPERM
+    at Object.spawnSync (node:internal/child_process:1191:20)
+    at Object.spawnSync (node:child_process:929:24)
+    at [eval]:1:38
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+    at node:internal/main/eval_string:71:3 {
+  errno: -1,
+  code: 'EPERM',
+  syscall: 'spawnSync python3',
+  path: 'python3',
+  spawnargs: [ '--version' ]
+}
+
+exec
+/bin/bash -lc 'export npm_config_cache=~/workspace/tmp-cache/npm TMPDIR=~/workspace/tmp-cache/tmp PLAYWRIGHT_BROWSERS_PATH=~/workspace/tmp-cache/playwright; npm run verify:fixtures >/tmp/r13fixtures 2>&1; echo fixtures=$?; tail -2 /tmp/r13fixtures; npm test >/tmp/r13unit 2>&1; echo unit=$?; tail -10 /tmp/r13unit' in /home/hatch/workspace/p048-establishment-r13
+exec
+/bin/bash -lc "export npm_config_cache=~/workspace/tmp-cache/npm TMPDIR=~/workspace/tmp-cache/tmp PLAYWRIGHT_BROWSERS_PATH=~/workspace/tmp-cache/playwright; cd evidence/review
+sed s/r12/r13/ vitest.r12.config.ts > vitest.r13.config.ts
+head -70 r12.test.ts > r13.test.ts
+cat >> r13.test.ts <<'EOF'
+import { detectSplitHypotheses, checkSplitEvent } from '../../src/core/split-audit'
+const day=(i:number)=>'2026-03-'+String(i).padStart(2,'0')
+const rows=(cs:number[])=>cs.map((c,i)=>price(day(i+5),c,i+2,'EUR'))
+const split=(d=10)=>({...action('stock_split',undefined,d,'EUR',day(d)),splitNum:4n,splitDen:1n})
+const finding=(r:AuditReport)=>r.findings.find(f=>f.category==='SPLIT')"'!
+for(const x of [1.2,1.42,1.5,2.5,7.07,.65,.909,2,1.84,2.16]){
+ for(const merged of [true,false])it((merged?'"'merged ':'single ')+x,()=>{
+ const a=Math.round(x*1000)
+ const k=x<1?.94:x===2.5?1.045:x===2||x===1.84||x===2.16?1:1.078
+ const cs=merged?[a,a,a,a,a,1000,a/4,a/4,a/4,a/4,a/4]:
+ [a*k*k,a*k*k,a*k*k,a*k,a,1000,1000/k,1000/k/k,1000/k/k,1000/k/k]
+ const f=finding(coreReport(rows(cs),[]))
+ if("'!merged && [1.2,.909].includes(x)){expect(f).toBeUndefined();return}
+ console.log(f?.status,f?.hypothesis)
+ expect(f.status).toMatch(/SUSPECTED|INDETERMINATE/)
+ expect(f.hypothesis).toContain('"'window '+day(5)+' to '+day(cs.length+4))
+ expect(f.hypothesis).toContain('ratio of '+x+' on '+day(10))
+ expect(f.hypothesis.includes('split-like ratio of '+x+' on')).toBe([2,1.84,2.16].includes(x))
+ })
+}
+for(const d of [8,9,10,11,0])it('drop '+d,async()=>{
+ const f=finding(await workerReport([...pre,d?bad(d):possible,...post],record))
+ expect(f.hypothesis).toContain(([8,11].includes(d)?'single-day':'surviving-row')+' ratio 4')
+ expect(f.supportingEvidence.find(e=>e.formulaId==='SPLIT.ACTION_RECORD')"'!.explanation.includes('"'cannot be proven')).toBe("'!d||d===10)
+})
+it('"'same date cannot bind record',()=>{
+ const rs=rows([100,25]);rs[1]"'!.date=rs[0]!.date
+ expect(detectSplitHypotheses(rs,[split(5)],CONFIG).some(h=>h.declaredExDate)).toBe(false)
+})
+it('"'neighbors',()=>{
+ const h=detectSplitHypotheses(rows([100,100,100,100,100,25,25,25,25,25]),[split(7),split(),split(13)],CONFIG).find(h=>h.eventDate===EVENT_DATE)"'!
+ expect([h.windowStartDate,h.windowEndDate]).toEqual([day(7),day(12)])
+})
+for(const side of ['"'pre','post'])it('volume '+side,()=>{
+ const rs=rows([100,100,100,100,100,25,25,25])
+ rs.forEach((r,i)=>{if((i<5)===(side==='pre'))r.volume=0n})
+ const c=checkSplitEvent(rs,split(),CONFIG)
+ console.log(c.volume,c.missingEvidence,finding(coreReport(rs,[])).hypothesis)
+ expect(c.volume.observedRatio?.toString()).toBe(side==='pre'?undefined:'0')
+})
+it('stable mixed gap',async()=>{
+ const run=async()=>serializeReport({...await workerReport([...pre,bad(10),possible,bad(9),p(11,50),...post.slice(1)],[]),createdAt:'T'})
+ expect(await run()).toEqual(await run())
+})
+EOF
+tail -2 /tmp/r13fixtures; tail -4 /tmp/r13unit
+cd ../..
+node_modules/.bin/vitest run --config evidence/review/vitest.r13.config.ts --reporter verbose >/tmp/probe13 2>&1; echo "'$?; grep -E '"'×|Tests |SUSPECTED|INDETERMINATE|Error:' /tmp/probe13|head -40" in /home/hatch/workspace/p048-establishment-r13
+ succeeded in 7720ms:
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionVolumeTolerancePct 0.5
+verify:fixtures OK (all checks passed)
+
+
+ RUN  v5.1.2 /home/hatch/workspace/p048-establishment-r13
+
+1
+SUSPECTED_ANOMALY X close moved by a close ratio of 1.2 on 2026-03-10 and by a further split-like ratio of 3.333333333333333333333333333 on 2026-03-11, a combined window ratio of 4 (window 2026-03-05 to 2026-03-15; candidate 4:1, window-median volume ratio 1) with no split action record.
+SUSPECTED_ANOMALY X close moved by a split-like ratio of 1.42 on 2026-03-10 and by a further split-like ratio of 2.816901408450704225352112676 on 2026-03-11, a combined window ratio of 4 (window 2026-03-05 to 2026-03-15; candidate 4:1, window-median volume ratio 1) with no split action record.
+SUSPECTED_ANOMALY X close moved by a split-like ratio of 1.42 on 2026-03-10, a window-median ratio of 1.917623696739520331783416762 (window 2026-03-05 to 2026-03-14; candidate 2:1, window-median volume ratio 1) with no split action record.
+SUSPECTED_ANOMALY X close moved by a split-like ratio of 1.5 on 2026-03-10 and by a further split-like ratio of 2.666666666666666666666666667 on 2026-03-11, a combined window ratio of 4 (window 2026-03-05 to 2026-03-15; candidate 4:1, window-median volume ratio 1) with no split action record.
+ × evidence/review/r13.test.ts > merged 1.42 178ms
+ × evidence/review/r13.test.ts > single 1.42 96ms
+SUSPECTED_ANOMALY X close moved by a split-like ratio of 1.5 on 2026-03-10, a window-median ratio of 2.025658834584000582892240242 (window 2026-03-05 to 2026-03-14; candidate 2:1, window-median volume ratio 1) with no split action record.
+SUSPECTED_ANOMALY X close moved by a split-like ratio of 2.5 on 2026-03-10 and by a further split-like ratio of 1.6 on 2026-03-11, a combined window ratio of 4 (window 2026-03-05 to 2026-03-15; candidate 4:1, window-median volume ratio 1) with no split action record.
+SUSPECTED_ANOMALY X close moved by a split-like ratio of 2.5 on 2026-03-10, a window-median ratio of 2.981296501562499663396718491 (window 2026-03-05 to 2026-03-14; candidate 3:1, window-median volume ratio 1) with no split action record.
+ × evidence/review/r13.test.ts > merged 1.5 17ms
+ × evidence/review/r13.test.ts > single 1.5 17ms
+ × evidence/review/r13.test.ts > merged 2.5 74ms
+SUSPECTED_ANOMALY X close moved by a split-like ratio of 7.07 on 2026-03-10 and by a further split-like ratio of 0.5657708628005657708628005658 on 2026-03-11, a combined window ratio of 4 (window 2026-03-05 to 2026-03-15; candidate 4:1, window-median volume ratio 1) with no split action record.
+SUSPECTED_ANOMALY X close moved by a split-like ratio of 7.07 on 2026-03-10, a window-median ratio of 9.547605307005921651907575008 (window 2026-03-05 to 2026-03-14; candidate 10:1, window-median volume ratio 1) with no split action record.
+SUSPECTED_ANOMALY X close moved by a split-like ratio of 0.65 on 2026-03-10 and by a further split-like ratio of 6.153846153846153846153846154 on 2026-03-11, a combined window ratio of 4 (window 2026-03-05 to 2026-03-15; candidate 4:1, window-median volume ratio 1) with no split action record.
+ × evidence/review/r13.test.ts > single 2.5 18ms
+ × evidence/review/r13.test.ts > merged 7.07 78ms
+ × evidence/review/r13.test.ts > single 7.07 9ms
+SUSPECTED_ANOMALY X close moved by a split-like ratio of 0.65 on 2026-03-10, a window-median ratio of 0.5074868239999998435149687462 (window 2026-03-05 to 2026-03-14; candidate 1:2, window-median volume ratio 1) with no split action record.
+SUSPECTED_ANOMALY X close moved by a close ratio of 0.909 on 2026-03-10 and by a further split-like ratio of 4.4004400440044004400440044 on 2026-03-11, a combined window ratio of 4 (window 2026-03-05 to 2026-03-15; candidate 4:1, window-median volume ratio 1) with no split action record.
+ × evidence/review/r13.test.ts > merged 0.65 89ms
+ × evidence/review/r13.test.ts > single 0.65 30ms
+SUSPECTED_ANOMALY X close moved by a split-like ratio of 2 on 2026-03-10 and by a further split-like ratio of 2 on 2026-03-11, a combined window ratio of 4 (window 2026-03-05 to 2026-03-15; candidate 4:1, window-median volume ratio 1) with no split action record.
+SUSPECTED_ANOMALY X close moved by a split-like ratio of 2 on 2026-03-10, a window-median ratio of 2 (window 2026-03-05 to 2026-03-14; candidate 2:1, window-median volume ratio 1) with no split action record.
+SUSPECTED_ANOMALY X close moved by a split-like ratio of 1.84 on 2026-03-10 and by a further split-like ratio of 2.173913043478260869565217391 on 2026-03-11, a combined window ratio of 4 (window 2026-03-05 to 2026-03-15; candidate 4:1, window-median volume ratio 1) with no split action record.
+SUSPECTED_ANOMALY X close moved by a split-like ratio of 1.84 on 2026-03-10, a window-median ratio of 1.84 (window 2026-03-05 to 2026-03-14; candidate 2:1, window-median volume ratio 1) with no split action record.
+SUSPECTED_ANOMALY X close moved by a split-like ratio of 2.16 on 2026-03-10 and by a further split-like ratio of 1.851851851851851851851851852 on 2026-03-11, a combined window ratio of 4 (window 2026-03-05 to 2026-03-15; candidate 4:1, window-median volume ratio 1) with no split action record.
+SUSPECTED_ANOMALY X close moved by a split-like ratio of 2.16 on 2026-03-10, a window-median ratio of 2.16 (window 2026-03-05 to 2026-03-14; candidate 2:1, window-median volume ratio 1) with no split action record.
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected true to be false // Object.is equality
+      Tests  10 failed | 20 passed (30)
+
+ succeeded in 35785ms:
+fixtures=0
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionVolumeTolerancePct 0.5
+verify:fixtures OK (all checks passed)
+unit=0
+
+
+ Test Files  58 passed (58)
+      Tests  684 passed (684)
+   Start at  10:12:48
+   Duration  34.26s (tests 83%, import 14%, worker 2%, transform 1%)
+
+    Isolate  58 workers spawned · ~665ms startup each (spawn + environment, per file)
+             at least ~12.20s faster with isolate: false — reuses workers across files instead of one per file
+
+
+codex
+The probes reproduced out-of-tolerance labels in both single and merged findings. The date-boundary cases passed. I’ll now check whether the missing window dates affect attribution and whether the zero-volume cases conflict with the report wording.
+exec
+/bin/bash -lc "export npm_config_cache=~/workspace/tmp-cache/npm TMPDIR=~/workspace/tmp-cache/tmp PLAYWRIGHT_BROWSERS_PATH=~/workspace/tmp-cache/playwright; sed -n '200,264p' src/core/evidence.ts; sed -n '1049,1087p' src/core/split-audit.ts; grep -A10 'stdout.*volume' /tmp/probe13; grep -n 'AA-0\\|exact' tests/unit/*fixture*|head -15; grep -n 'zero\\|volume' tests/unit/fix10-regressions.test.ts|tail -14; git status --short; ls ~/workspace/verify/p048/ 2>/dev/null|head" in /home/hatch/workspace/p048-establishment-r13
+ succeeded in 0ms:
+ * a hypothesis anchored on an action record carries that record's T005
+ * conclusion (the matching event check is not repeated), event checks with
+ * no anchoring hypothesis stand alone, and record-less hypotheses are
+ * capped by their T006 conclusion.
+ */
+export function splitFindingDrafts(
+  hypotheses: readonly SplitHypothesis[],
+  checks: readonly SplitEventCheck[],
+): FindingDraft[] {
+  const drafts: FindingDraft[] = [];
+  const anchoredRefs = new Set<string>();
+
+  for (const hypothesis of hypotheses) {
+    if (!hypothesis.hasActionRecord || hypothesis.actionRef === undefined) continue;
+    const key = refKey(hypothesis.actionRef);
+    if (anchoredRefs.has(key)) continue;
+    anchoredRefs.add(key);
+    const fallbackRefs = [hypothesis.actionRef];
+    drafts.push({
+      category: 'SPLIT',
+      code: splitCode(hypothesis.conclusion),
+      status: hypothesis.conclusion,
+      severity: severityForStatus(hypothesis.conclusion, 'SPLIT'),
+      symbol: hypothesis.symbol,
+      eventDate: hypothesis.eventDate,
+      hypothesis: splitRecordHypothesisText(hypothesis),
+      supportingEvidence: ensureEvidence(
+        hypothesis.supportingEvidence, fallbackRefs,
+        'SPLIT.SUPPORTING_EVIDENCE_SCAN', 'The split factor comparisons yielded no supporting evidence.',
+      ),
+      counterEvidence: ensureEvidence(
+        hypothesis.counterEvidence, fallbackRefs,
+        'SPLIT.COUNTER_EVIDENCE_SCAN', 'The available factor comparisons yielded no counter-evidence.',
+      ),
+      alternatives: ensureStrings(
+        hypothesis.alternatives,
+        'Market price movement during the window can affect the median ratios.',
+      ),
+      missingEvidence: ensureStrings(
+        hypothesis.missingEvidence,
+        splitWindowCompletenessText(hypothesis.commonCurrencyBasisAssumed),
+      ),
+    });
+  }
+
+  for (const check of checks) {
+    if (anchoredRefs.has(refKey(check.actionRef))) continue;
+    const fallbackRefs = [check.actionRef];
+    drafts.push({
+      category: 'SPLIT',
+      code: splitCode(check.conclusion),
+      status: check.conclusion,
+      severity: severityForStatus(check.conclusion, 'SPLIT'),
+      symbol: check.symbol,
+      eventDate: check.exDate,
+      hypothesis: splitCheckHypothesisText(check),
+      supportingEvidence: ensureEvidence(
+        check.supportingEvidence, fallbackRefs,
+        'SPLIT.SUPPORTING_EVIDENCE_SCAN', 'The split factor comparisons yielded no supporting evidence.',
+      ),
+      counterEvidence: ensureEvidence(
+        check.counterEvidence, fallbackRefs,
+        'SPLIT.COUNTER_EVIDENCE_SCAN', 'The available factor comparisons yielded no counter-evidence.',
+      ),
+      alternatives: ensureStrings(
+    explanation:
+      'The window-median price ratio is within tolerance of the candidate split ratio; '
+      + 'a price ratio alone can never confirm a split.',
+  }] : [];
+  const isMerged = cluster.length > 1;
+  if (priceCurrencyBasisProven) {
+    for (const anchor of cluster) {
+      const previousRow = rows[anchor.index - 1]!;
+      const anchorRow = rows[anchor.index]!;
+      const { definite, possible } = anchor === first ? firstGap : anchorGap(previousRow.date, anchorRow.date);
+      const gapRows = [...definite, ...possible];
+      if (!isMerged && gapRows.length === 0) continue;
+
+      const mergeNote = 'split-like jumps within one window are reported as one hypothesis (combined window ratio above).';
+      let explanation = gapRows.length > 0
+        ? `Close ratio into ${anchorRow.date} from the previous surviving row dated ${previousRow.date}`
+        : `Single-day close ratio into ${anchorRow.date}`;
+      if (definite.length > 0) {
+        explanation += `, spanning dropped price data dated ${definite.map(({ date }) => date).join(', ')} `
+          + `(${definite.map(({ identity }) => identity).join(', ')})`;
+      }
+      if (possible.length > 0) {
+        explanation += '; dropped price data with unknown attribution '
+          + `(${possible.map(({ identity }) => identity).join(', ')}) may fall in this gap`;
+      }
+      if (isMerged) {
+        explanation += possible.length > 0 ? `. Adjacent ${mergeNote}` : `; adjacent ${mergeNote}`;
+      } else {
+        explanation += '.';
+      }
+      supportingEvidence.push({
+        formulaId: 'SPLIT.HYPOTHESIS.SINGLE_DAY_RATIO',
+        observed: decimalToString(anchor.singleDayRatio),
+        rowRefs: [
+          rowRef(previousRow), rowRef(anchorRow),
+          ...gapRows.map(({ entry }) => ({ file: entry.file, row: entry.row })),
+        ],
+        explanation,
+      });
+stdout | evidence/review/r13.test.ts > volume pre
+{ basis: 'UNADJUSTED', expectedRatio: 4 } [
+  'A zero pre-split median volume prevents computing the volume ratio.'
+] X close moved by a split-like ratio of 4 on 2026-03-10, a window-median ratio of 4 (window 2026-03-05 to 2026-03-12; candidate 4:1) with no split action record.
+
+stdout | evidence/review/r13.test.ts > volume post
+{
+  basis: 'UNADJUSTED',
+  expectedRatio: 4,
+  observedRatio: 0,
+  relativeResidual: 1,
+  supported: false
+} [ 'The window and basis declarations are complete.' ] X close moved by a split-like ratio of 4 on 2026-03-10, a window-median ratio of 4 (window 2026-03-05 to 2026-03-12; candidate 4:1, window-median volume ratio 0) with no split action record.
+
+ ✓ evidence/review/r13.test.ts > volume pre 72ms
+ ✓ evidence/review/r13.test.ts > volume post 6ms
+59:// exactly the same 1000 cases.
+15:  volumeBasis: 'UNADJUSTED',
+34:        bytes: encoder.encode(['symbol,date,open,high,low,close,adj_close,volume,currency', ...prices].join('\n')).buffer,
+51:    adjClose: new Decimal(adjClose), volume: BigInt(10_000 / close), sourceFile: PRICE_FILE, sourceRow,
+301:    { zeroSide: 'pre', currency: undefined, closes: [0, 0, 100, 50, 50, 50] },
+302:    { zeroSide: 'post', currency: undefined, closes: [100, 100, 100, 50, 0, 0] },
+303:    { zeroSide: 'pre', currency: 'EUR', closes: [0, 0, 100, 50, 50, 50] },
+304:  ] as const)('withholds the price check for a zero $zeroSide median ($currency)', ({ zeroSide, currency, closes }) => {
+316:    if (zeroSide === 'pre') {
+324:      `A zero ${zeroSide}-split median close is not a usable price observation, so the price ratio cannot be judged.`,
+332:    if (zeroSide === 'pre') {
+?? evidence/review/astra_output_round13.txt
+?? evidence/review/astra_prompt_round13.md
+?? evidence/review/r13.test.ts
+?? evidence/review/vitest.r13.config.ts
+GPT_ESTABLISHMENT_REPLY_NOTE.md
+IMPLEMENTATION_PLAN.docx
+IMPLEMENTATION_PLAN.md
+PROJECT_BOOK.docx
+PROJECT_BOOK.md
+drive
+
+exec
+/bin/bash -lc "export npm_config_cache=~/workspace/tmp-cache/npm TMPDIR=~/workspace/tmp-cache/tmp PLAYWRIGHT_BROWSERS_PATH=~/workspace/tmp-cache/playwright; grep -nE '6\\.2|7\\.4|8\\.2|中位数|8%|零成交|成交量为' ~/workspace/verify/p048/PROJECT_BOOK.md|head -25; grep -nE 'split-like jumps|mergeNote' tests/unit/*.ts|head; grep -n 'windowRefs\\|addSideEvidence' src/core/split-audit.ts; grep -nE 'AA-01|exact conclusion' tests/unit/*audit*.ts |head -12; grep -n 'mergeNote\\|adjacent split-like' 05_code_review/REVIEW_REPORT_R12.md" in /home/hatch/workspace/p048-establishment-r13
+ exited 1 in 0ms:
+130:  #3060](https://github.com/ranaroussi/yfinance/issues/3060)   38 只美国股票、ETF 和 ADR 的 18,425 条样本中观察到 79.8%       
+347:### 6.2 拆股因子
+367:对事件日前后窗口使用中位数，而非只看单日收盘跳变。计算
+562:### 7.4 报告 Schema
+585:### 8.2 模块
+592:  `src/core/split-audit.ts`          拆股因子、窗口中位数、反证和候选
+635:输入：Close 从 100 变为 50，没有拆股记录；成交量中位数只变化 5%。
+tests/unit/fix10-regressions.test.ts:349:  const mergeNote = 'adjacent split-like jumps within one window are reported as one hypothesis (combined window ratio above).';
+tests/unit/fix10-regressions.test.ts:360:      + `spanning dropped price data dated 2026-03-10 (prices:prices.csv:5); ${mergeNote}`,
+tests/unit/fix10-regressions.test.ts:361:      `Single-day close ratio into 2026-03-12; ${mergeNote}`,
+tests/unit/fix10-regressions.test.ts:376:      + 'Adjacent split-like jumps within one window are reported as one hypothesis (combined window ratio above).',
+tests/unit/fix10-regressions.test.ts:387:      `Single-day close ratio into 2026-03-11; ${mergeNote}`,
+tests/unit/fix10-regressions.test.ts:388:      `Single-day close ratio into 2026-03-12; ${mergeNote}`,
+tests/unit/repro-r12-coordinator.test.ts:460:    expect(ratios[0]!.explanation).toContain('Adjacent split-like jumps');
+447:function addSideEvidence(
+547:  const windowRefs = [...preRowRefs, ...postRowRefs];
+548:  addSideEvidence('price', price, windowRefs, supportingEvidence, counterEvidence);
+549:  addSideEvidence('volume', volume, windowRefs, supportingEvidence, counterEvidence);
+559:        rowRefs: windowRefs,
+569:        rowRefs: windowRefs,
+1042:  const windowRefs = [...preRowRefs, ...postRowRefs];
+1048:    rowRefs: windowRefs,
+1184:        rowRefs: windowRefs,
+1270:      rowRefs: windowRefs,
+1282:      rowRefs: windowRefs,
+tests/unit/audit.test.ts:18:const FIXTURE_IDS = ['AA-01', 'AA-02', 'AA-03', 'AA-04', 'AA-05', 'AA-06', 'AA-07', 'AA-08'];
+tests/unit/audit.test.ts:76:  'AA-01': ['SPLIT:CONSISTENT'],
+tests/unit/audit.test.ts:151:  it('AA-01 deduplicates the anchored hypothesis and the event check into one SPLIT finding', async () => {
+tests/unit/audit.test.ts:152:    const report = await runFixture('AA-01');
+tests/unit/audit.test.ts:187:    const { config } = await loadAuditFixture('AA-01');
+tests/unit/audit.test.ts:216:  it('an UNKNOWN price basis never yields a CONSISTENT split finding (AA-01 data)', async () => {
+tests/unit/audit.test.ts:217:    const report = await runFixture('AA-01', { priceBasis: 'UNKNOWN' });
+tests/unit/audit.test.ts:234:    const { input, config } = await loadAuditFixture('AA-01');
+tests/unit/audit.test.ts:274:    const { input, config } = await loadAuditFixture('AA-01');
+tests/unit/split-audit.test.ts:85:  it('AA-01: clean 2:1 split is CONSISTENT and matches the oracle', () => {
+tests/unit/split-audit.test.ts:86:    const fixture = loadFixture('AA-01');
+tests/unit/split-audit.test.ts:129:    const fixture = loadFixture('AA-01');
+
+exec
+/bin/bash -lc "export npm_config_cache=~/workspace/tmp-cache/npm TMPDIR=~/workspace/tmp-cache/tmp PLAYWRIGHT_BROWSERS_PATH=~/workspace/tmp-cache/playwright; sed -n '363,385p;562,575p' ~/workspace/verify/p048/PROJECT_BOOK.md; sed -n '74,110p' tests/unit/audit.test.ts; sed -n '448,460p;882,888p' src/core/split-audit.ts; grep -n 'zero\\|零' 05_code_review/REVIEW_REPORT_R12.md|grep '量'|cut -c1-220|head -5" in /home/hatch/workspace/p048-establishment-r13
+ succeeded in 0ms:
+-   `price_basis=SPLIT_ADJUSTED`：历史价格应已按 `1/r` 调整。
+-   `UNKNOWN`：只报告观察到的价格/成交量变化，不做"已一致"判定。
+
+**Split hypothesis：**
+对事件日前后窗口使用中位数，而非只看单日收盘跳变。计算
+`pre_close_median / post_close_median`
+与候选拆股比例的对数残差；成交量用
+`post_volume_median / pre_volume_median`
+作弱佐证。成交量波动不能单独证实拆股。没有显式 action record
+时，即使比例接近 2:1 或 4:1，也只能是 `SUSPECTED_ANOMALY`。
+
+候选比例集冻结为常见正向/反向比例：`2, 3, 4, 5, 10, 20, 1/2, 1/3, 1/4, 1/5, 1/10, 1/20`。该集合用于产生候选，不代表完整覆盖所有公司行动。
+
+### 6.3 现金分配与 `Adj Close`
+
+定义观察到的调整因子：
+
+\[ F_t = `\frac{AdjClose_t}{Close_t}`{=tex} \]
+
+若除息日为 `t`，前一交易日收盘价为 `P_{t-1}`，现金分配为
+`D`，常见价格调整乘数为：
+
+\[ m_D = 1 - `\frac{D}{P_{t-1}}`{=tex} \]
+### 7.4 报告 Schema
+
+`actionaudit.report/v1` 至少包含：
+
+-   `schema_version`、`app_version`、`created_at`；
+-   `input_manifest[]`：文件角色、名称、字节数、行数、SHA-256；
+-   `config`：价格/成交量/Adj Close/Dividends 口径和容差；
+-   `summary`：四态计数，不输出综合黑箱分数；
+-   `findings[]`：类型、状态、严重程度、公式、观测/预期、原始行号、支持证据、反证、替代解释和缺失证据；
+-   `limitations[]`：本次未覆盖的数据和假设；
+-   `raw_data_modified: false`。
+
+## 8. 技术架构与模块划分
+
+// assertion let an extra erroneous CONFIRMED finding pass unnoticed.
+const EXPECTED_FINDING_MULTISETS: Record<string, string[]> = {
+  'AA-01': ['SPLIT:CONSISTENT'],
+  'AA-02': ['SPLIT:CONSISTENT'],
+  'AA-03': ['SPLIT:SUSPECTED_ANOMALY'],
+  'AA-04': ['DISTRIBUTION:CONSISTENT'],
+  'AA-05': ['DISTRIBUTION:INDETERMINATE'],
+  'AA-06': ['DISTRIBUTION:INDETERMINATE'],
+  'AA-07': ['SESSION:SUSPECTED_ANOMALY'],
+  'AA-08': ['SESSION:INDETERMINATE'],
+};
+
+describe('runAudit fixture end-to-end (T009)', () => {
+  it.each(FIXTURE_IDS)('%s produces a shape-valid report with the exact expected findings', async (id) => {
+    const { expectedStatus } = await loadAuditFixture(id);
+    const report = await runFixture(id);
+
+    expect(validateAuditReportShape(report)).toEqual([]);
+    expect(report.rawDataModified).toBe(false);
+    expect(report.appVersion).toBe(APP_VERSION);
+    expect(report.createdAt).toBe(CREATED_AT);
+
+    const summaryTotal = Object.values(report.summary).reduce((sum, count) => sum + count, 0);
+    expect(summaryTotal).toBe(report.findings.length);
+    expect(report.findings.length).toBeGreaterThan(0);
+
+    for (const finding of report.findings) {
+      expect(finding.supportingEvidence.length).toBeGreaterThan(0);
+      expect(finding.counterEvidence.length).toBeGreaterThan(0);
+      expect(finding.alternatives.length).toBeGreaterThan(0);
+      expect(finding.missingEvidence.length).toBeGreaterThan(0);
+      for (const evidence of [...finding.supportingEvidence, ...finding.counterEvidence]) {
+        expect(evidence.rowRefs.length).toBeGreaterThan(0);
+        expect(evidence.formulaId.length).toBeGreaterThan(0);
+      }
+      expect(finding.severity).toBe(severityForStatus(finding.status, finding.category));
+    }
+  label: 'price' | 'volume', side: SplitSideCheck, rowRefs: RowRef[],
+  supportingEvidence: EvidenceItem[], counterEvidence: EvidenceItem[],
+): void {
+  const { observedRatio, expectedRatio, supported } = side;
+  // R-13: under an UNKNOWN basis there is no expected ratio to judge
+  // against, but the observed ratio and the price rows it came from are
+  // still evidence (Book §6.2: UNKNOWN reports the observed change).
+  if (observedRatio !== undefined && (expectedRatio === undefined || supported === undefined)) {
+    supportingEvidence.push({
+      formulaId: label === 'price' ? 'SPLIT.PRICE_OBSERVED' : 'SPLIT.VOLUME_OBSERVED',
+      observed: decimalToString(observedRatio),
+      rowRefs,
+      explanation:
+  const postMedianClose = medianDecimal(post.map((row) => row.close));
+  if (preMedianClose === undefined || postMedianClose === undefined) return undefined;
+  const priceRatio = ratioOrUndefined(preMedianClose, postMedianClose);
+  if (priceRatio === undefined) return undefined;
+
+  const windowCandidate = selectSplitCandidate(priceRatio);
+  const preMedianVolume = medianDecimal(pre.map((row) => decimalFromBigInt(row.volume)));
+17:**核实方法**：Astra 完成 10 条逐条裁定、D-01 口径裁量、同 finding 自洽 7 点抽查、回归 4 点抽查与 15 项新探针。协调员逐条阅读了裁定与新发现引用的源码行；对每�
+29:10 条裁定汇总：FIXED 8（D-01、D-02、D-03、D-04、D-06、D-07、E-04、F-04）、PARTIALLY_FIXED 2（D-05、K-03）、NOT_FIXED 0。fix-11 的主线在原始触发上全部成立：零中位数表述自洽（
+49:| D-01 | FIXED | 读码记录文本零比值限定句（evidence.ts:103-111）、双侧 cannot-be-judged 句（split-audit.ts:602-607）、检查侧 withheld（:505-507）；协调员 P1/P2/P18 通过（记录/零 pos
+60:FIX11_REPORT §4 唯一断言改写复核（协调员 git diff 独立核实）：fix10-regressions 零中位数期望句改 cannot-be-judged 形 + 新增「not a usable price observation」断言，仍钉同一子句�
+68:**错误**：C-01（单锚点窗口比值定日为实际移动）、C-02（逐腿 split-like 定性无逐腿评分）、C-03（记录标签区间错位）、C-04（零中位数 expected 值无限定）。错误集中�
+
+exec
+/bin/bash -lc "export npm_config_cache=~/workspace/tmp-cache/npm TMPDIR=~/workspace/tmp-cache/tmp PLAYWRIGHT_BROWSERS_PATH=~/workspace/tmp-cache/playwright; cat >> evidence/review/r13.test.ts <<'EOF'
+for(const anchored of [true,false])it('range '+anchored,()=>{
+ const f=finding(coreReport(rows([100,100,100,100,100,...Array(5).fill(anchored?25:100)]),[split()]))
+ expect(f.hypothesis).toContain('window-median close ratio is '+(anchored?4:1))
+ expect([...f.supportingEvidence,...f.counterEvidence].some(e=>e.formulaId.includes('PRICE')&&e.rowRefs.length===10)).toBe(true)
+ expect(f.hypothesis).toContain('window 2026-03-05 to 2026-03-14')
+})
+it('neutral merge explanation',()=>{
+ const f=finding(coreReport(rows([120,120,120,120,120,100,30,30,30,30]),[]))
+ expect(f.hypothesis).toContain('close ratio of 1.2')
+ const e=f.supportingEvidence.find(e=>e.formulaId.endsWith('SINGLE_DAY_RATIO')&&e.observed==='1.2')"'!
+ expect(e.explanation).not.toContain('"'adjacent split-like jumps')
+})
+EOF
+node_modules/.bin/vitest run --config evidence/review/vitest.r13.config.ts >/tmp/probe13final 2>&1; echo probes="'$?; grep -E '"'AssertionError|Tests  |Received:|× range' /tmp/probe13final
+node_modules/.bin/vitest run tests/unit/repro-r12-{astra,coordinator}.test.ts --reporter=verbose >/tmp/migrations13 2>&1; echo migrations="'$?; for t in astra coordinator; do grep -c "✓ tests/unit/repro-r12-$t" /tmp/migrations13; done; tail -7 /tmp/migrations13' in /home/hatch/workspace/p048-establishment-r13
+ succeeded in 3892ms:
+probes=1
+   × range true 11ms
+   × range false 3ms
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected 'X declares a 4:1 split ex-date 2026-0…' to contain 'window 2026-03-05 to 2026-03-14'
+Received: "X declares a 4:1 split ex-date 2026-03-10; the window-median close ratio is 4 (single-day ratio 4)."
+AssertionError: expected 'X declares a 4:1 split ex-date 2026-0…' to contain 'window 2026-03-05 to 2026-03-14'
+Received: "X declares a 4:1 split ex-date 2026-03-10; the window-median close ratio is 1, expected post-split median close 25."
+AssertionError: expected 'Single-day close ratio into 2026-03-1…' not to contain 'adjacent split-like jumps'
+Received: "Single-day close ratio into 2026-03-10; adjacent split-like jumps within one window are reported as one hypothesis (combined window ratio above)."
+      Tests  13 failed | 20 passed (33)
+migrations=0
+15
+26
+ ✓ tests/unit/repro-r12-astra.test.ts > conflict first gap gates both legs 63ms
+
+ Test Files  2 passed (2)
+      Tests  41 passed (41)
+   Start at  10:13:50
+   Duration  1.37s (tests 86%, import 9%, transform 4%, worker 1%)
+
+
+exec
+/bin/bash -lc "export npm_config_cache=~/workspace/tmp-cache/npm TMPDIR=~/workspace/tmp-cache/tmp PLAYWRIGHT_BROWSERS_PATH=~/workspace/tmp-cache/playwright; nl -ba evidence/review/r13.test.ts|tail -58; sed -n '110,122p' tests/unit/audit.test.ts; grep -n 'P[0-9].*gap\\|P[0-9].*single-day' tests/unit/repro-r12-coordinator.test.ts|head; grep -n 'conclusion:' src/core/split-audit.ts|tail; grep -n 'ATTEMPTS' tests/privacy/perf.spec.ts; grep -n 'it(' tests/unit/repro-r10-coordinator.test.ts|grep '"'^1[6789]'"'" in /home/hatch/workspace/p048-establishment-r13
+ succeeded in 0ms:
+    69	const pre=[p(6,100),p(7,100),p(8,100)]
+    70	const post=[p(11,25),p(12,25),p(13,25),p(14,25)]
+    71	import { detectSplitHypotheses, checkSplitEvent } from '../../src/core/split-audit'
+    72	const day=(i:number)=>'2026-03-'+String(i).padStart(2,'0')
+    73	const rows=(cs:number[])=>cs.map((c,i)=>price(day(i+5),c,i+2,'EUR'))
+    74	const split=(d=10)=>({...action('stock_split',undefined,d,'EUR',day(d)),splitNum:4n,splitDen:1n})
+    75	const finding=(r:AuditReport)=>r.findings.find(f=>f.category==='SPLIT')!
+    76	for(const x of [1.2,1.42,1.5,2.5,7.07,.65,.909,2,1.84,2.16]){
+    77	 for(const merged of [true,false])it((merged?'merged ':'single ')+x,()=>{
+    78	 const a=Math.round(x*1000)
+    79	 const k=x<1?.94:x===2.5?1.045:x===2||x===1.84||x===2.16?1:1.078
+    80	 const cs=merged?[a,a,a,a,a,1000,a/4,a/4,a/4,a/4,a/4]:
+    81	 [a*k*k,a*k*k,a*k*k,a*k,a,1000,1000/k,1000/k/k,1000/k/k,1000/k/k]
+    82	 const f=finding(coreReport(rows(cs),[]))
+    83	 if(!merged && [1.2,.909].includes(x)){expect(f).toBeUndefined();return}
+    84	 console.log(f?.status,f?.hypothesis)
+    85	 expect(f.status).toMatch(/SUSPECTED|INDETERMINATE/)
+    86	 expect(f.hypothesis).toContain('window '+day(5)+' to '+day(cs.length+4))
+    87	 expect(f.hypothesis).toContain('ratio of '+x+' on '+day(10))
+    88	 expect(f.hypothesis.includes('split-like ratio of '+x+' on')).toBe([2,1.84,2.16].includes(x))
+    89	 })
+    90	}
+    91	for(const d of [8,9,10,11,0])it('drop '+d,async()=>{
+    92	 const f=finding(await workerReport([...pre,d?bad(d):possible,...post],record))
+    93	 expect(f.hypothesis).toContain(([8,11].includes(d)?'single-day':'surviving-row')+' ratio 4')
+    94	 expect(f.supportingEvidence.find(e=>e.formulaId==='SPLIT.ACTION_RECORD')!.explanation.includes('cannot be proven')).toBe(!d||d===10)
+    95	})
+    96	it('same date cannot bind record',()=>{
+    97	 const rs=rows([100,25]);rs[1]!.date=rs[0]!.date
+    98	 expect(detectSplitHypotheses(rs,[split(5)],CONFIG).some(h=>h.declaredExDate)).toBe(false)
+    99	})
+   100	it('neighbors',()=>{
+   101	 const h=detectSplitHypotheses(rows([100,100,100,100,100,25,25,25,25,25]),[split(7),split(),split(13)],CONFIG).find(h=>h.eventDate===EVENT_DATE)!
+   102	 expect([h.windowStartDate,h.windowEndDate]).toEqual([day(7),day(12)])
+   103	})
+   104	for(const side of ['pre','post'])it('volume '+side,()=>{
+   105	 const rs=rows([100,100,100,100,100,25,25,25])
+   106	 rs.forEach((r,i)=>{if((i<5)===(side==='pre'))r.volume=0n})
+   107	 const c=checkSplitEvent(rs,split(),CONFIG)
+   108	 console.log(c.volume,c.missingEvidence,finding(coreReport(rs,[])).hypothesis)
+   109	 expect(c.volume.observedRatio?.toString()).toBe(side==='pre'?undefined:'0')
+   110	})
+   111	it('stable mixed gap',async()=>{
+   112	 const run=async()=>serializeReport({...await workerReport([...pre,bad(10),possible,bad(9),p(11,50),...post.slice(1)],[]),createdAt:'T'})
+   113	 expect(await run()).toEqual(await run())
+   114	})
+   115	for(const anchored of [true,false])it('range '+anchored,()=>{
+   116	 const f=finding(coreReport(rows([100,100,100,100,100,...Array(5).fill(anchored?25:100)]),[split()]))
+   117	 expect(f.hypothesis).toContain('window-median close ratio is '+(anchored?4:1))
+   118	 expect([...f.supportingEvidence,...f.counterEvidence].some(e=>e.formulaId.includes('PRICE')&&e.rowRefs.length===10)).toBe(true)
+   119	 expect(f.hypothesis).toContain('window 2026-03-05 to 2026-03-14')
+   120	})
+   121	it('neutral merge explanation',()=>{
+   122	 const f=finding(coreReport(rows([120,120,120,120,120,100,30,30,30,30]),[]))
+   123	 expect(f.hypothesis).toContain('close ratio of 1.2')
+   124	 const e=f.supportingEvidence.find(e=>e.formulaId.endsWith('SINGLE_DAY_RATIO')&&e.observed==='1.2')!
+   125	 expect(e.explanation).not.toContain('adjacent split-like jumps')
+   126	})
+    }
+
+    const multiset = report.findings
+      .map((finding) => `${finding.category}:${finding.status}`)
+      .sort();
+    expect(multiset).toEqual([...EXPECTED_FINDING_MULTISETS[id]!].sort());
+    // The fixture's declared expected status is part of the multiset, and
+    // no fixture expects a CONFIRMED finding: erroneous CONFIRMED count 0.
+    expect(multiset.some((entry) => entry.endsWith(`:${expectedStatus}`))).toBe(true);
+    const expectedConfirmed = EXPECTED_FINDING_MULTISETS[id]!
+      .filter((entry) => entry.endsWith(':CONFIRMED_INCONSISTENCY')).length;
+    expect(
+      report.findings.filter((finding) => finding.status === 'CONFIRMED_INCONSISTENCY'),
+230:  it('P8 possible-only gap on ex-date: first trading day proven, dropped row still named', async () => {
+259:  it('P10 non-degenerate gap keeps the cannot-be-proven wording (control)', async () => {
+357:  it('P17 recorded gap uses surviving-row label, no single-day claim', async () => {
+372:  it('P18 zero ratio plus gap: surviving-row label and cannot-be-judged qualification combine', () => {
+401:  it('P19 mixed gap single anchor: dual clauses and gap rows referenced', async () => {
+423:  it('P20 single anchor without gap emits no SINGLE_DAY_RATIO evidence (control)', async () => {
+440:  it('P21 mixed gap multi-anchor: first anchor dual clauses with merge note', async () => {
+487:  it('P24 candidate (C-01 scope): single-anchor dated move without a gap also uses the anchor ratio', async () => {
+519:  it('P26 candidate (Astra C-03): recorded ratio spanning a pre-ex-date dropped row is not single-day', async () => {
+538:  it('P22 determinism: mixed-gap multi-anchor report serializes byte-identically twice', async () => {
+115:  conclusion: AuditStatus;
+623:    conclusion: dropped.length > 0 ? downgradeForDroppedRows(baseConclusion) : baseConclusion,
+786:  conclusion: AuditStatus;
+935:    conclusion: check.conclusion,
+1340:    conclusion: downgradeForDroppedRows(
+162:  it('X-01 two undeclared cash rows are not summed into a proven undeclared subtotal', () => {
+177:  it('X-02 a zero pre-split median still discloses common-basis reliance (core API)', () => {
+
+codex
+# P048 ActionAudit — Round 13 targeted re-review
+
+**Overall verdict: GO for T014 release freeze under the stated P0/P1 gate.**
+
+| Severity | Findings |
+|---|---:|
+| P0 | 0 |
+| P1 | 0 |
+| P2 | 1 |
+| P3 | 2 |
+
+Four of the six reviewed items are FIXED. C-02 and K-03 remain PARTIALLY_FIXED because the new per-leg scoring criterion permits qualitative claims beyond the product’s normal matching tolerance.
+
+Reviewed commit `1e52bcb`, branch `p048-r13`. All testing was local. Product source and existing regression tests were unchanged.
+
+## 1. Per-item verdicts
+
+Code references below are relative to `src/core/`. Regression references are relative to `tests/unit/`.
+
+| ID | Verdict | Code evidence | Regression test location |
+|---|---|---|---|
+| C-01 | **FIXED** | `evidence.ts:172–190`, `split-audit.ts:1315–1324` | `repro-r12-coordinator.test.ts:465,487` — P23 single-anchor dated move, P24 without a gap |
+| C-02 | **PARTIALLY_FIXED** | `split-audit.ts:697–716,1321–1324`, `evidence.ts:175–182` | `repro-r12-coordinator.test.ts:502` — P25 unscored leg. New `r13.test.ts:76–89` boundary cases |
+| C-03 | **FIXED** | `split-audit.ts:328–345,900–903`, `evidence.ts:93–106` | `repro-r12-coordinator.test.ts:519` — P26 pre-ex-date dropped row |
+| C-04 | **FIXED** | `split-audit.ts:505–519`, `evidence.ts:120–128` | `repro-r12-coordinator.test.ts:126` — P3 zero pre with no anchor |
+| D-05 | **FIXED** | `split-audit.ts:328–345,902–903,1055–1085`, `evidence.ts:93` | `repro-r12-coordinator.test.ts:357,519` — P17 recorded gap and P26 pre-ex gap |
+| K-03 | **PARTIALLY_FIXED** | `split-audit.ts:714–716,1062–1076`, `evidence.ts:175–190` | `repro-r12-astra.test.ts:103,117,121` — single date, unscored leg, three dates. New `r13.test.ts:76–89,121–126` |
+
+C-02’s original neutral-leg trigger is fixed. The remaining counterexample concerns the same qualitative attribution contract, so PARTIALLY_FIXED is appropriate.
+
+## 2. Per-leg criterion ruling
+
+### 2.1 The current criterion is insufficient
+
+`src/core/split-audit.ts:714–716` determines whether a leg is split-like using:
+
+```ts
+candidate.logResidual.lt(logResidual(ratio, new Decimal(1)))
+```
+
+This establishes that a candidate explains the ratio better than no change does. It does not establish that the candidate is a sufficiently close match.
+
+The distinction matters because the nearest frozen forward candidate is 2. The comparison starts accepting forward ratios immediately above √2, approximately 1.4142. A ratio of 1.42 therefore qualifies despite being 29% below candidate 2.
+
+The surrounding implementation uses stronger matching criteria.
+
+| Comparison | Code | Criterion |
+|---|---|---|
+| Recorded side support | `split-audit.ts:194–208` | Relative tolerance |
+| Alternative candidate | `split-audit.ts:237–238` | Relative tolerance |
+| Window candidate | `split-audit.ts:1006–1015` | Relative tolerance |
+| Combined anchor gate | `split-audit.ts:1016–1028` | Additional log-distance veto |
+| Individual leg label | `split-audit.ts:714–716` | Log-distance comparison alone |
+
+`src/core/types.ts:104,119–132` establishes the default 8% tolerance and frozen candidate set.
+
+**Ruling:** Require the configured price tolerance for categorical split-like leg labels, or use neutral observational wording for legs outside tolerance. Retaining the log-distance comparison as an additional condition is reasonable.
+
+The exact overlay is an implementation consistency ruling under PROJECT_BOOK §6.2 and §7.4. The book itself does not prescribe a separate leg-labeling algorithm.
+
+### 2.2 Behavioral probe results
+
+The probes independently construct merged jumps with a window ratio of 4 and single-anchor series whose surrounding prices gradually move the window median into tolerance.
+
+| Leg | Nearest candidate | Relative residual | Merged label | Single-anchor label | Ruling |
+|---:|---:|---:|---|---|---|
+| 1.2 | 2 | 40% | Neutral | No finding | PASS |
+| 1.42 | 2 | 29% | Split-like | Split-like | FAIL |
+| 1.5 | 2 | 25% | Split-like | Split-like | FAIL |
+| 2.5 | 3 | 16.67% | Split-like | Split-like | FAIL |
+| 7.07 | 5 | 41.4% | Split-like | Split-like | FAIL |
+| 0.65 | 0.5 | 30% | Split-like | Split-like | FAIL |
+| 0.909 | 0.5 | 81.8% | Neutral | No finding | PASS |
+| 1.84 | 2 | 8% | Split-like | Split-like | PASS |
+| 2 | 2 | 0% | Split-like | Split-like | PASS |
+| 2.16 | 2 | 8% | Split-like | Split-like | PASS |
+
+The 1.2 and 0.909 single-anchor inputs produced no qualifying hypothesis. Their merged variants exercised the neutral wording directly.
+
+Representative observed output:
+
+> X close moved by a split-like ratio of 1.42 on 2026-03-10, a window-median ratio of 1.917623696739520331783416762 (window 2026-03-05 to 2026-03-14; candidate 2:1, window-median volume ratio 1) with no split action record.
+
+The window qualifies against 2. The dated leg does not satisfy that tolerance.
+
+All emitted boundary-probe findings remained `SUSPECTED_ANOMALY`.
+
+**Severity: P2.** The numerical observations remain accurate and the conclusion remains conservative. The qualitative characterization overstates the strength of the match.
+
+### 2.3 Candidate attribution
+
+**PASS for explicit candidate attribution.**
+
+The combined gate compares the product against `windowCandidate.factor.ratio` at `split-audit.ts:1020–1027`. Individual legs select their own nearest candidate at `:714–716`.
+
+The text at `evidence.ts:179–190` attaches the candidate bracket to the combined window statistic. For a 2 × 2 sequence, it correctly presents two dated ratios of 2 followed by the combined window ratio of 4 and candidate 4:1.
+
+It does not explicitly claim that either leg independently matched 4:1. I would retain this bracket placement. The unsupported individual labels remain B-01 below.
+
+## 3. Three-quantity spot checks
+
+| # | Check | Result | Evidence |
+|---|---|---|---|
+| 1 | Window statistics versus dated observations | **PASS** | `evidence.ts:91–128,172–190`, `split-audit.ts:917–922,1315–1324` |
+| 2 | Window-range completeness | **FAIL — B-02** | `split-audit.ts:76–81,853–855,872–879,913–914,1315–1316`, `evidence.ts:101–128,188–190` |
+| 3 | Measurement interval and endpoint convention | **PASS** | `split-audit.ts:328–345,523–543,828–834,900–903` |
+| 4 | Zero-median presentation and disclosure | **PASS** | `split-audit.ts:501–519,604–615,1031–1037`, `evidence.ts:104–128` |
+| 5 | Same-finding evidence consistency | **FAIL — B-01/B-03** | `split-audit.ts:1062–1076,1321–1324`, `evidence.ts:175–182` |
+| 6 | Conclusion conservativeness | **PASS** | `split-audit.ts:429–445,618–623,935,1340–1344` |
+
+### 3.1 Window statistics and dated observations
+
+The original 106→25 trigger now presents 4.24 as the dated observation and 4 as the window statistic. Both gap and no-gap variants pass.
+
+The equal-value case also passes. Although the two ratios are numerically identical, the text identifies their separate roles.
+
+Merged hypotheses retain individual dates and ratios, followed by the combined window statistic. Recorded and check-only hypotheses identify the ratio as a window median.
+
+Currency-conflict suppression remains intact. The existing `repro-r12-astra.test.ts:131` test confirms the first-gap conflict does not expose unsupported leg observations.
+
+### 3.2 Window ranges
+
+Both no-record builders correctly derive the outer window dates from the actual median slices.
+
+- `anchorWindows` bounds the pre and post slices at `split-audit.ts:853–855`.
+- The recorded builder applies neighboring ex-date filters at `:872–879`.
+- The endpoint fields use the filtered first pre row and last post row at `:913–914` and `:1315–1316`.
+
+The new `neighbors` probe confirms an event bounded by neighboring March 7 and March 13 splits uses March 7–12.
+
+The recorded and check-only presentation paths omit those endpoint dates. Their underlying price evidence retains the participating row references at `split-audit.ts:547–549`.
+
+This is a **P3 presentation omission** under the explicit fix-12 window-range ruling. It does not invalidate the arithmetic or create a false dated claim.
+
+### 3.3 Measurement interval
+
+The measurement interval is open at both surviving endpoints. The first-day interval includes the ex-date and excludes the first surviving post row.
+
+For previous March 8, ex-date March 10, and current March 11, the behavioral results were:
+
+| Dropped input | Ratio label | First-day statement |
+|---|---|---|
+| March 8, previous endpoint | Single-day | Proven |
+| March 9, before ex-date | Surviving-row | Proven |
+| March 10, ex-date | Surviving-row | Unproven |
+| March 11, current endpoint | Single-day | Proven |
+| Unreliable date | Surviving-row | Unproven |
+
+All five passed.
+
+When the current row is exactly on the ex-date, the first-day interval is empty. The existing fix-12 unknown-attribution regression correctly retains a proven first-day statement while reporting the measurement as surviving-row.
+
+Equal previous/current dates cannot bind a recorded anchor because `split-audit.ts:832–833` requires `previous.date < exDate <= current.date`. The `same date cannot bind record` probe passed. The interval helper also returns empty sets for `end <= start`.
+
+### 3.4 Zero medians
+
+| Shape | Observed behavior | Result |
+|---|---|---|
+| Recorded zero pre median | Arithmetic ratio 0 retained with explicit unusable-price qualification | PASS |
+| Check-only zero pre median | Expected close withheld, explicit inability to judge | PASS |
+| Zero pre without post | No derived expected value or associated common-basis disclosure | PASS |
+| Zero pre with post | Common-basis reliance retained when applicable | PASS |
+| Zero post price median | Ratio unavailable, missing evidence explains unusable observation | PASS |
+| Zero pre volume median | Volume denominator unavailable, missing evidence explains why | PASS |
+| Zero post volume median | Computable volume ratio 0, unsupported under declared basis | PASS |
+
+The volume treatment is consistent with PROJECT_BOOK §6.2’s `post_volume_median / pre_volume_median` formula. A zero numerator yields an observed volume ratio of zero. The code does not simultaneously claim that the ratio is uncomputable.
+
+The D-01 qualified-arithmetic ruling remains satisfied.
+
+### 3.5 Same-finding consistency
+
+No numerical mismatch between a dated observation and its corresponding anchor evidence was reproduced.
+
+One residual wording issue occurs in merged findings. A neutral leg’s evidence still receives the generic explanation about grouping “adjacent split-like jumps.” This can imply broader individual qualification than the scoring supports. I classify it as B-03, P3, because the sentence describes grouping policy and does not explicitly state that every contributing leg passed a candidate match.
+
+### 3.6 Conclusion conservativeness
+
+The fix-12 diff does not strengthen conclusion selection. Recorded hypotheses continue inheriting the event check conclusion, and no-record hypotheses remain capped.
+
+No erroneous `CONFIRMED_INCONSISTENCY` or `CONSISTENT` was observed in the targeted probes. The existing exact fixture multisets remained unchanged.
+
+## 4. Regression spot checks
+
+### 4.1 Gate results
+
+| Gate | Result | Exit |
+|---|---|---:|
+| `npm run typecheck` | PASS | 0 |
+| `npm test` | 684/684, 58 files | 0 |
+| `npm run verify:fixtures` | All checks passed | 0 |
+| R12 migrated tests, isolated rerun | 41/41 | 0 |
+| R13 behavioral probes | 20 passed, 13 failed, 33 total | 1 |
+
+The initial sandboxed unit run had 23 failures and 661 passes. Fixture verification initially failed eight checks. Node’s `spawnSync python3` returned `EPERM`. Both commands passed when rerun with authorization for local Python oracle execution.
+
+The 13 R13 failures are intentional contract assertions reproducing the findings, distributed as follows:
+
+| Finding | Failed probes |
+|---|---:|
+| B-01 | 10 |
+| B-02 | 2 |
+| B-03 | 1 |
+
+### 4.2 AA-01 through AA-08
+
+`tests/unit/audit.test.ts:75–83,112–123` verifies exact category/status multisets, including unexpected additional confirmed findings.
+
+| Fixture | Exact conclusion |
+|---|---|
+| AA-01 | SPLIT — CONSISTENT |
+| AA-02 | SPLIT — CONSISTENT |
+| AA-03 | SPLIT — SUSPECTED_ANOMALY |
+| AA-04 | DISTRIBUTION — CONSISTENT |
+| AA-05 | DISTRIBUTION — INDETERMINATE |
+| AA-06 | DISTRIBUTION — INDETERMINATE |
+| AA-07 | SESSION — SUSPECTED_ANOMALY |
+| AA-08 | SESSION — INDETERMINATE |
+
+All passed.
+
+### 4.3 Migration byte checks
+
+| Migration | Tests | `cmp` |
+|---|---:|---:|
+| `evidence/review/repro-r12-coordinator.test.ts` → `tests/unit/repro-r12-coordinator.test.ts` | 26/26 | 0 |
+| `evidence/review/r12.test.ts` → `tests/unit/repro-r12-astra.test.ts` | 15/15 | 0 |
+
+Both migrations are byte-identical.
+
+### 4.4 Deterministic serialization
+
+**PASS.**
+
+`evidence/review/r13.test.ts:111–114`, `stable mixed gap`, runs the same merged input twice with out-of-order definite gap rows and an unreliable-date row. The serialized reports compare byte-for-byte after fixing `createdAt`.
+
+This also exercises the new window bracket, chronological leg ordering and gap-row listing. Existing coordinator P22 at `repro-r12-coordinator.test.ts:538` remains green.
+
+### 4.5 Performance gate
+
+**PASS for unchanged proving power.**
+
+`git diff fe698e0..1e52bcb --stat` lists 13 changed files. No performance specification or e2e assertion was changed.
+
+`tests/privacy/perf.spec.ts` retains:
+
+| Assertion | Location |
+|---|---|
+| Daily 50,000 rows within 5,000 ms | `:99–107` |
+| Intraday 250,000 rows within 8,000 ms | `:113–124` |
+| Minimum of three timed attempts | `:84–96` |
+| Manifest row counts on every attempt | `:68–70` |
+| Intraday companion prices count 2,500 | `:124` |
+| Visible split finding for planted anomaly | `:71–72,124` |
+
+The inherited limitation remains. The planted-anomaly assertion verifies visibility of a split finding without validating its specific identity or status.
+
+I inspected the performance assertions and diff. I did not rerun the browser performance suite.
+
+### 4.6 FIX12_REPORT §4 assertion rewrites
+
+Both rewrites are valid.
+
+| Location | Diff verification | Ruling |
+|---|---|---|
+| `tests/unit/fix10-regressions.test.ts:316–320` | Zero pre changes from expected `'0'` to `toBeUndefined()`. Zero post retains `'50'`. | PASS |
+| `tests/unit/repro-r10-coordinator.test.ts:188` | `toBeDefined()` changes to `toBeUndefined()`. X-02 common-basis disclosure remains asserted. | PASS |
+
+Each assertion continues checking the same internal field under the revised withheld-value contract. Neither rewrite removes the associated behavioral protection.
+
+## 5. New findings
+
+### B-01 — Out-of-tolerance legs receive categorical split-like labels
+
+**Severity: P2**
+
+**Location:** `src/core/split-audit.ts:714–716,1321–1324`, `src/core/evidence.ts:175–182`.
+
+**Trigger:** A qualifying window contains a leg closer to a frozen candidate than to 1, with a relative residual exceeding the configured tolerance.
+
+For example, `2500 → 1000 → 625` produces dated ratios of 2.5 and 1.6 with a combined window ratio of 4. Both legs are described as split-like.
+
+**Expected behavior:** Under PROJECT_BOOK §6.2 and §7.4, distinguish observed anchor ratios from supported candidate matches. Apply the configured relative tolerance to individual categorical labels or use neutral wording outside tolerance.
+
+**Local reproduction:** `evidence/review/r13.test.ts:76–89`, merged and single cases for 1.42, 1.5, 2.5, 7.07 and 0.65.
+
+**Result:** 10 failed contract assertions. Conclusions remained conservative.
+
+### B-02 — Recorded and check-only median ratios omit window dates
+
+**Severity: P3**
+
+**Location:** `src/core/evidence.ts:101–128`, `src/core/split-audit.ts:913–914,547–549`.
+
+**Trigger:** Supply a recorded 4:1 action on March 10 with five pre and five post rows spanning March 5–14. Use either a 100→25 anchored series or a flat 100 series.
+
+The resulting hypotheses present the window-median ratio without its range.
+
+**Expected behavior:** Apply the fix-12 ruling in `00_control/BUILD_LOG.md` consistently across hypothesis generators, following PROJECT_BOOK §6.2 and §7.4. State the dates actually bounding the underlying median inputs.
+
+**Local reproduction:** `evidence/review/r13.test.ts:115–120`, `range true` and `range false`.
+
+**Result:** Two failed assertions. Both findings retained all ten price row references, limiting the impact to presentation completeness.
+
+### B-03 — Generic merge explanation implies split-like qualification for neutral legs
+
+**Severity: P3**
+
+**Location:** `src/core/split-audit.ts:1062–1076`.
+
+**Trigger:** A 120→100→30 sequence produces a first leg of 1.2. The hypothesis correctly describes that leg as a close ratio, while its individual evidence explanation says:
+
+> Single-day close ratio into 2026-03-10; adjacent split-like jumps within one window are reported as one hypothesis (combined window ratio above).
+
+**Expected behavior:** Under PROJECT_BOOK §6.2 and §7.4, use neutral grouping terminology whenever the merge includes legs without independently established split-like qualification.
+
+**Local reproduction:** `evidence/review/r13.test.ts:121–126`, `neutral merge explanation`.
+
+**Result:** One failed assertion. The generic grouping sentence creates ambiguity but does not explicitly contradict the numerical observation or assert a particular candidate match.
+
+## 6. Overall verdict
+
+**P0 = 0. P1 = 0. T014 freeze eligibility: GO.**
+
+The original release-blocking C-01 defect is resolved. The recorded measurement interval, zero-pre withholding behavior and existing exact conclusion protections all pass.
+
+I recommend recording B-01 as the highest-priority outstanding evidence-quality issue. B-02 and B-03 can be tracked as wording and disclosure improvements. None meets the supplied P0/P1 blocking threshold.
+
+### Review artifacts
+
+- [R13 behavioral probes](evidence/review/r13.test.ts)
+- [R13 Vitest configuration](evidence/review/vitest.r13.config.ts)
+
+Reproduce the targeted probes locally with:
+
+```bash
+node_modules/.bin/vitest run \
+  --config evidence/review/vitest.r13.config.ts
+```
+
+Expected on `1e52bcb`: **20 passed, 13 failed, exit 1**.
+tokens used
+51,692
+# P048 ActionAudit — Round 13 targeted re-review
+
+**Overall verdict: GO for T014 release freeze under the stated P0/P1 gate.**
+
+| Severity | Findings |
+|---|---:|
+| P0 | 0 |
+| P1 | 0 |
+| P2 | 1 |
+| P3 | 2 |
+
+Four of the six reviewed items are FIXED. C-02 and K-03 remain PARTIALLY_FIXED because the new per-leg scoring criterion permits qualitative claims beyond the product’s normal matching tolerance.
+
+Reviewed commit `1e52bcb`, branch `p048-r13`. All testing was local. Product source and existing regression tests were unchanged.
+
+## 1. Per-item verdicts
+
+Code references below are relative to `src/core/`. Regression references are relative to `tests/unit/`.
+
+| ID | Verdict | Code evidence | Regression test location |
+|---|---|---|---|
+| C-01 | **FIXED** | `evidence.ts:172–190`, `split-audit.ts:1315–1324` | `repro-r12-coordinator.test.ts:465,487` — P23 single-anchor dated move, P24 without a gap |
+| C-02 | **PARTIALLY_FIXED** | `split-audit.ts:697–716,1321–1324`, `evidence.ts:175–182` | `repro-r12-coordinator.test.ts:502` — P25 unscored leg. New `r13.test.ts:76–89` boundary cases |
+| C-03 | **FIXED** | `split-audit.ts:328–345,900–903`, `evidence.ts:93–106` | `repro-r12-coordinator.test.ts:519` — P26 pre-ex-date dropped row |
+| C-04 | **FIXED** | `split-audit.ts:505–519`, `evidence.ts:120–128` | `repro-r12-coordinator.test.ts:126` — P3 zero pre with no anchor |
+| D-05 | **FIXED** | `split-audit.ts:328–345,902–903,1055–1085`, `evidence.ts:93` | `repro-r12-coordinator.test.ts:357,519` — P17 recorded gap and P26 pre-ex gap |
+| K-03 | **PARTIALLY_FIXED** | `split-audit.ts:714–716,1062–1076`, `evidence.ts:175–190` | `repro-r12-astra.test.ts:103,117,121` — single date, unscored leg, three dates. New `r13.test.ts:76–89,121–126` |
+
+C-02’s original neutral-leg trigger is fixed. The remaining counterexample concerns the same qualitative attribution contract, so PARTIALLY_FIXED is appropriate.
+
+## 2. Per-leg criterion ruling
+
+### 2.1 The current criterion is insufficient
+
+`src/core/split-audit.ts:714–716` determines whether a leg is split-like using:
+
+```ts
+candidate.logResidual.lt(logResidual(ratio, new Decimal(1)))
+```
+
+This establishes that a candidate explains the ratio better than no change does. It does not establish that the candidate is a sufficiently close match.
+
+The distinction matters because the nearest frozen forward candidate is 2. The comparison starts accepting forward ratios immediately above √2, approximately 1.4142. A ratio of 1.42 therefore qualifies despite being 29% below candidate 2.
+
+The surrounding implementation uses stronger matching criteria.
+
+| Comparison | Code | Criterion |
+|---|---|---|
+| Recorded side support | `split-audit.ts:194–208` | Relative tolerance |
+| Alternative candidate | `split-audit.ts:237–238` | Relative tolerance |
+| Window candidate | `split-audit.ts:1006–1015` | Relative tolerance |
+| Combined anchor gate | `split-audit.ts:1016–1028` | Additional log-distance veto |
+| Individual leg label | `split-audit.ts:714–716` | Log-distance comparison alone |
+
+`src/core/types.ts:104,119–132` establishes the default 8% tolerance and frozen candidate set.
+
+**Ruling:** Require the configured price tolerance for categorical split-like leg labels, or use neutral observational wording for legs outside tolerance. Retaining the log-distance comparison as an additional condition is reasonable.
+
+The exact overlay is an implementation consistency ruling under PROJECT_BOOK §6.2 and §7.4. The book itself does not prescribe a separate leg-labeling algorithm.
+
+### 2.2 Behavioral probe results
+
+The probes independently construct merged jumps with a window ratio of 4 and single-anchor series whose surrounding prices gradually move the window median into tolerance.
+
+| Leg | Nearest candidate | Relative residual | Merged label | Single-anchor label | Ruling |
+|---:|---:|---:|---|---|---|
+| 1.2 | 2 | 40% | Neutral | No finding | PASS |
+| 1.42 | 2 | 29% | Split-like | Split-like | FAIL |
+| 1.5 | 2 | 25% | Split-like | Split-like | FAIL |
+| 2.5 | 3 | 16.67% | Split-like | Split-like | FAIL |
+| 7.07 | 5 | 41.4% | Split-like | Split-like | FAIL |
+| 0.65 | 0.5 | 30% | Split-like | Split-like | FAIL |
+| 0.909 | 0.5 | 81.8% | Neutral | No finding | PASS |
+| 1.84 | 2 | 8% | Split-like | Split-like | PASS |
+| 2 | 2 | 0% | Split-like | Split-like | PASS |
+| 2.16 | 2 | 8% | Split-like | Split-like | PASS |
+
+The 1.2 and 0.909 single-anchor inputs produced no qualifying hypothesis. Their merged variants exercised the neutral wording directly.
+
+Representative observed output:
+
+> X close moved by a split-like ratio of 1.42 on 2026-03-10, a window-median ratio of 1.917623696739520331783416762 (window 2026-03-05 to 2026-03-14; candidate 2:1, window-median volume ratio 1) with no split action record.
+
+The window qualifies against 2. The dated leg does not satisfy that tolerance.
+
+All emitted boundary-probe findings remained `SUSPECTED_ANOMALY`.
+
+**Severity: P2.** The numerical observations remain accurate and the conclusion remains conservative. The qualitative characterization overstates the strength of the match.
+
+### 2.3 Candidate attribution
+
+**PASS for explicit candidate attribution.**
+
+The combined gate compares the product against `windowCandidate.factor.ratio` at `split-audit.ts:1020–1027`. Individual legs select their own nearest candidate at `:714–716`.
+
+The text at `evidence.ts:179–190` attaches the candidate bracket to the combined window statistic. For a 2 × 2 sequence, it correctly presents two dated ratios of 2 followed by the combined window ratio of 4 and candidate 4:1.
+
+It does not explicitly claim that either leg independently matched 4:1. I would retain this bracket placement. The unsupported individual labels remain B-01 below.
+
+## 3. Three-quantity spot checks
+
+| # | Check | Result | Evidence |
+|---|---|---|---|
+| 1 | Window statistics versus dated observations | **PASS** | `evidence.ts:91–128,172–190`, `split-audit.ts:917–922,1315–1324` |
+| 2 | Window-range completeness | **FAIL — B-02** | `split-audit.ts:76–81,853–855,872–879,913–914,1315–1316`, `evidence.ts:101–128,188–190` |
+| 3 | Measurement interval and endpoint convention | **PASS** | `split-audit.ts:328–345,523–543,828–834,900–903` |
+| 4 | Zero-median presentation and disclosure | **PASS** | `split-audit.ts:501–519,604–615,1031–1037`, `evidence.ts:104–128` |
+| 5 | Same-finding evidence consistency | **FAIL — B-01/B-03** | `split-audit.ts:1062–1076,1321–1324`, `evidence.ts:175–182` |
+| 6 | Conclusion conservativeness | **PASS** | `split-audit.ts:429–445,618–623,935,1340–1344` |
+
+### 3.1 Window statistics and dated observations
+
+The original 106→25 trigger now presents 4.24 as the dated observation and 4 as the window statistic. Both gap and no-gap variants pass.
+
+The equal-value case also passes. Although the two ratios are numerically identical, the text identifies their separate roles.
+
+Merged hypotheses retain individual dates and ratios, followed by the combined window statistic. Recorded and check-only hypotheses identify the ratio as a window median.
+
+Currency-conflict suppression remains intact. The existing `repro-r12-astra.test.ts:131` test confirms the first-gap conflict does not expose unsupported leg observations.
+
+### 3.2 Window ranges
+
+Both no-record builders correctly derive the outer window dates from the actual median slices.
+
+- `anchorWindows` bounds the pre and post slices at `split-audit.ts:853–855`.
+- The recorded builder applies neighboring ex-date filters at `:872–879`.
+- The endpoint fields use the filtered first pre row and last post row at `:913–914` and `:1315–1316`.
+
+The new `neighbors` probe confirms an event bounded by neighboring March 7 and March 13 splits uses March 7–12.
+
+The recorded and check-only presentation paths omit those endpoint dates. Their underlying price evidence retains the participating row references at `split-audit.ts:547–549`.
+
+This is a **P3 presentation omission** under the explicit fix-12 window-range ruling. It does not invalidate the arithmetic or create a false dated claim.
+
+### 3.3 Measurement interval
+
+The measurement interval is open at both surviving endpoints. The first-day interval includes the ex-date and excludes the first surviving post row.
+
+For previous March 8, ex-date March 10, and current March 11, the behavioral results were:
+
+| Dropped input | Ratio label | First-day statement |
+|---|---|---|
+| March 8, previous endpoint | Single-day | Proven |
+| March 9, before ex-date | Surviving-row | Proven |
+| March 10, ex-date | Surviving-row | Unproven |
+| March 11, current endpoint | Single-day | Proven |
+| Unreliable date | Surviving-row | Unproven |
+
+All five passed.
+
+When the current row is exactly on the ex-date, the first-day interval is empty. The existing fix-12 unknown-attribution regression correctly retains a proven first-day statement while reporting the measurement as surviving-row.
+
+Equal previous/current dates cannot bind a recorded anchor because `split-audit.ts:832–833` requires `previous.date < exDate <= current.date`. The `same date cannot bind record` probe passed. The interval helper also returns empty sets for `end <= start`.
+
+### 3.4 Zero medians
+
+| Shape | Observed behavior | Result |
+|---|---|---|
+| Recorded zero pre median | Arithmetic ratio 0 retained with explicit unusable-price qualification | PASS |
+| Check-only zero pre median | Expected close withheld, explicit inability to judge | PASS |
+| Zero pre without post | No derived expected value or associated common-basis disclosure | PASS |
+| Zero pre with post | Common-basis reliance retained when applicable | PASS |
+| Zero post price median | Ratio unavailable, missing evidence explains unusable observation | PASS |
+| Zero pre volume median | Volume denominator unavailable, missing evidence explains why | PASS |
+| Zero post volume median | Computable volume ratio 0, unsupported under declared basis | PASS |
+
+The volume treatment is consistent with PROJECT_BOOK §6.2’s `post_volume_median / pre_volume_median` formula. A zero numerator yields an observed volume ratio of zero. The code does not simultaneously claim that the ratio is uncomputable.
+
+The D-01 qualified-arithmetic ruling remains satisfied.
+
+### 3.5 Same-finding consistency
+
+No numerical mismatch between a dated observation and its corresponding anchor evidence was reproduced.
+
+One residual wording issue occurs in merged findings. A neutral leg’s evidence still receives the generic explanation about grouping “adjacent split-like jumps.” This can imply broader individual qualification than the scoring supports. I classify it as B-03, P3, because the sentence describes grouping policy and does not explicitly state that every contributing leg passed a candidate match.
+
+### 3.6 Conclusion conservativeness
+
+The fix-12 diff does not strengthen conclusion selection. Recorded hypotheses continue inheriting the event check conclusion, and no-record hypotheses remain capped.
+
+No erroneous `CONFIRMED_INCONSISTENCY` or `CONSISTENT` was observed in the targeted probes. The existing exact fixture multisets remained unchanged.
+
+## 4. Regression spot checks
+
+### 4.1 Gate results
+
+| Gate | Result | Exit |
+|---|---|---:|
+| `npm run typecheck` | PASS | 0 |
+| `npm test` | 684/684, 58 files | 0 |
+| `npm run verify:fixtures` | All checks passed | 0 |
+| R12 migrated tests, isolated rerun | 41/41 | 0 |
+| R13 behavioral probes | 20 passed, 13 failed, 33 total | 1 |
+
+The initial sandboxed unit run had 23 failures and 661 passes. Fixture verification initially failed eight checks. Node’s `spawnSync python3` returned `EPERM`. Both commands passed when rerun with authorization for local Python oracle execution.
+
+The 13 R13 failures are intentional contract assertions reproducing the findings, distributed as follows:
+
+| Finding | Failed probes |
+|---|---:|
+| B-01 | 10 |
+| B-02 | 2 |
+| B-03 | 1 |
+
+### 4.2 AA-01 through AA-08
+
+`tests/unit/audit.test.ts:75–83,112–123` verifies exact category/status multisets, including unexpected additional confirmed findings.
+
+| Fixture | Exact conclusion |
+|---|---|
+| AA-01 | SPLIT — CONSISTENT |
+| AA-02 | SPLIT — CONSISTENT |
+| AA-03 | SPLIT — SUSPECTED_ANOMALY |
+| AA-04 | DISTRIBUTION — CONSISTENT |
+| AA-05 | DISTRIBUTION — INDETERMINATE |
+| AA-06 | DISTRIBUTION — INDETERMINATE |
+| AA-07 | SESSION — SUSPECTED_ANOMALY |
+| AA-08 | SESSION — INDETERMINATE |
+
+All passed.
+
+### 4.3 Migration byte checks
+
+| Migration | Tests | `cmp` |
+|---|---:|---:|
+| `evidence/review/repro-r12-coordinator.test.ts` → `tests/unit/repro-r12-coordinator.test.ts` | 26/26 | 0 |
+| `evidence/review/r12.test.ts` → `tests/unit/repro-r12-astra.test.ts` | 15/15 | 0 |
+
+Both migrations are byte-identical.
+
+### 4.4 Deterministic serialization
+
+**PASS.**
+
+`evidence/review/r13.test.ts:111–114`, `stable mixed gap`, runs the same merged input twice with out-of-order definite gap rows and an unreliable-date row. The serialized reports compare byte-for-byte after fixing `createdAt`.
+
+This also exercises the new window bracket, chronological leg ordering and gap-row listing. Existing coordinator P22 at `repro-r12-coordinator.test.ts:538` remains green.
+
+### 4.5 Performance gate
+
+**PASS for unchanged proving power.**
+
+`git diff fe698e0..1e52bcb --stat` lists 13 changed files. No performance specification or e2e assertion was changed.
+
+`tests/privacy/perf.spec.ts` retains:
+
+| Assertion | Location |
+|---|---|
+| Daily 50,000 rows within 5,000 ms | `:99–107` |
+| Intraday 250,000 rows within 8,000 ms | `:113–124` |
+| Minimum of three timed attempts | `:84–96` |
+| Manifest row counts on every attempt | `:68–70` |
+| Intraday companion prices count 2,500 | `:124` |
+| Visible split finding for planted anomaly | `:71–72,124` |
+
+The inherited limitation remains. The planted-anomaly assertion verifies visibility of a split finding without validating its specific identity or status.
+
+I inspected the performance assertions and diff. I did not rerun the browser performance suite.
+
+### 4.6 FIX12_REPORT §4 assertion rewrites
+
+Both rewrites are valid.
+
+| Location | Diff verification | Ruling |
+|---|---|---|
+| `tests/unit/fix10-regressions.test.ts:316–320` | Zero pre changes from expected `'0'` to `toBeUndefined()`. Zero post retains `'50'`. | PASS |
+| `tests/unit/repro-r10-coordinator.test.ts:188` | `toBeDefined()` changes to `toBeUndefined()`. X-02 common-basis disclosure remains asserted. | PASS |
+
+Each assertion continues checking the same internal field under the revised withheld-value contract. Neither rewrite removes the associated behavioral protection.
+
+## 5. New findings
+
+### B-01 — Out-of-tolerance legs receive categorical split-like labels
+
+**Severity: P2**
+
+**Location:** `src/core/split-audit.ts:714–716,1321–1324`, `src/core/evidence.ts:175–182`.
+
+**Trigger:** A qualifying window contains a leg closer to a frozen candidate than to 1, with a relative residual exceeding the configured tolerance.
+
+For example, `2500 → 1000 → 625` produces dated ratios of 2.5 and 1.6 with a combined window ratio of 4. Both legs are described as split-like.
+
+**Expected behavior:** Under PROJECT_BOOK §6.2 and §7.4, distinguish observed anchor ratios from supported candidate matches. Apply the configured relative tolerance to individual categorical labels or use neutral wording outside tolerance.
+
+**Local reproduction:** `evidence/review/r13.test.ts:76–89`, merged and single cases for 1.42, 1.5, 2.5, 7.07 and 0.65.
+
+**Result:** 10 failed contract assertions. Conclusions remained conservative.
+
+### B-02 — Recorded and check-only median ratios omit window dates
+
+**Severity: P3**
+
+**Location:** `src/core/evidence.ts:101–128`, `src/core/split-audit.ts:913–914,547–549`.
+
+**Trigger:** Supply a recorded 4:1 action on March 10 with five pre and five post rows spanning March 5–14. Use either a 100→25 anchored series or a flat 100 series.
+
+The resulting hypotheses present the window-median ratio without its range.
+
+**Expected behavior:** Apply the fix-12 ruling in `00_control/BUILD_LOG.md` consistently across hypothesis generators, following PROJECT_BOOK §6.2 and §7.4. State the dates actually bounding the underlying median inputs.
+
+**Local reproduction:** `evidence/review/r13.test.ts:115–120`, `range true` and `range false`.
+
+**Result:** Two failed assertions. Both findings retained all ten price row references, limiting the impact to presentation completeness.
+
+### B-03 — Generic merge explanation implies split-like qualification for neutral legs
+
+**Severity: P3**
+
+**Location:** `src/core/split-audit.ts:1062–1076`.
+
+**Trigger:** A 120→100→30 sequence produces a first leg of 1.2. The hypothesis correctly describes that leg as a close ratio, while its individual evidence explanation says:
+
+> Single-day close ratio into 2026-03-10; adjacent split-like jumps within one window are reported as one hypothesis (combined window ratio above).
+
+**Expected behavior:** Under PROJECT_BOOK §6.2 and §7.4, use neutral grouping terminology whenever the merge includes legs without independently established split-like qualification.
+
+**Local reproduction:** `evidence/review/r13.test.ts:121–126`, `neutral merge explanation`.
+
+**Result:** One failed assertion. The generic grouping sentence creates ambiguity but does not explicitly contradict the numerical observation or assert a particular candidate match.
+
+## 6. Overall verdict
+
+**P0 = 0. P1 = 0. T014 freeze eligibility: GO.**
+
+The original release-blocking C-01 defect is resolved. The recorded measurement interval, zero-pre withholding behavior and existing exact conclusion protections all pass.
+
+I recommend recording B-01 as the highest-priority outstanding evidence-quality issue. B-02 and B-03 can be tracked as wording and disclosure improvements. None meets the supplied P0/P1 blocking threshold.
+
+### Review artifacts
+
+- [R13 behavioral probes](evidence/review/r13.test.ts)
+- [R13 Vitest configuration](evidence/review/vitest.r13.config.ts)
+
+Reproduce the targeted probes locally with:
+
+```bash
+node_modules/.bin/vitest run \
+  --config evidence/review/vitest.r13.config.ts
+```
+
+Expected on `1e52bcb`: **20 passed, 13 failed, exit 1**.
