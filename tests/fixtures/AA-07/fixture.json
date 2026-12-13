@@ -1,0 +1,17 @@
+{
+  "id": "AA-07",
+  "title": "Pre/post session contamination of the daily bar",
+  "config": {
+    "priceBasis": "UNADJUSTED",
+    "volumeBasis": "UNADJUSTED",
+    "adjCloseSemantics": "TOTAL_RETURN_ADJUSTED",
+    "dividendsFieldSemantics": "ORDINARY_ONLY",
+    "priceTolerancePct": 8,
+    "volumeSupportTolerancePct": 45,
+    "sessionPriceTolerancePct": 0.1,
+    "sessionVolumeTolerancePct": 0.5
+  },
+  "expectedStatus": "SUSPECTED_ANOMALY",
+  "expectedCode": "SESSION_CONTAMINATION_SUSPECTED",
+  "derivation": "Regular-only aggregation of 2026-03-10: open 100 (first regular bar), high max(102,103)=103, low min(99,100)=99, close 102 (last regular bar), volume 100000+50000=150000. This equals the daily row exactly. All-session aggregation adds the pre bar (open 98, low 97) and post bar (high 105, close 104) and volume 180000, which differs from the daily row in every field. Daily matches regular-only but not all-session -> SESSION_CONTAMINATION_SUSPECTED."
+}

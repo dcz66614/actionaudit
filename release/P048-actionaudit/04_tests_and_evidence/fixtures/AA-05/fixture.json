@@ -1,0 +1,16 @@
+{
+  "id": "AA-05",
+  "title": "Capital-gain distribution classification ambiguity",
+  "config": {
+    "priceBasis": "UNADJUSTED",
+    "volumeBasis": "UNADJUSTED",
+    "adjCloseSemantics": "TOTAL_RETURN_ADJUSTED",
+    "dividendsFieldSemantics": "UNKNOWN",
+    "priceTolerancePct": 8,
+    "volumeSupportTolerancePct": 45,
+    "sessionPriceTolerancePct": 0.1,
+    "sessionVolumeTolerancePct": 0.5
+  },
+  "expectedStatus": "INDETERMINATE",
+  "derivation": "F_prev = 95.8/100 = 0.958, m_observed = 0.958. Ordinary-only: 1 - 1.20/100 = 0.988 (residual 0.03). Total distribution: 1 - (1.20+3.00)/100 = 0.958 (residual 0). Double-count trap: if the Dividends field already included the capital gain (4.20) and the separate 3.00 were added again, D = 7.20 -> 0.928 (residual 0.03). Observed factor matches total-distribution counted once. Field semantics are UNKNOWN in this fixture, so the audit must present both interpretations and stay INDETERMINATE rather than silently choosing one."
+}

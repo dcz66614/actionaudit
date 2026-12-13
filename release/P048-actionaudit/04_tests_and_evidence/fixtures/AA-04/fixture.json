@@ -1,0 +1,16 @@
+{
+  "id": "AA-04",
+  "title": "Ordinary cash dividend",
+  "config": {
+    "priceBasis": "UNADJUSTED",
+    "volumeBasis": "UNADJUSTED",
+    "adjCloseSemantics": "TOTAL_RETURN_ADJUSTED",
+    "dividendsFieldSemantics": "ORDINARY_ONLY",
+    "priceTolerancePct": 8,
+    "volumeSupportTolerancePct": 45,
+    "sessionPriceTolerancePct": 0.1,
+    "sessionVolumeTolerancePct": 0.5
+  },
+  "expectedStatus": "CONSISTENT",
+  "derivation": "F_prev = 98/100 = 0.98, F_ex = 100/100 = 1, m_observed = F_prev/F_ex = 0.98. Theoretical multiplier m_D = 1 - D/P_prev = 1 - 2/100 = 0.98. Residual 0 under TOTAL_RETURN_ADJUSTED + ORDINARY_ONLY -> CONSISTENT."
+}

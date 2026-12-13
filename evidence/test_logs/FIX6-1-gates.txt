@@ -1,0 +1,23 @@
+P048 T013 fix6-1 gates 2026-12-13T06:35:05Z
+repro-r6 baseline: 12 failed / 15 passed (27)
+repro-r6 after fix6-1: 8 failed / 19 passed (27) — J-02 x2 + J-03 x2 green; J-01/J-04/J-05 pending fix6-2
+
+== npm run typecheck ==
+exit=0
+
+== npm test ==
+exit=0
+[2m Test Files [22m [1m[32m39 passed[39m[22m[90m (39)[39m
+[2m      Tests [22m [1m[32m394 passed[39m[22m[90m (394)[39m
+
+== npm run build ==
+exit=0
+✓ built in 2.63s
+
+== npm run verify:fixtures ==
+exit=0
+verify:fixtures OK (all checks passed)
+
+== npm run test:e2e ==
+exit=0
+  18 passed (49.2s)

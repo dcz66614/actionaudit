@@ -1,0 +1,129 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-r5[39m
+
+ [31m❯[39m evidence/review/repro-r5-astra.test.ts [2m([22m[2m6 tests[22m[2m | [22m[31m6 failed[39m[2m)[22m[32m 168[2mms[22m[39m
+   [31m❯[39m L-01 window-scoped dropped split record stated as event-date record [2m(1)[22m
+[31m     [31m×[31m a dropped split record dated 2026-03-09 must not prove a record at 2026-03-10[39m[32m 47[2mms[22m[39m
+   [31m❯[39m L-02 type-reliable but attribution-unreliable cash row proves date cash identity [2m(2)[22m
+[31m     [31m×[31m A: mistyped certain row + wrong-date cash row must not assert cash records for the ex-date[39m[32m 18[2mms[22m[39m
+[31m     [31m×[31m B: certain cash dropped + wrong-date cash row must not cite the latter as a record for the ex-date[39m[32m 55[2mms[22m[39m
+   [31m❯[39m L-03 cross-file same row number in mixed coverage wording [2m(1)[22m
+[31m     [31m×[31m row lists must distinguish files when physical row numbers collide[39m[32m 12[2mms[22m[39m
+   [31m❯[39m L-04 header rejection combined with row-limit overflow caps count silently [2m(1)[22m
+[31m     [31m×[31m multi-layer actions beyond the limit must report all encountered records or disclose the cap[39m[32m 10[2mms[22m[39m
+   [31m❯[39m L-05 actions file not provided stated as definite no-record [2m(1)[22m
+[31m     [31m×[31m no actions file must not produce the absent-tier definite wording[39m[32m 22[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 6 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r5-astra.test.ts[2m > [22mL-01 window-scoped dropped split record stated as event-date record[2m > [22ma dropped split record dated 2026-03-09 must not prove a record at 2026-03-10
+[31m[1mAssertionError[22m: expected '{"id":"F-0001","category":"SPLIT","co…' not to contain 'declares a split at this date, but it…'[39m
+
+Expected: [32m"declares a split at this date, but it was dropped"[39m
+Received: [31m"{"id":"F-0001","category":"SPLIT","code":"SPLIT_LIKE_JUMP_NO_RECORD","status":"SUSPECTED_ANOMALY","severity":"MEDIUM","symbol":"X","eventDate":"2026-03-10","hypothesis":"X close moved by a split-like ratio of 2 on 2026-03-10 (candidate 2:1, window-median volume ratio 2) with a split action record that was provided but dropped before the audit and cannot be used.","supportingEvidence":[{"formulaId":"SPLIT.HYPOTHESIS.PRICE_RATIO","observed":"2","expected":"2","rowRefs":[{"file":"prices:prices.csv","row":2},{"file":"prices:prices.csv","row":3},{"file":"prices:prices.csv","row":4},{"file":"prices:prices.csv","row":5},{"file":"prices:prices.csv","row":6},{"file":"prices:prices.csv","row":7},{"file":"prices:prices.csv","row":8},{"file":"prices:prices.csv","row":9},{"file":"prices:prices.csv","row":10},{"file":"prices:prices.csv","row":11}],"explanation":"The window-median price ratio is within tolerance of the candidate split ratio; a price ratio alone can never confirm a split."},{"formulaId":"SPLIT.HYPOTHESIS.VOLUME_RATIO","observed":"2","expected":"2","rowRefs":[{"file":"prices:prices.csv","row":2},{"file":"prices:prices.csv","row":3},{"file":"prices:prices.csv","row":4},{"file":"prices:prices.csv","row":5},{"file":"prices:prices.csv","row":6},{"file":"prices:prices.csv","row":7},{"file":"prices:prices.csv","row":8},{"file":"prices:prices.csv","row":9},{"file":"prices:prices.csv","row":10},{"file":"prices:prices.csv","row":11}],"explanation":"The window-median volume ratio weakly corroborates the candidate split ratio; volume corroboration alone cannot confirm a split."}],"counterEvidence":[{"formulaId":"SPLIT.HYPOTHESIS.DROPPED_ACTION_RECORD","observed":"split action record provided but dropped (INVALID_SPLIT_RATIO at row 2)","rowRefs":[{"file":"actions:actions.csv","row":2}],"explanation":"A corporate action record declares a split at this date, but it was dropped during parsing or validation, so its declared ratio cannot be used and the jump cannot be confirmed as a split."},{"formulaId":"SPLIT.DROPPED_ROWS","observed":"INVALID_SPLIT_RATIO at row 2","rowRefs":[{"file":"actions:actions.csv","row":2}],"explanation":"1 dropped row(s) fall in the judged window, so the window medians were computed from incomplete input."}],"alternatives":["A genuine market price shock can move the price by a split-like ratio.","A currency or unit change in the source data can mimic a split ratio.","A provider basis change (adjusted vs unadjusted history) can mimic a split ratio."],"missingEvidence":["A usable split ratio from the dropped split record (INVALID_SPLIT_RATIO at row 2); the record was provided but dropped before the audit, so its ratio is unknown.","1 dropped row(s) fall in the judged window and were dropped before the audit (INVALID_SPLIT_RATIO); the window input is incomplete."]}"[39m
+
+[36m [2m❯[22m evidence/review/repro-r5-astra.test.ts:[2m83:25[22m[39m
+    [90m 81|[39m     [90m// The only dropped split record is dated 2026-03-09; existence[39m
+    [90m 82|[39m     [90m// at 2026-03-10 must not be stated as provided-but-dropped.[39m
+    [90m 83|[39m     expect(allText).not.toContain('declares a split at this date, but …
+    [90m   |[39m                         [31m^[39m
+    [90m 84|[39m     [34mexpect[39m(finding[33m.[39mhypothesis)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'provided but dropped'[39m)[33m;[39m
+    [90m 85|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r5-astra.test.ts[2m > [22mL-02 type-reliable but attribution-unreliable cash row proves date cash identity[2m > [22mA: mistyped certain row + wrong-date cash row must not assert cash records for the ex-date
+[31m[1mAssertionError[22m: expected 'Every usable cash distribution record…' not to contain 'cash distribution record for 2026-03-…'[39m
+
+Expected: [32m"cash distribution record for 2026-03-10 was dropped"[39m
+Received: [31m"[7mEvery usable [27mcash distribution record for 2026-03-10 was dropped[7m during parsing or validation; additional dropped row(s) with unknown type may also involve a cash distribution. All amounts are unknown.[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r5-astra.test.ts:[2m107:36[22m[39m
+    [90m105|[39m     const record = finding.supportingEvidence.find((e) => e.formulaId …
+    [90m106|[39m     [90m// No row proves cash-type at 2026-03-10 simultaneously.[39m
+    [90m107|[39m     expect(record.explanation).not.toContain('cash distribution record…
+    [90m   |[39m                                    [31m^[39m
+    [90m108|[39m     [34mexpect[39m(record[33m.[39mexplanation)[33m.[39m[34mtoContain[39m([32m'cannot be determined'[39m)[33m;[39m
+    [90m109|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r5-astra.test.ts[2m > [22mL-02 type-reliable but attribution-unreliable cash row proves date cash identity[2m > [22mB: certain cash dropped + wrong-date cash row must not cite the latter as a record for the ex-date
+[31m[1mAssertionError[22m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m evidence/review/repro-r5-astra.test.ts:[2m126:37[22m[39m
+    [90m124|[39m     const qualifies = record.explanation.includes('attribution unknown…
+    [90m125|[39m       [33m||[39m record[33m.[39mexplanation[33m.[39m[34mincludes[39m([32m'may also'[39m)[33m;[39m
+    [90m126|[39m     [34mexpect[39m(citesRow3 [33m&&[39m [33m![39mqualifies)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+    [90m   |[39m                                     [31m^[39m
+    [90m127|[39m   })[33m;[39m
+    [90m128|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r5-astra.test.ts[2m > [22mL-03 cross-file same row number in mixed coverage wording[2m > [22mrow lists must distinguish files when physical row numbers collide
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m evidence/review/repro-r5-astra.test.ts:[2m170:27[22m[39m
+    [90m168|[39m     const mentionsFiles = droppedEvidence.explanation.includes('prices…
+    [90m169|[39m       [33m||[39m droppedEvidence[33m.[39mexplanation[33m.[39m[34mincludes[39m([32m'actions:a'[39m)[33m;[39m
+    [90m170|[39m     [34mexpect[39m(mentionsFiles)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                           [31m^[39m
+    [90m171|[39m   })[33m;[39m
+    [90m172|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r5-astra.test.ts[2m > [22mL-04 header rejection combined with row-limit overflow caps count silently[2m > [22mmulti-layer actions beyond the limit must report all encountered records or disclose the cap
+[31m[1mAssertionError[22m: expected 10001 to be 10005 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 10005[39m
+[31m+ 10001[39m
+
+[36m [2m❯[22m evidence/review/repro-r5-astra.test.ts:[2m182:33[22m[39m
+    [90m180|[39m     [90m// 10005 data records encountered (limit 10000). Only a[39m
+    [90m181|[39m     [90m// row-limit rejection may cap at limit+1, with disclosure.[39m
+    [90m182|[39m     [34mexpect[39m(parsed[33m.[39mdataRowCount)[33m.[39m[34mtoBe[39m([34m10005[39m)[33m;[39m
+    [90m   |[39m                                 [31m^[39m
+    [90m183|[39m   })[33m;[39m
+    [90m184|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r5-astra.test.ts[2m > [22mL-05 actions file not provided stated as definite no-record[2m > [22mno actions file must not produce the absent-tier definite wording
+[31m[1mAssertionError[22m: expected '{"id":"F-0001","category":"SPLIT","co…' not to contain 'No corporate action record declares a…'[39m
+
+Expected: [32m"No corporate action record declares a split at this date"[39m
+Received: [31m"{"id":"F-0001","category":"SPLIT","code":"SPLIT_LIKE_JUMP_NO_RECORD","status":"SUSPECTED_ANOMALY","severity":"MEDIUM","symbol":"X","eventDate":"2026-03-10","hypothesis":"X close moved by a split-like ratio of 2 on 2026-03-10 (candidate 2:1, window-median volume ratio 2) with no split action record.","supportingEvidence":[{"formulaId":"SPLIT.HYPOTHESIS.PRICE_RATIO","observed":"2","expected":"2","rowRefs":[{"file":"prices:prices.csv","row":2},{"file":"prices:prices.csv","row":3},{"file":"prices:prices.csv","row":4},{"file":"prices:prices.csv","row":5},{"file":"prices:prices.csv","row":6},{"file":"prices:prices.csv","row":7},{"file":"prices:prices.csv","row":8},{"file":"prices:prices.csv","row":9},{"file":"prices:prices.csv","row":10},{"file":"prices:prices.csv","row":11}],"explanation":"The window-median price ratio is within tolerance of the candidate split ratio; a price ratio alone can never confirm a split."},{"formulaId":"SPLIT.HYPOTHESIS.VOLUME_RATIO","observed":"2","expected":"2","rowRefs":[{"file":"prices:prices.csv","row":2},{"file":"prices:prices.csv","row":3},{"file":"prices:prices.csv","row":4},{"file":"prices:prices.csv","row":5},{"file":"prices:prices.csv","row":6},{"file":"prices:prices.csv","row":7},{"file":"prices:prices.csv","row":8},{"file":"prices:prices.csv","row":9},{"file":"prices:prices.csv","row":10},{"file":"prices:prices.csv","row":11}],"explanation":"The window-median volume ratio weakly corroborates the candidate split ratio; volume corroboration alone cannot confirm a split."}],"counterEvidence":[{"formulaId":"SPLIT.HYPOTHESIS.NO_ACTION_RECORD","observed":"no split action record","rowRefs":[{"file":"prices:prices.csv","row":2},{"file":"prices:prices.csv","row":3},{"file":"prices:prices.csv","row":4},{"file":"prices:prices.csv","row":5},{"file":"prices:prices.csv","row":6},{"file":"prices:prices.csv","row":7},{"file":"prices:prices.csv","row":8},{"file":"prices:prices.csv","row":9},{"file":"prices:prices.csv","row":10},{"file":"prices:prices.csv","row":11}],"explanation":"No corporate action record declares a split at this date, so the jump cannot be confirmed as a split."}],"alternatives":["A genuine market price shock can move the price by a split-like ratio.","A currency or unit change in the source data can mimic a split ratio.","A provider basis change (adjusted vs unadjusted history) can mimic a split ratio."],"missingEvidence":["A corporate action record for the suspected split is missing."]}"[39m
+
+[36m [2m❯[22m evidence/review/repro-r5-astra.test.ts:[2m194:25[22m[39m
+    [90m192|[39m     [34mexpect[39m(finding[33m.[39mstatus)[33m.[39m[34mtoBe[39m([32m'SUSPECTED_ANOMALY'[39m)[33m;[39m
+    [90m193|[39m     [35mconst[39m allText [33m=[39m [33mJSON[39m[33m.[39m[34mstringify[39m(finding)[33m;[39m
+    [90m194|[39m     expect(allText).not.toContain('No corporate action record declares…
+    [90m   |[39m                         [31m^[39m
+    [90m195|[39m     [34mexpect[39m(allText)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'is missing'[39m)[33m;[39m
+    [90m196|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m6 failed[39m[22m[90m (6)[39m
+[2m   Start at [22m 05:49:43
+[2m   Duration [22m 911ms[2m (tests 42%, transform 41%, import 15%, worker 2%)[22m
+

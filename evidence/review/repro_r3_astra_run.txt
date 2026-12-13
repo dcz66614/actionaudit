@@ -1,0 +1,189 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-r3[39m
+
+ [31m❯[39m evidence/review/repro-r3-astra.test.ts [2m([22m[2m9 tests[22m[2m | [22m[31m9 failed[39m[2m)[22m[33m 768[2mms[22m[39m
+   [31m❯[39m M-01 multiple malformed fields in one record [2m(2)[22m
+[31m     [31m×[31m second malformed field (symbol) must not be trusted for session attribution[39m[32m 189[2mms[22m[39m
+[31m     [31m×[31m second malformed field (action_type) must not be trusted as known cash[39m[32m 187[2mms[22m[39m
+   [31m❯[39m M-02 unterminated quote swallowing later records [2m(1)[22m
+[31m     [31m×[31m a swallowed conflicting bar must not leave the session CONSISTENT[39m[32m 13[2mms[22m[39m
+   [31m❯[39m M-03 dropped daily bar must reach the session check [2m(1)[22m
+[31m     [31m×[31m conflicting duplicate daily bars: session is INDETERMINATE in both orders[39m[32m 14[2mms[22m[39m
+   [31m❯[39m M-04 whole-file rejection evidence [2m(1)[22m
+[31m     [31m×[31m an over-limit actions file marks split hypotheses as lacking action input[39m[32m 268[2mms[22m[39m
+   [31m❯[39m M-05 reliable date must bound unattributable cash propagation [2m(1)[22m
+[31m     [31m×[31m dropped cash row dated after the interval does not downgrade it[39m[32m 10[2mms[22m[39m
+   [31m❯[39m M-06 unattributable split row evidence wording [2m(1)[22m
+[31m     [31m×[31m missingEvidence does not claim the row is certainly inside the interval[39m[32m 8[2mms[22m[39m
+   [31m❯[39m M-07 manifest row count for blank-but-erroneous records [2m(1)[22m
+[31m     [31m×[31m an unterminated lone quote counts as a data record[39m[32m 7[2mms[22m[39m
+   [31m❯[39m M-10 signed integer classification (coordinator elevation of Astra observation) [2m(1)[22m
+[31m     [31m×[31m volume=-1 is a parsed domain violation (CONFIRMED), not a parse failure[39m[32m 68[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 9 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r3-astra.test.ts[2m > [22mM-01 multiple malformed fields in one record[2m > [22msecond malformed field (symbol) must not be trusted for session attribution
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m evidence/review/repro-r3-astra.test.ts:[2m69:62[22m[39m
+    [90m 67|[39m     [90m// The recovered symbol "Yz" is a guess; the row is unattributable[39m
+    [90m 68|[39m     [90m// and must downgrade X's session check too.[39m
+    [90m 69|[39m     expect(xSession.every((f) => f.status !== 'CONSISTENT')).toBe(true…
+    [90m   |[39m                                                              [31m^[39m
+    [90m 70|[39m   })[33m;[39m
+    [90m 71|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r3-astra.test.ts[2m > [22mM-01 multiple malformed fields in one record[2m > [22msecond malformed field (action_type) must not be trusted as known cash
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m evidence/review/repro-r3-astra.test.ts:[2m87:86[22m[39m
+    [90m 85|[39m     [90m// action_type recovered as cash_dividend is a guess; the row may[39m
+    [90m 86|[39m     [90m// be a split, so the split check must downgrade as well.[39m
+    [90m 87|[39m     expect(byCategory(report, 'SPLIT', 'X').every((f) => f.status !== …
+    [90m   |[39m                                                                                      [31m^[39m
+    [90m 88|[39m     expect(byCategory(report, 'DISTRIBUTION', 'X').every((f) => f.stat…
+    [90m 89|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r3-astra.test.ts[2m > [22mM-02 unterminated quote swallowing later records[2m > [22ma swallowed conflicting bar must not leave the session CONSISTENT
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m evidence/review/repro-r3-astra.test.ts:[2m117:88[22m[39m
+    [90m115|[39m     ])[33m;[39m
+    [90m116|[39m     [90m// The unparsed tail may contain X records; X cannot be verified.[39m
+    [90m117|[39m     expect(byCategory(report, 'SESSION', 'X').every((f) => f.status !=…
+    [90m   |[39m                                                                                        [31m^[39m
+    [90m118|[39m   })[33m;[39m
+    [90m119|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r3-astra.test.ts[2m > [22mM-03 dropped daily bar must reach the session check[2m > [22mconflicting duplicate daily bars: session is INDETERMINATE in both orders
+[31m[1mAssertionError[22m: expected 'CONSISTENT' to be 'INDETERMINATE' // Object.is equality[39m
+
+Expected: [32m"INDETERMINATE"[39m
+Received: [31m"CONSISTENT"[39m
+
+[36m [2m❯[22m evidence/review/repro-r3-astra.test.ts:[2m134:31[22m[39m
+    [90m132|[39m       ])[33m;[39m
+    [90m133|[39m       [35mconst[39m session [33m=[39m [34mbyCategory[39m(report[33m,[39m [32m'SESSION'[39m[33m,[39m [32m'X'[39m)[[34m0[39m][33m;[39m
+    [90m134|[39m       [34mexpect[39m(session[33m?.[39mstatus)[33m.[39m[34mtoBe[39m([32m'INDETERMINATE'[39m)[33m;[39m
+    [90m   |[39m                               [31m^[39m
+    [90m135|[39m       [35mconst[39m refs [33m=[39m [
+    [90m136|[39m         [33m...[39msession[33m![39m[33m.[39msupportingEvidence[33m.[39m[34mflatMap[39m((e) [33m=>[39m e[33m.[39mrowRefs)[33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r3-astra.test.ts[2m > [22mM-04 whole-file rejection evidence[2m > [22man over-limit actions file marks split hypotheses as lacking action input
+[31m[1mAssertionError[22m: expected 'A corporate action record for the sus…' to match /unavailable|rejected|over.*limit|TOO…/i[39m
+
+[32m- Expected:[39m
+/unavailable|rejected|over.*limit|TOO_MANY_ROWS/i
+
+[31m+ Received:[39m
+"A corporate action record for the suspected split is missing."
+
+[36m [2m❯[22m evidence/review/repro-r3-astra.test.ts:[2m163:21[22m[39m
+    [90m161|[39m     [90m// The hypothesis must not assert that no record exists when the[39m
+    [90m162|[39m     [90m// actions file was rejected unread.[39m
+    [90m163|[39m     expect(missing).toMatch(/unavailable|rejected|over.*limit|TOO_MANY…
+    [90m   |[39m                     [31m^[39m
+    [90m164|[39m   })[33m;[39m
+    [90m165|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r3-astra.test.ts[2m > [22mM-05 reliable date must bound unattributable cash propagation[2m > [22mdropped cash row dated after the interval does not downgrade it
+[31m[1mAssertionError[22m: expected 'INDETERMINATE' to be 'CONSISTENT' // Object.is equality[39m
+
+Expected: [32m"CONSISTENT"[39m
+Received: [31m"INDETERMINATE"[39m
+
+[36m [2m❯[22m evidence/review/repro-r3-astra.test.ts:[2m185:26[22m[39m
+    [90m183|[39m     [35mconst[39m dist [33m=[39m [34mbyCategory[39m(report[33m,[39m [32m'DISTRIBUTION'[39m[33m,[39m [32m'X'[39m)
+    [90m184|[39m       [33m.[39m[34mfind[39m((f) [33m=>[39m f[33m.[39meventDate [33m===[39m [32m'2026-03-10'[39m)[33m;[39m
+    [90m185|[39m     [34mexpect[39m(dist[33m?.[39mstatus)[33m.[39m[34mtoBe[39m([32m'CONSISTENT'[39m)[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m186|[39m   })[33m;[39m
+    [90m187|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r3-astra.test.ts[2m > [22mM-06 unattributable split row evidence wording[2m > [22mmissingEvidence does not claim the row is certainly inside the interval
+[31m[1mAssertionError[22m: expected '1 split record(s) inside the observat…' not to contain 'inside the observation interval were …'[39m
+
+Expected: [32m"inside the observation interval were dropped"[39m
+Received: [31m"[7m1 split record(s) [27minside the observation interval were dropped[7m before the audit (INVALID_DATE); the split factor is unknown.[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r3-astra.test.ts:[2m207:49[22m[39m
+    [90m205|[39m     [35mconst[39m dist [33m=[39m [34mbyCategory[39m(report[33m,[39m [32m'DISTRIBUTION'[39m[33m,[39m [32m'X'[39m)[[34m0[39m][33m;[39m
+    [90m206|[39m     [34mexpect[39m(dist[33m?.[39mstatus)[33m.[39m[34mtoBe[39m([32m'INDETERMINATE'[39m)[33m;[39m
+    [90m207|[39m     expect(dist!.missingEvidence.join(' ')).not.toContain('inside the …
+    [90m   |[39m                                                 [31m^[39m
+    [90m208|[39m   })[33m;[39m
+    [90m209|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r3-astra.test.ts[2m > [22mM-07 manifest row count for blank-but-erroneous records[2m > [22man unterminated lone quote counts as a data record
+[31m[1mAssertionError[22m: expected 1 to be 2 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 2[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m evidence/review/repro-r3-astra.test.ts:[2m226:29[22m[39m
+    [90m224|[39m     ])[33m;[39m
+    [90m225|[39m     const entry = report.inputManifest.find((e) => e.role === 'intrada…
+    [90m226|[39m     [34mexpect[39m(entry[33m?.[39mrowCount)[33m.[39m[34mtoBe[39m([34m2[39m)[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m227|[39m     [34mexpect[39m([34mvalidateAuditReportShape[39m(report))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m228|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r3-astra.test.ts[2m > [22mM-10 signed integer classification (coordinator elevation of Astra observation)[2m > [22mvolume=-1 is a parsed domain violation (CONFIRMED), not a parse failure
+[31m[1mAssertionError[22m: expected 'INVALID_NUMBER' to be 'INVALID_VOLUME' // Object.is equality[39m
+
+Expected: [32m"INVALID_[7mVOLUME[27m"[39m
+Received: [31m"INVALID_[7mNUMBER[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r3-astra.test.ts:[2m240:30[22m[39m
+    [90m238|[39m     ])[33m;[39m
+    [90m239|[39m     const validation = report.findings.find((f) => f.category === 'VAL…
+    [90m240|[39m     [34mexpect[39m(validation[33m?.[39mcode)[33m.[39m[34mtoBe[39m([32m'INVALID_VOLUME'[39m)[33m;[39m
+    [90m   |[39m                              [31m^[39m
+    [90m241|[39m     [34mexpect[39m(validation[33m?.[39mstatus)[33m.[39m[34mtoBe[39m([32m'CONFIRMED_INCONSISTENCY'[39m)[33m;[39m
+    [90m242|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m9 failed[39m[22m[90m (9)[39m
+[2m   Start at [22m 04:53:48
+[2m   Duration [22m 4.30s[2m (tests 41%, transform 37%, import 17%, worker 5%)[22m
+

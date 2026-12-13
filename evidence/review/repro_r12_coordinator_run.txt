@@ -1,0 +1,125 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-r12[39m
+
+ [31m❯[39m evidence/review/repro-r12-coordinator.test.ts [2m([22m[2m26 tests[22m[2m | [22m[31m5 failed[39m[2m)[22m[32m 173[2mms[22m[39m
+   [31m❯[39m R12 coordinator probes: D-01 zero-median self-consistency [2m(3)[22m
+     [32m✓[39m P1 recorded zero pre: ratio 0 presented with cannot-be-judged qualification, no contradiction[32m 21[2mms[22m[39m
+     [32m✓[39m P2 zero post check: ratio unavailable, symmetric cannot-be-judged wording[32m 1[2mms[22m[39m
+[31m     [31m×[31m P3 candidate: zero pre with no anchor does not present an unqualified expected post median of 0[39m[32m 12[2mms[22m[39m
+   [32m✓[39m R12 coordinator probes: D-02 per-leg dating [2m(4)[22m
+     [32m✓[39m P4 two-leg merge dates each leg to its own day; combined ratio is a window result[32m 20[2mms[22m[39m
+     [32m✓[39m P5 three-leg merge dates all three legs[32m 5[2mms[22m[39m
+     [32m✓[39m P6 legs product vs window-median ratio divergence stays coherent (median basis stated)[32m 10[2mms[22m[39m
+     [32m✓[39m P7 currency-conflict-dated merge presents no leg ratios (unproven branch)[32m 9[2mms[22m[39m
+   [32m✓[39m R12 coordinator probes: D-07 empty-interval guard [2m(3)[22m
+     [32m✓[39m P8 possible-only gap on ex-date: first trading day proven, dropped row still named[32m 5[2mms[22m[39m
+     [32m✓[39m P9 definite row dated exactly on ex-date with surviving ex-date row: first day still proven[32m 3[2mms[22m[39m
+     [32m✓[39m P10 non-degenerate gap keeps the cannot-be-proven wording (control)[32m 4[2mms[22m[39m
+   [32m✓[39m R12 coordinator probes: D-03 expected-median disclosure boundary [2m(4)[22m
+     [32m✓[39m P11 pre-only UNADJUSTED discloses the common-basis assumption[32m 4[2mms[22m[39m
+     [32m✓[39m P12 pre-only SPLIT_ADJUSTED discloses the common-basis assumption[32m 3[2mms[22m[39m
+     [32m✓[39m P13 post-only presents no derived value and needs no disclosure (control)[32m 1[2mms[22m[39m
+     [32m✓[39m P14 declared-currency pre-only needs no disclosure (control)[32m 4[2mms[22m[39m
+   [32m✓[39m R12 coordinator probes: D-04 zero-row conflict naming [2m(2)[22m
+     [32m✓[39m P15 ordinary conflict reason names only participating rows[32m 4[2mms[22m[39m
+     [32m✓[39m P16 joint interval: zero row excluded from every conflict channel[32m 1[2mms[22m[39m
+   [31m❯[39m R12 coordinator probes: D-05/D-06 gap wording [2m(10)[22m
+     [32m✓[39m P17 recorded gap uses surviving-row label, no single-day claim[32m 24[2mms[22m[39m
+     [32m✓[39m P18 zero ratio plus gap: surviving-row label and cannot-be-judged qualification combine[32m 1[2mms[22m[39m
+     [32m✓[39m P19 mixed gap single anchor: dual clauses and gap rows referenced[32m 4[2mms[22m[39m
+     [32m✓[39m P20 single anchor without gap emits no SINGLE_DAY_RATIO evidence (control)[32m 4[2mms[22m[39m
+     [32m✓[39m P21 mixed gap multi-anchor: first anchor dual clauses with merge note[32m 4[2mms[22m[39m
+[31m     [31m×[31m P23 candidate (Astra C-01): single-anchor dated move uses the anchor ratio, not the window median[39m[32m 5[2mms[22m[39m
+[31m     [31m×[31m P24 candidate (C-01 scope): single-anchor dated move without a gap also uses the anchor ratio[39m[32m 5[2mms[22m[39m
+[31m     [31m×[31m P25 candidate (Astra C-02): an unscored leg is not characterized as split-like[39m[32m 4[2mms[22m[39m
+[31m     [31m×[31m P26 candidate (Astra C-03): recorded ratio spanning a pre-ex-date dropped row is not single-day[39m[32m 3[2mms[22m[39m
+     [32m✓[39m P22 determinism: mixed-gap multi-anchor report serializes byte-identically twice[32m 7[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 5 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r12-coordinator.test.ts[2m > [22mR12 coordinator probes: D-01 zero-median self-consistency[2m > [22mP3 candidate: zero pre with no anchor does not present an unqualified expected post median of 0
+[31m[1mAssertionError[22m: expected 'X declares a 2:1 split ex-date 2026-0…' not to contain 'expected post-split median close 0'[39m
+
+Expected: [32m"expected post-split median close 0"[39m
+Received: [31m"[7mX declares a 2:1 split ex-date 2026-03-10; the window-median close ratio is unavailable, [27mexpected post-split median close 0[7m.[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r12-coordinator.test.ts:[2m139:36[22m[39m
+    [90m137|[39m     [35mconst[39m finding [33m=[39m [34msplitFinding[39m(report)[33m;[39m
+    [90m138|[39m     [34mexpect[39m(finding[33m.[39mstatus)[33m.[39m[34mtoBe[39m([32m'INDETERMINATE'[39m)[33m;[39m
+    [90m139|[39m     expect(finding.hypothesis).not.toContain('expected post-split medi…
+    [90m   |[39m                                    [31m^[39m
+    [90m140|[39m   })[33m;[39m
+    [90m141|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r12-coordinator.test.ts[2m > [22mR12 coordinator probes: D-05/D-06 gap wording[2m > [22mP23 candidate (Astra C-01): single-anchor dated move uses the anchor ratio, not the window median
+[31m[1mAssertionError[22m: expected 'X close moved by a split-like ratio o…' not to contain 'ratio of 4 on 2026-03-11'[39m
+
+Expected: [32m"ratio of 4 on 2026-03-11"[39m
+Received: [31m"X close moved by a split-like ratio of 4 on 2026-03-11 (candidate 4:1, window-median volume ratio 4) with no split action record. Dropped price data dated 2026-03-10 (prices:prices.csv:6) falls between the previous surviving row and 2026-03-11, so the first day of the move cannot be proven."[39m
+
+[36m [2m❯[22m evidence/review/repro-r12-coordinator.test.ts:[2m484:36[22m[39m
+    [90m482|[39m     [90m// The dated movement on 2026-03-11 is 106 -> 25 (ratio 4.24); the[39m
+    [90m483|[39m     [90m// hypothesis must not date the window-median ratio 4 as that move.[39m
+    [90m484|[39m     expect(finding.hypothesis).not.toContain('ratio of 4 on 2026-03-11…
+    [90m   |[39m                                    [31m^[39m
+    [90m485|[39m   })[33m;[39m
+    [90m486|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r12-coordinator.test.ts[2m > [22mR12 coordinator probes: D-05/D-06 gap wording[2m > [22mP24 candidate (C-01 scope): single-anchor dated move without a gap also uses the anchor ratio
+[31m[1mAssertionError[22m: expected 'X close moved by a split-like ratio o…' not to contain 'ratio of 4 on 2026-03-10'[39m
+
+Expected: [32m"ratio of 4 on 2026-03-10"[39m
+Received: [31m"X close moved by a split-like ratio of 4 on 2026-03-10 (candidate 4:1, window-median volume ratio 4) with no split action record."[39m
+
+[36m [2m❯[22m evidence/review/repro-r12-coordinator.test.ts:[2m499:36[22m[39m
+    [90m497|[39m     ][33m,[39m [])[33m;[39m
+    [90m498|[39m     const finding = report.findings.find((f) => f.category === 'SPLIT'…
+    [90m499|[39m     expect(finding.hypothesis).not.toContain('ratio of 4 on 2026-03-10…
+    [90m   |[39m                                    [31m^[39m
+    [90m500|[39m   })[33m;[39m
+    [90m501|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r12-coordinator.test.ts[2m > [22mR12 coordinator probes: D-05/D-06 gap wording[2m > [22mP25 candidate (Astra C-02): an unscored leg is not characterized as split-like
+[31m[1mAssertionError[22m: expected 'X close moved by a split-like ratio o…' not to contain 'split-like ratio of 0.909'[39m
+
+Expected: [32m"split-like ratio of 0.909"[39m
+Received: [31m"[7mX close moved by a [27msplit-like ratio of 0.909[7m0909090909090909090909091 on 2026-03-10 and by a further split-like ratio of 4.4 on 2026-03-11, a combined window ratio of 4 (candidate 4:1, window-median volume ratio 4) with no split action record.[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r12-coordinator.test.ts:[2m516:36[22m[39m
+    [90m514|[39m     const finding = report.findings.find((f) => f.category === 'SPLIT'…
+    [90m515|[39m     [34mexpect[39m(finding[33m.[39mhypothesis)[33m.[39m[34mtoContain[39m([32m'combined window ratio of 4'[39m)[33m;[39m
+    [90m516|[39m     expect(finding.hypothesis).not.toContain('split-like ratio of 0.90…
+    [90m   |[39m                                    [31m^[39m
+    [90m517|[39m   })[33m;[39m
+    [90m518|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r12-coordinator.test.ts[2m > [22mR12 coordinator probes: D-05/D-06 gap wording[2m > [22mP26 candidate (Astra C-03): recorded ratio spanning a pre-ex-date dropped row is not single-day
+[31m[1mAssertionError[22m: expected 'X declares a 4:1 split ex-date 2026-0…' not to contain 'single-day ratio'[39m
+
+Expected: [32m"single-day ratio"[39m
+Received: [31m"[7mX declares a 4:1 split ex-date 2026-03-10; the window-median close ratio is 4 ([27msingle-day ratio[7m 4).[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r12-coordinator.test.ts:[2m535:36[22m[39m
+    [90m533|[39m     [90m// The anchor ratio is measured 2026-03-08 -> 2026-03-10 across the[39m
+    [90m534|[39m     [90m// dropped 2026-03-09 observation, so it is not a single-day ratio.[39m
+    [90m535|[39m     [34mexpect[39m(finding[33m.[39mhypothesis)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'single-day ratio'[39m)[33m;[39m
+    [90m   |[39m                                    [31m^[39m
+    [90m536|[39m   })[33m;[39m
+    [90m537|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m5 failed[39m[22m[2m | [22m[1m[32m21 passed[39m[22m[90m (26)[39m
+[2m   Start at [22m 09:55:43
+[2m   Duration [22m 590ms[2m (tests 55%, import 21%, transform 21%, worker 3%)[22m
+

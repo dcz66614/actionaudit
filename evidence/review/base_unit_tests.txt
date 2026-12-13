@@ -1,0 +1,80 @@
+
+> actionaudit@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-t013[39m
+
+ [32m✓[39m tests/unit/oracle-parity.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 3892[2mms[22m[39m
+   [32m✓[39m independent Python oracle parity (T003) [2m(14)[22m
+     [33m[2m✓[22m[39m AA-01: oracle output equals the hand-derived expected values[33m 366[2mms[22m[39m
+     [33m[2m✓[22m[39m AA-07: oracle output equals the hand-derived expected values[33m 392[2mms[22m[39m
+     [33m[2m✓[22m[39m is deterministic: repeated oracle runs are byte-identical[33m 523[2mms[22m[39m
+     [33m[2m✓[22m[39m aggregates AA-07 sessions by timestamp order when intraday rows are shuffled[33m 645[2mms[22m[39m
+ [31m❯[39m tests/unit/validate.test.ts [2m([22m[2m14 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 6412[2mms[22m[39m
+   [32m✓[39m validatePriceRows [2m(7)[22m
+     [32m✓[39m accepts clean rows[32m 49[2mms[22m[39m
+     [32m✓[39m rejects duplicate symbol+date, keeping the first occurrence[32m 3[2mms[22m[39m
+     [32m✓[39m rejects non-positive prices[32m 1[2mms[22m[39m
+     [32m✓[39m rejects illegal OHLC relations[32m 1[2mms[22m[39m
+     [32m✓[39m rejects negative volume on directly constructed rows[32m 12[2mms[22m[39m
+     [32m✓[39m rejects currency conflicts within a symbol[32m 1[2mms[22m[39m
+     [32m✓[39m rejects more than 20 symbols[32m 4[2mms[22m[39m
+   [32m✓[39m validateActions [2m(3)[22m
+     [32m✓[39m accepts a valid 2:1 split and a valid reverse split[32m 10[2mms[22m[39m
+     [32m✓[39m rejects invalid split ratios[32m 4[2mms[22m[39m
+     [32m✓[39m requires positive cash amounts for cash distributions[32m 1[2mms[22m[39m
+   [32m✓[39m validateActions stray fields [2m(1)[22m
+     [32m✓[39m warns on stray split fields on cash rows and keeps the row[32m 13[2mms[22m[39m
+   [31m❯[39m validateIntradayRows [2m(3)[22m
+     [32m✓[39m accepts clean bars and rejects illegal OHLC[32m 5[2mms[22m[39m
+     [32m✓[39m rejects negative volume on directly constructed bars[32m 0[2mms[22m[39m
+[31m     [31m×[31m rejects more than 250,000 intraday rows[39m[33m 6238[2mms[22m[39m
+ [32m✓[39m tests/unit/csv-parse.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 1983[2mms[22m[39m
+   [32m✓[39m prices parsing [2m(12)[22m
+     [33m[2m✓[22m[39m rejects more than 100,000 price rows[33m 1223[2mms[22m[39m
+ [32m✓[39m tests/unit/audit.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 1377[2mms[22m[39m
+   [32m✓[39m runAudit fixture end-to-end (T009) [2m(13)[22m
+     [33m[2m✓[22m[39m AA-01 produces a shape-valid report with the expected status present[33m 313[2mms[22m[39m
+ [32m✓[39m tests/unit/split-audit.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 1445[2mms[22m[39m
+   [32m✓[39m split event checks against fixtures and oracle (T005) [2m(11)[22m
+     [33m[2m✓[22m[39m matches oracle cumulative factors across multiple events[33m 493[2mms[22m[39m
+     [33m[2m✓[22m[39m matches the oracle on a reverse split[33m 752[2mms[22m[39m
+ [32m✓[39m tests/unit/export-render.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 129[2mms[22m[39m
+ [32m✓[39m tests/unit/distribution-audit.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 1794[2mms[22m[39m
+   [32m✓[39m distribution downgrades and grouping (T007) [2m(7)[22m
+     [33m[2m✓[22m[39m accumulates multipliers across ex-dates in line with the oracle[33m 1216[2mms[22m[39m
+ [32m✓[39m tests/unit/session-audit.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 249[2mms[22m[39m
+ [32m✓[39m tests/unit/decimal.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 191[2mms[22m[39m
+ [32m✓[39m tests/unit/split-hypothesis.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 16145[2mms[22m[39m
+   [32m✓[39m 1000-case perturbation sweep (T006, seed 20261213) [2m(1)[22m
+     [33m[2m✓[22m[39m never upgrades a no-record jump to CONFIRMED or CONSISTENT[33m 15538[2mms[22m[39m
+ [32m✓[39m tests/unit/export.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 108[2mms[22m[39m
+ [32m✓[39m tests/unit/types-schema.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 255[2mms[22m[39m
+ [32m✓[39m tests/unit/worker.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 239[2mms[22m[39m
+ [32m✓[39m tests/unit/smoke.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 54[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/unit/validate.test.ts[2m > [22mvalidateIntradayRows[2m > [22mrejects more than 250,000 intraday rows
+[31m[1mTestTimeoutError[22m: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".[39m
+[36m [2m❯[22m tests/unit/validate.test.ts:[2m189:3[22m[39m
+    [90m187|[39m   })[33m;[39m
+    [90m188|[39m
+    [90m189|[39m   [34mit[39m([32m'rejects more than 250,000 intraday rows'[39m[33m,[39m () [33m=>[39m {
+    [90m   |[39m   [31m^[39m
+    [90m190|[39m     const rows = Array.from({ length: 250_001 }, (_, i) => bar({ sourc…
+    [90m191|[39m     [35mconst[39m result [33m=[39m [34mvalidateIntradayRows[39m(rows)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m13 passed[39m[22m[90m (14)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m179 passed[39m[22m[90m (180)[39m
+[2m   Start at [22m 03:03:59
+[2m   Duration [22m 23.84s[2m (tests 72%, transform 17%, import 8%, worker 2%)[22m
+
+[2m    Isolate [22m [33m14 workers spawned[39m[2m · ~1.41s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~5.19s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+

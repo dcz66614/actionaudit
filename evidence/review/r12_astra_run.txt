@@ -1,0 +1,91 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-r12[39m
+
+[90mstdout[2m | evidence/review/r12.test.ts[2m > [22m[2mpre-ex gap
+[22m[39mSUSPECTED_ANOMALY X declares a 4:1 split ex-date 2026-03-10; the window-median close ratio is 4 (single-day ratio 4).
+
+[90mstdout[2m | evidence/review/r12.test.ts[2m > [22m[2msingle date distinguishes median from anchor
+[22m[39mSUSPECTED_ANOMALY X close moved by a split-like ratio of 4 on 2026-03-11 (candidate 4:1, window-median volume ratio 1) with no split action record. Dropped price data dated 2026-03-10 (prices:prices.csv:6) falls between the previous surviving row and 2026-03-11, so the first day of the move cannot be proven.
+
+[90mstdout[2m | evidence/review/r12.test.ts[2m > [22m[2munscored leg
+[22m[39mSUSPECTED_ANOMALY X close moved by a split-like ratio of 0.9090909090909090909090909091 on 2026-03-10 and by a further split-like ratio of 4.4 on 2026-03-11, a combined window ratio of 4 (candidate 4:1, window-median volume ratio 1) with no split action record.
+
+[90mstdout[2m | evidence/review/r12.test.ts[2m > [22m[2mthree dates and leg observations
+[22m[39mSUSPECTED_ANOMALY X close moved by a split-like ratio of 2 on 2026-03-10, by a further split-like ratio of 2 on 2026-03-11, and by a further split-like ratio of 2.5 on 2026-03-12, a combined window ratio of 10 (candidate 10:1, window-median volume ratio 1) with no split action record.
+
+[90mstdout[2m | evidence/review/r12.test.ts[2m > [22m[2mconflict first gap gates both legs
+[22m[39mINDETERMINATE For X on 2026-03-10, the close ratio across the window cannot be judged as split-like because the price currency basis is unproven. The event is reported with no split action record. The move is first observed on trading day 2026-03-11; the audit dropped price data dated in between, so the first day of the move cannot be proven.
+
+ [31m❯[39m evidence/review/r12.test.ts [2m([22m[2m15 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[32m 158[2mms[22m[39m
+[31m   [31m×[31m pre-ex gap[39m[32m 34[2mms[22m[39m
+   [32m✓[39m zero and gap[32m 2[2mms[22m[39m
+   [32m✓[39m gap false 0[32m 16[2mms[22m[39m
+   [32m✓[39m gap false 1[32m 13[2mms[22m[39m
+   [32m✓[39m gap false 2[32m 6[2mms[22m[39m
+   [32m✓[39m gap false 3[32m 7[2mms[22m[39m
+   [32m✓[39m gap true 0[32m 6[2mms[22m[39m
+   [32m✓[39m gap true 1[32m 7[2mms[22m[39m
+   [32m✓[39m gap true 2[32m 7[2mms[22m[39m
+   [32m✓[39m gap true 3[32m 34[2mms[22m[39m
+[31m   [31m×[31m single date distinguishes median from anchor[39m[32m 5[2mms[22m[39m
+   [32m✓[39m joint zero[32m 5[2mms[22m[39m
+[31m   [31m×[31m unscored leg[39m[32m 5[2mms[22m[39m
+   [32m✓[39m three dates and leg observations[32m 4[2mms[22m[39m
+   [32m✓[39m conflict first gap gates both legs[32m 5[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 3 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m evidence/review/r12.test.ts[2m > [22mpre-ex gap
+[31m[1mAssertionError[22m: expected 'X declares a 4:1 split ex-date 2026-0…' to contain 'surviving-row ratio 4'[39m
+
+Expected: [32m"[7msurviving-row[27m ratio 4"[39m
+Received: [31m"[7mX declares a 4:1 split ex-date 2026-03-10; the window-median close ratio is 4 (single-day[27m ratio 4[7m).[27m"[39m
+
+[36m [2m❯[22m evidence/review/r12.test.ts:[2m80:23[22m[39m
+    [90m 78|[39m  [35mconst[39m f[33m=[39m[35mawait[39m [35mget[39m([[33m...[39mpre[33m,[39m[34mbad[39m([34m9[39m)[33m,[39m[34mp[39m([34m10[39m[33m,[39m[34m25[39m)[33m,[39m[33m...[39mpost][33m,[39mrecord)
+    [90m 79|[39m  expect(f.supportingEvidence.find(x=>x.formulaId==='SPLIT.ACTION_RECOR…
+    [90m 80|[39m  [34mexpect[39m(f[33m.[39mhypothesis)[33m.[39m[34mtoContain[39m([32m'surviving-row ratio 4'[39m)
+    [90m   |[39m                       [31m^[39m
+    [90m 81|[39m })
+    [90m 82|[39m [34mit[39m([32m'zero and gap'[39m[33m,[39m[35masync[39m()[33m=>[39m{
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/r12.test.ts[2m > [22msingle date distinguishes median from anchor
+[31m[1mAssertionError[22m: expected 'X close moved by a split-like ratio o…' not to contain 'ratio of 4 on'[39m
+
+Expected: [32m"ratio of 4 on"[39m
+Received: [31m"X close moved by a split-like ratio of 4 on 2026-03-11 (candidate 4:1, window-median volume ratio 1) with no split action record. Dropped price data dated 2026-03-10 (prices:prices.csv:6) falls between the previous surviving row and 2026-03-11, so the first day of the move cannot be proven."[39m
+
+[36m [2m❯[22m evidence/review/r12.test.ts:[2m106:27[22m[39m
+    [90m104|[39m  [35mconst[39m f[33m=[39m[35mawait[39m [35mget[39m([[33m...[39mpre[33m,[39m[34mp[39m([34m9[39m[33m,[39m[34m106[39m)[33m,[39m[34mbad[39m([34m10[39m)[33m,[39m[33m...[39mpost])
+    [90m105|[39m  expect(f.supportingEvidence.find(x=>x.formulaId.endsWith('SINGLE_DAY_…
+    [90m106|[39m  [34mexpect[39m(f[33m.[39mhypothesis)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'ratio of 4 on'[39m)
+    [90m   |[39m                           [31m^[39m
+    [90m107|[39m })
+    [90m108|[39m [34mit[39m([32m'joint zero'[39m[33m,[39m()[33m=>[39m{
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/r12.test.ts[2m > [22munscored leg
+[31m[1mAssertionError[22m: expected 'X close moved by a split-like ratio o…' not to contain 'split-like ratio of 0.909'[39m
+
+Expected: [32m"split-like ratio of 0.909"[39m
+Received: [31m"[7mX close moved by a [27msplit-like ratio of 0.909[7m0909090909090909090909091 on 2026-03-10 and by a further split-like ratio of 4.4 on 2026-03-11, a combined window ratio of 4 (candidate 4:1, window-median volume ratio 1) with no split action record.[27m"[39m
+
+[36m [2m❯[22m evidence/review/r12.test.ts:[2m119:27[22m[39m
+    [90m117|[39m [34mit[39m([32m'unscored leg'[39m[33m,[39m[35masync[39m()[33m=>[39m{
+    [90m118|[39m  [35mconst[39m f[33m=[39m[35mawait[39m [35mget[39m([[33m...[39mpre[33m,[39m[34mp[39m([34m9[39m[33m,[39m[34m100[39m)[33m,[39m[34mp[39m([34m10[39m[33m,[39m[34m110[39m)[33m,[39m[33m...[39mpost])
+    [90m119|[39m  [34mexpect[39m(f[33m.[39mhypothesis)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'split-like ratio of 0.909'[39m)
+    [90m   |[39m                           [31m^[39m
+    [90m120|[39m })
+    [90m121|[39m [34mit[39m([32m'three dates and leg observations'[39m[33m,[39m[35masync[39m()[33m=>[39m{
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m12 passed[39m[22m[90m (15)[39m
+[2m   Start at [22m 09:55:44
+[2m   Duration [22m 579ms[2m (tests 48%, transform 34%, import 16%, worker 2%)[22m
+

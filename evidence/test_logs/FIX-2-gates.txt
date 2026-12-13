@@ -1,0 +1,19 @@
+FIX-2 gates 2026-12-13T03:21:20Z
+== typecheck ==
+
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+typecheck exit: 0
+== unit ==
+[2m   Start at [22m 03:22:56
+[2m   Duration [22m 45.04s[2m (tests 64%, import 16%, transform 16%, worker 4%)[22m
+
+[2m    Isolate [22m [33m14 workers spawned[39m[2m · ~3.36s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~12.30s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+== build ==
+dist/assets/index-DWlRpKQ2.css          7.78 kB │ gzip:   2.28 kB
+dist/assets/index-BYTQjCcX.js         315.94 kB │ gzip: 102.99 kB
+✓ built in 21.98s
+build exit: 0

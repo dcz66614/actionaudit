@@ -1,0 +1,16 @@
+{
+  "id": "AA-06",
+  "title": "Unknown cash distribution",
+  "config": {
+    "priceBasis": "UNADJUSTED",
+    "volumeBasis": "UNADJUSTED",
+    "adjCloseSemantics": "TOTAL_RETURN_ADJUSTED",
+    "dividendsFieldSemantics": "UNKNOWN",
+    "priceTolerancePct": 8,
+    "volumeSupportTolerancePct": 45,
+    "sessionPriceTolerancePct": 0.1,
+    "sessionVolumeTolerancePct": 0.5
+  },
+  "expectedStatus": "INDETERMINATE",
+  "derivation": "F_prev = 97.5/100 = 0.975, m_observed = 0.975. Counting the unknown 2.50 gives 1 - 2.50/100 = 0.975 (residual 0), but the distribution type is unknown: it must not be relabelled an ordinary dividend. Ordinary/total interpretations that exclude it give 1 (residual 0.025). Unknown semantics -> INDETERMINATE."
+}

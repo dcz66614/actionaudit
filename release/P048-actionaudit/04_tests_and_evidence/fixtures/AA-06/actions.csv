@@ -1,0 +1,2 @@
+symbol,ex_date,action_type,cash_amount,currency,split_num,split_den,source_ref
+SYNTH,2026-07-15,unknown_cash_distribution,2.50,USD,,,synthetic-fixture

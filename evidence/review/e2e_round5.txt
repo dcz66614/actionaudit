@@ -1,0 +1,27 @@
+
+> actionaudit@0.1.0 test:e2e
+> playwright test
+
+
+Running 18 tests using 1 worker
+
+  ✓   1 tests/e2e/audit-flow.spec.ts:32:3 › ActionAudit main path (Plan §6.3) › flow 1: load AA-01 and see a CONSISTENT split finding (1.2s)
+  ✓   2 tests/e2e/audit-flow.spec.ts:43:3 › ActionAudit main path (Plan §6.3) › flow 2: import all three CSV kinds (AA-07) and see a SESSION finding (910ms)
+  ✓   3 tests/e2e/audit-flow.spec.ts:56:3 › ActionAudit main path (Plan §6.3) › flow 3: change the declared profile (AA-05) and the conclusion changes (1.3s)
+  ✓   4 tests/e2e/audit-flow.spec.ts:74:3 › ActionAudit main path (Plan §6.3) › flow 4: running the audit shows progress, then results replace it (1.9s)
+  ✓   5 tests/e2e/audit-flow.spec.ts:104:3 › ActionAudit main path (Plan §6.3) › flow 5: clicking a finding shows supporting and counter evidence with file:row (958ms)
+  ✓   6 tests/e2e/audit-flow.spec.ts:120:3 › ActionAudit main path (Plan §6.3) › flow 6: export JSON/HTML/CSV with schema, hash, and exact CSV header (1.5s)
+  ✓   7 tests/e2e/audit-flow.spec.ts:165:3 › ActionAudit main path (Plan §6.3) › flow 7: re-runs show the latest run only (stale requestId never wins) (2.4s)
+  ✓   8 tests/e2e/audit-flow.spec.ts:193:3 › ActionAudit main path (Plan §6.3) › flow 8: unknown session label shows INDETERMINATE (AA-08) (2.2s)
+  ✓   9 tests/e2e/audit-flow.spec.ts:207:3 › ActionAudit main path (Plan §6.3) › flow 9: cancel during read, re-run with another profile — last run wins (3.8s)
+  ✓  10 tests/e2e/audit-flow.spec.ts:234:3 › ActionAudit main path (Plan §6.3) › flow 10: import race — large then small file, manifest keeps both (2.2s)
+  ✓  11 tests/e2e/audit-flow.spec.ts:258:3 › ActionAudit main path (Plan §6.3) › flow 11: demo load and manual pick share the load generation — last selection wins (4.8s)
+  ✓  12 tests/e2e/audit-flow.spec.ts:293:3 › ActionAudit main path (Plan §6.3) › flow 12: findings count matches the rendered rows beyond one page (2.4s)
+  ✓  13 tests/privacy/network.spec.ts:19:1 › privacy: full audit + exports make zero external requests (2.4s)
+  ✓  14 tests/privacy/network.spec.ts:71:1 › privacy: exported HTML opened via file:// makes zero network requests (2.7s)
+  ✓  15 tests/privacy/perf.spec.ts:99:1 › perf: 50,000 daily rows audit within 5s (6.5s)
+  ✓  16 tests/privacy/perf.spec.ts:113:1 › perf: 250,000 intraday rows audit within 8s (24.3s)
+  ✓  17 tests/privacy/storage.spec.ts:17:1 › privacy: audit leaves browser storage empty (1.6s)
+  ✓  18 tests/privacy/storage.spec.ts:56:1 › privacy: no storage/telemetry literals in src or dist (425ms)
+
+  18 passed (1.2m)

@@ -1,0 +1,91 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-r5[39m
+
+ [31m❯[39m evidence/review/repro-r5-coordinator.test.ts [2m([22m[2m17 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[33m 614[2mms[22m[39m
+   [32m✓[39m R5 coordinator: alignment provability matrix [2m(9)[22m
+     [32m✓[39m Q1 last-column quote, cells==header: prefix adopted, only X downgrades[32m 37[2mms[22m[39m
+     [32m✓[39m Q2 cells>header with quote in final present column: count unprovable, both downgrade[32m 15[2mms[22m[39m
+     [32m✓[39m Q3 malformed trailing quote in volume only, cells==header: precise X downgrade[32m 37[2mms[22m[39m
+     [32m✓[39m Q4 malformed symbol quote, reliable date outside windows: no downgrade[32m 15[2mms[22m[39m
+     [32m✓[39m Q4b malformed symbol quote, reliable date inside windows: cross-symbol downgrade[32m 7[2mms[22m[39m
+     [32m✓[39m Q11 permuted header, quote in symbol column (last): symbol unreliable, date scopes cross-symbol[32m 7[2mms[22m[39m
+     [32m✓[39m Q12 properly quoted symbol + last-column quote: symbol reliable, X only[32m 15[2mms[22m[39m
+     [32m✓[39m Q17 precise last-column-quote row downgrades CONFIRMED to SUSPECTED for X only[32m 6[2mms[22m[39m
+     [32m✓[39m Q18 session: last-column quote intraday row scoped to its session date and symbol[32m 21[2mms[22m[39m
+   [32m✓[39m R5 coordinator: five-tier evidence [2m(4)[22m
+     [32m✓[39m Q5 dropped tier with an additional unknown row: definite no-record text absent[32m 47[2mms[22m[39m
+     [32m✓[39m Q6 unknown tier, symbol reliable + date unreliable split row: existence undetermined[32m 8[2mms[22m[39m
+     [32m✓[39m Q13 synthetic group, mistyped type only: amounts unknown, no cash identity claim[32m 4[2mms[22m[39m
+     [32m✓[39m Q7 synthetic mixed: certain cash dropped + unattributable cash dropped[32m 3[2mms[22m[39m
+   [31m❯[39m R5 coordinator: evidence precision edges [2m(2)[22m
+[31m     [31m×[31m Q7b synthetic branch-1 references must not present an unattributable row as a record for the ex-date[39m[32m 11[2mms[22m[39m
+[31m     [31m×[31m Q8 mixed coverage row lists must distinguish files when row numbers collide[39m[32m 75[2mms[22m[39m
+   [31m❯[39m R5 coordinator: rowCount reconciliation [2m(2)[22m
+     [32m✓[39m Q14 usable file with swallowed lines: rowCount == parsed + dropped[32m 1[2mms[22m[39m
+[31m     [31m×[31m Q9 multi-layer rejection beyond the row limit: encountered count is not silently capped[39m[32m 295[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 3 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r5-coordinator.test.ts[2m > [22mR5 coordinator: evidence precision edges[2m > [22mQ7b synthetic branch-1 references must not present an unattributable row as a record for the ex-date
+[31m[1mAssertionError[22m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m evidence/review/repro-r5-coordinator.test.ts:[2m291:37[22m[39m
+    [90m289|[39m     const qualifies = record.explanation.includes('attribution unknown…
+    [90m290|[39m       [33m||[39m record[33m.[39mexplanation[33m.[39m[34mincludes[39m([32m'may also'[39m)[33m;[39m
+    [90m291|[39m     [34mexpect[39m(citesRow3 [33m&&[39m [33m![39mqualifies)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+    [90m   |[39m                                     [31m^[39m
+    [90m292|[39m   })[33m;[39m
+    [90m293|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r5-coordinator.test.ts[2m > [22mR5 coordinator: evidence precision edges[2m > [22mQ8 mixed coverage row lists must distinguish files when row numbers collide
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m evidence/review/repro-r5-coordinator.test.ts:[2m328:27[22m[39m
+    [90m326|[39m     const mentionsFiles = droppedEvidence.explanation.includes('prices…
+    [90m327|[39m       [33m||[39m droppedEvidence[33m.[39mexplanation[33m.[39m[34mincludes[39m([32m'actions:actions.csv'[39m)[33m;[39m
+    [90m328|[39m     [34mexpect[39m(mentionsFiles)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                           [31m^[39m
+    [90m329|[39m   })[33m;[39m
+    [90m330|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r5-coordinator.test.ts[2m > [22mR5 coordinator: rowCount reconciliation[2m > [22mQ9 multi-layer rejection beyond the row limit: encountered count is not silently capped
+[31m[1mAssertionError[22m: expected 100001 to be 100002 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 100002[39m
+[31m+ 100001[39m
+
+[36m [2m❯[22m evidence/review/repro-r5-coordinator.test.ts:[2m353:33[22m[39m
+    [90m351|[39m     [90m// multi-layer rejection must report every encountered record,[39m
+    [90m352|[39m     [90m// or state the cap; 100002 records were encountered.[39m
+    [90m353|[39m     [34mexpect[39m(parsed[33m.[39mdataRowCount)[33m.[39m[34mtoBe[39m([34m100002[39m)[33m;[39m
+    [90m   |[39m                                 [31m^[39m
+    [90m354|[39m   })[33m;[39m
+    [90m355|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m14 passed[39m[22m[90m (17)[39m
+[2m   Start at [22m 05:39:14
+[2m   Duration [22m 1.21s[2m (tests 69%, transform 23%, import 7%, worker 1%)[22m
+

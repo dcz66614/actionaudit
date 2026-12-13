@@ -1,0 +1,2 @@
+symbol,ex_date,action_type,cash_amount,currency,split_num,split_den,source_ref
+SYNTH,2026-04-15,cash_dividend,2.00,USD,,,synthetic-fixture

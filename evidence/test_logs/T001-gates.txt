@@ -1,0 +1,46 @@
+# T001 controller gate run 2026-12-13T00:40:04Z
+$ npm ci
+
+added 93 packages in 10s
+
+13 packages are looking for funding
+  run `npm fund` for details
+exit=0
+$ npm run typecheck
+
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+exit=0
+$ npm run test
+
+> actionaudit@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-t001[39m
+
+ [32m✓[39m tests/unit/smoke.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 00:40:42
+[2m   Duration [22m 1.51s[2m (transform 67%, import 29%, worker 2%, tests 2%)[22m
+
+exit=0
+$ npm run build
+
+> actionaudit@0.1.0 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 28 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:  0.27 kB
+dist/assets/index-BCPc-QaO.css    0.20 kB │ gzip:  0.17 kB
+dist/assets/index-K8AWmAMj.js   222.84 kB │ gzip: 69.48 kB
+✓ built in 5.30s
+exit=0
+420bfd5bb16b730a11877c6afbbcad023860cb4b5573d6fcbbb2c59938847a4c  package-lock.json

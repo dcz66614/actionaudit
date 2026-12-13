@@ -1,0 +1,35 @@
+== repro K-01 (red baseline: 6 failed) ==
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (2)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[2m | [22m[33m34 skipped[39m[90m (40)[39m
+[2m   Start at [22m 05:23:24
+[2m   Duration [22m 677ms[2m (import 41%, tests 35%, transform 19%, worker 5%)[22m
+
+repro exit:0
+== npm run typecheck ==
+exit:0
+
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+== npm run test ==
+exit:0
+[2m   Duration [22m 21.15s[2m (tests 84%, import 11%, transform 3%, worker 2%)[22m
+
+[2m    Isolate [22m [33m34 workers spawned[39m[2m · ~686ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~7.09s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+== npm run build ==
+exit:0
+dist/index.html                         0.40 kB │ gzip:  0.27 kB
+dist/assets/audit.worker-CdoRRYle.js  107.18 kB
+dist/assets/index-DWlRpKQ2.css          7.78 kB │ gzip:  2.28 kB
+dist/assets/index-BTx02W2D.js         299.16 kB │ gzip: 97.17 kB
+✓ built in 2.66s
+== npm run verify:fixtures ==
+exit:0
+PASS types.ts DEFAULT_AUDIT_CONFIG priceTolerancePct 8
+PASS types.ts DEFAULT_AUDIT_CONFIG volumeSupportTolerancePct 45
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionPriceTolerancePct 0.1
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionVolumeTolerancePct 0.5
+verify:fixtures OK (all checks passed)

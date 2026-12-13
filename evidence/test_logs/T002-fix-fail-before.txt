@@ -1,0 +1,57 @@
+# T002-fix fail-before 2026-12-13T01:04:47Z — empty evidence arrays still accepted by validateFinding
+$ npm run test -- tests/unit/types-schema.test.ts
+
+> actionaudit@0.1.0 test
+> vitest run tests/unit/types-schema.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-t001[39m
+
+ [31m❯[39m tests/unit/types-schema.test.ts [2m([22m[2m19 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 45[2mms[22m[39m
+   [32m✓[39m frozen enums (Book §6–§8) [2m(3)[22m
+     [32m✓[39m exposes the four audit statuses verbatim[32m 3[2mms[22m[39m
+     [32m✓[39m exposes the six action types verbatim[32m 0[2mms[22m[39m
+     [32m✓[39m exposes session labels and basis semantics verbatim[32m 1[2mms[22m[39m
+   [32m✓[39m frozen defaults and limits (Plan §4.1–§4.2) [2m(4)[22m
+     [32m✓[39m defaults tolerances to 8 / 45 / 0.1 / 0.5 percent[32m 0[2mms[22m[39m
+     [32m✓[39m defaults every basis/semantics to UNKNOWN (never guessed)[32m 0[2mms[22m[39m
+     [32m✓[39m freezes input limits[32m 0[2mms[22m[39m
+     [32m✓[39m freezes the candidate split-ratio set (Book §6.2)[32m 24[2mms[22m[39m
+   [32m✓[39m decimal policy (Book §6.1) [2m(1)[22m
+     [32m✓[39m parses prices from strings without binary-float error[32m 1[2mms[22m[39m
+   [31m❯[39m report schema shape validation (Book §7.4) [2m(6)[22m
+     [32m✓[39m accepts a well-formed report[32m 1[2mms[22m[39m
+     [32m✓[39m rejects rawDataModified=true[32m 1[2mms[22m[39m
+     [32m✓[39m rejects an unknown finding status[32m 0[2mms[22m[39m
+     [32m✓[39m rejects a wrong schema version and a missing findings array[32m 0[2mms[22m[39m
+[31m     [31m×[31m rejects findings with any empty evidence array (Book §5 FR-10)[39m[32m 7[2mms[22m[39m
+     [32m✓[39m rejects evidence without row references[32m 0[2mms[22m[39m
+   [32m✓[39m config shape validation [2m(2)[22m
+     [32m✓[39m accepts the default config[32m 0[2mms[22m[39m
+     [32m✓[39m rejects negative tolerances and unknown bases[32m 0[2mms[22m[39m
+   [32m✓[39m worker protocol guards (Plan §4.3) [2m(3)[22m
+     [32m✓[39m accepts AUDIT and CANCEL requests[32m 0[2mms[22m[39m
+     [32m✓[39m rejects malformed requests[32m 0[2mms[22m[39m
+     [32m✓[39m accepts PROGRESS/RESULT/ERROR responses and rejects others[32m 0[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/unit/types-schema.test.ts[2m > [22mreport schema shape validation (Book §7.4)[2m > [22mrejects findings with any empty evidence array (Book §5 FR-10)
+[31m[1mAssertionError[22m: supportingEvidence: expected 0 to be greater than 0[39m
+[36m [2m❯[22m tests/unit/types-schema.test.ts:[2m197:38[22m[39m
+    [90m195|[39m       }[33m;[39m
+    [90m196|[39m       [35mconst[39m problems [33m=[39m [34mvalidateAuditReportShape[39m(bad)[33m;[39m
+    [90m197|[39m       [34mexpect[39m(problems[33m.[39mlength[33m,[39m field)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m   |[39m                                      [31m^[39m
+    [90m198|[39m       expect(problems.some((p) => p.includes(field)), field).toBe(true…
+    [90m199|[39m     }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m18 passed[39m[22m[90m (19)[39m
+[2m   Start at [22m 01:04:47
+[2m   Duration [22m 464ms[2m (transform 52%, tests 25%, import 16%, worker 6%)[22m
+
+exit=1

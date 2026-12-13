@@ -1,0 +1,27 @@
+FIX-1 gates 2026-12-13T03:15:40Z
+== repro fix-1 subset ==
+[2m   Duration [22m 4.73s[2m (tests 47%, import 35%, transform 11%, worker 6%, environment 1%)[22m
+
+[2m    Isolate [22m [33m5 workers spawned[39m[2m · ~1.20s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~802ms faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+repro exit: 1 (R-06/R-08/R-09/R-10/R-13/R-15/R-17 belong to later fix groups and remain red)
+== typecheck ==
+
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+typecheck exit: 0
+== unit ==
+[2m   Duration [22m 19.17s[2m (tests 82%, import 12%, transform 4%, worker 2%)[22m
+
+[2m    Isolate [22m [33m14 workers spawned[39m[2m · ~1.25s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~4.60s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+== build ==
+dist/index.html                         0.40 kB │ gzip:   0.26 kB
+dist/assets/audit.worker-YvSBKJLv.js  108.70 kB
+dist/assets/index-DWlRpKQ2.css          7.78 kB │ gzip:   2.28 kB
+dist/assets/index-Da8qccpw.js         315.61 kB │ gzip: 102.84 kB
+✓ built in 11.20s
+build exit: 0

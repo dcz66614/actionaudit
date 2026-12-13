@@ -1,0 +1,33 @@
+P048-T005 fail-before: tests written before src/core/decimal.ts and src/core/split-audit.ts exist
+date: 2026-12-13T01:14:51Z
+[41m[1m FAIL [22m[49m tests/unit/decimal.test.ts[2m [ tests/unit/decimal.test.ts ][22m
+[31m[1mError[22m: Cannot find module '../../src/core/decimal' imported from /home/hatch/workspace/p048-establishment-t005/tests/unit/decimal.test.ts[39m
+[36m [2m❯[22m tests/unit/decimal.test.ts:[2m3:1[22m[39m
+    [90m  1|[39m [35mimport[39m [33mDecimal[39m [35mfrom[39m [32m'decimal.js'[39m[33m;[39m
+    [90m  2|[39m [35mimport[39m { describe[33m,[39m expect[33m,[39m it } [35mfrom[39m [32m'vitest'[39m[33m;[39m
+    [90m  3|[39m [35mimport[39m {
+    [90m   |[39m [31m^[39m
+    [90m  4|[39m   absoluteResidual[33m,[39m
+    [90m  5|[39m   decimalFromBigInt[33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/split-audit.test.ts[2m [ tests/unit/split-audit.test.ts ][22m
+[31m[1mError[22m: Cannot find module '../../src/core/decimal' imported from /home/hatch/workspace/p048-establishment-t005/tests/unit/split-audit.test.ts[39m
+[36m [2m❯[22m tests/unit/split-audit.test.ts:[2m3:1[22m[39m
+    [90m  1|[39m [35mimport[39m [33mDecimal[39m [35mfrom[39m [32m'decimal.js'[39m[33m;[39m
+    [90m  2|[39m [35mimport[39m { describe[33m,[39m expect[33m,[39m it } [35mfrom[39m [32m'vitest'[39m[33m;[39m
+    [90m  3|[39m [35mimport[39m { decimalToString } [35mfrom[39m [32m'../../src/core/decimal'[39m[33m;[39m
+    [90m   |[39m [31m^[39m
+    [90m  4|[39m [35mimport[39m {
+    [90m  5|[39m   [33mSPLIT_WINDOW_SIZE[39m[33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [2mno tests[22m
+[2m   Start at [22m 01:14:54
+[2m   Duration [22m 1.57s[2m (worker 99%, environment 1%)[22m
+
+test exit=1

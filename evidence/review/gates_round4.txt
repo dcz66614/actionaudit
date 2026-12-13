@@ -1,0 +1,15 @@
+
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+TYPECHECK_EXIT=0
+[2m Test Files [22m [1m[32m33 passed[39m[22m[90m (33)[39m
+[2m      Tests [22m [1m[32m301 passed[39m[22m[90m (301)[39m
+[2m   Start at [22m 05:13:48
+[2m   Duration [22m 16.85s[2m (tests 83%, import 12%, transform 3%, worker 2%)[22m
+
+[2m    Isolate [22m [33m33 workers spawned[39m[2m · ~601ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~6.01s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+BUILD_EXIT=0
+FIXTURES_EXIT=0

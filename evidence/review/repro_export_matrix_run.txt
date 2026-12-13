@@ -1,0 +1,177 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-t013[39m
+
+[90mstdout[2m | evidence/review/repro-export-matrix.test.ts[2m > [22m[2mcsv formula-lead guard matrix[2m > [22m[2mguards every whitespace/control-prefixed formula lead
+[22m[39munguarded combinations (48):
+LF+= -> "\"\n=2+5\""
+LF++ -> "\"\n+2+5\""
+LF+- -> "\"\n-2+5\""
+LF+@ -> "\"\n@2+5\""
+VT+= -> "\u000b=2+5"
+VT++ -> "\u000b+2+5"
+VT+- -> "\u000b-2+5"
+VT+@ -> "\u000b@2+5"
+FF+= -> "\f=2+5"
+FF++ -> "\f+2+5"
+FF+- -> "\f-2+5"
+FF+@ -> "\f@2+5"
+space+CR+= -> "\" \r=2+5\""
+space+CR++ -> "\" \r+2+5\""
+space+CR+- -> "\" \r-2+5\""
+space+CR+@ -> "\" \r@2+5\""
+space+LF+= -> "\" \n=2+5\""
+space+LF++ -> "\" \n+2+5\""
+space+LF+- -> "\" \n-2+5\""
+space+LF+@ -> "\" \n@2+5\""
+NBSP+= -> " =2+5"
+NBSP++ -> " +2+5"
+NBSP+- -> " -2+5"
+NBSP+@ -> " @2+5"
+EM SPACE+= -> " =2+5"
+EM SPACE++ -> " +2+5"
+EM SPACE+- -> " -2+5"
+EM SPACE+@ -> " @2+5"
+IDEOGRAPHIC SPACE+= -> "　=2+5"
+IDEOGRAPHIC SPACE++ -> "　+2+5"
+IDEOGRAPHIC SPACE+- -> "　-2+5"
+IDEOGRAPHIC SPACE+@ -> "　@2+5"
+BOM+= -> "﻿=2+5"
+BOM++ -> "﻿+2+5"
+BOM+- -> "﻿-2+5"
+BOM+@ -> "﻿@2+5"
+ZWSP+= -> "​=2+5"
+ZWSP++ -> "​+2+5"
+ZWSP+- -> "​-2+5"
+ZWSP+@ -> "​@2+5"
+SOH+= -> "\u0001=2+5"
+SOH++ -> "\u0001+2+5"
+SOH+- -> "\u0001-2+5"
+SOH+@ -> "\u0001@2+5"
+US+= -> "\u001f=2+5"
+US++ -> "\u001f+2+5"
+US+- -> "\u001f-2+5"
+US+@ -> "\u001f@2+5"
+
+[90mstdout[2m | evidence/review/repro-export-matrix.test.ts[2m > [22m[2mcsv formula-lead guard matrix[2m > [22m[2mrecords fullwidth and pipe/percent leads for the report
+[22m[39mlead "＝2+5" -> "＝2+5"
+lead "＋2+5" -> "＋2+5"
+lead "|2+5" -> "|2+5"
+lead "%2+5" -> "%2+5"
+lead "'=2+5" -> "'=2+5"
+
+[90mstdout[2m | evidence/review/repro-export-matrix.test.ts[2m > [22m[2mcsv formula-lead guard matrix[2m > [22m[2mparser trim reachability: control-prefixed symbol survives parsing
+[22m[39mparsed symbol="\u0001=EVIL" csvField(symbol)="\u0001=EVIL"
+
+[90mstdout[2m | evidence/review/repro-export-matrix.test.ts[2m > [22m[2mhtml export escaping under hostile strings[2m > [22m[2mescapes markup-bearing symbol and file name everywhere
+[22m[39mparsed symbol="\"><svg onload=alert(1)>" rows=2
+html contains <svg: false <script: false
+
+[90mstdout[2m | evidence/review/repro-export-matrix.test.ts[2m > [22m[2mcsv structure under hostile file names[2m > [22m[2mkeeps 12 columns when row-ref file names contain quotes and newlines
+[22m[39mfindings=1 csv="id,category,code,status,severity,symbol,event_date,hypothesis,supporting_evidence,counter_evidence,alternatives,missing_evidence\r\nF-0001,SPLIT,SPLIT_LIKE_JUMP_NO_RECORD,SUSPECTED_ANOMALY,MEDIUM,X,2026-03-09,\"X close moved by a split-like ratio of 2 on 2026-03-09 (candidate 2:1, window-median volume ratio 2) with no split action record.\",\"SPLIT.HYPOTHESIS.PRICE_RATIO observed=2 expected=2 rows=a,\"\"b\"\"\nc.csv:2;a,\"\"b\"\"\nc.csv:3 :: The window-median price ratio is within tolerance of the candidate split ratio; a price ratio alone can never confirm a split. | SPLIT.HYPOTHESIS.VOLUME_RATIO observed=2 expected=2 rows=a,\"\"b\"\"\nc.csv:2;a,\"\"b\"\"\nc.csv:3 :: The window-median volume ratio weakly corroborates the candidate split ratio; volume corroboration alone cannot confirm a split.\",\"SPLIT.HYPOTHESIS.NO_ACTION_RECORD observed=no split action record rows=a,\"\"b\"\"\nc.csv:2;a,\"\"b\"\"\nc.csv:3 :: No corporate action record declares a split at this date, so the jump cannot be confirmed as a split.\",A genuine market price shock can move the price by a split-like ratio. | A currency or unit change in the source data can mimic a split ratio. | A provider basis change (adjusted vs unadjusted history) can mimic a split ratio.,A corporate action record for the suspected split is missing.\r\n"
+csv row widths=[12,12]
+
+ [31m❯[39m evidence/review/repro-export-matrix.test.ts [2m([22m[2m5 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 76[2mms[22m[39m
+   [31m❯[39m csv formula-lead guard matrix [2m(3)[22m
+[31m     [31m×[31m guards every whitespace/control-prefixed formula lead[39m[32m 19[2mms[22m[39m
+     [32m✓[39m records fullwidth and pipe/percent leads for the report[32m 1[2mms[22m[39m
+[31m     [31m×[31m parser trim reachability: control-prefixed symbol survives parsing[39m[32m 13[2mms[22m[39m
+   [32m✓[39m html export escaping under hostile strings [2m(1)[22m
+     [32m✓[39m escapes markup-bearing symbol and file name everywhere[32m 21[2mms[22m[39m
+   [32m✓[39m csv structure under hostile file names [2m(1)[22m
+     [32m✓[39m keeps 12 columns when row-ref file names contain quotes and newlines[32m 19[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-export-matrix.test.ts[2m > [22mcsv formula-lead guard matrix[2m > [22mguards every whitespace/control-prefixed formula lead
+[31m[1mAssertionError[22m: expected [ 'LF+= -> "\"\n=2+5\""', …(47) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "LF+= -> \"\\\"\\n=2+5\\\"\"",[39m
+[31m+   "LF++ -> \"\\\"\\n+2+5\\\"\"",[39m
+[31m+   "LF+- -> \"\\\"\\n-2+5\\\"\"",[39m
+[31m+   "LF+@ -> \"\\\"\\n@2+5\\\"\"",[39m
+[31m+   "VT+= -> \"\\u000b=2+5\"",[39m
+[31m+   "VT++ -> \"\\u000b+2+5\"",[39m
+[31m+   "VT+- -> \"\\u000b-2+5\"",[39m
+[31m+   "VT+@ -> \"\\u000b@2+5\"",[39m
+[31m+   "FF+= -> \"\\f=2+5\"",[39m
+[31m+   "FF++ -> \"\\f+2+5\"",[39m
+[31m+   "FF+- -> \"\\f-2+5\"",[39m
+[31m+   "FF+@ -> \"\\f@2+5\"",[39m
+[31m+   "space+CR+= -> \"\\\" \\r=2+5\\\"\"",[39m
+[31m+   "space+CR++ -> \"\\\" \\r+2+5\\\"\"",[39m
+[31m+   "space+CR+- -> \"\\\" \\r-2+5\\\"\"",[39m
+[31m+   "space+CR+@ -> \"\\\" \\r@2+5\\\"\"",[39m
+[31m+   "space+LF+= -> \"\\\" \\n=2+5\\\"\"",[39m
+[31m+   "space+LF++ -> \"\\\" \\n+2+5\\\"\"",[39m
+[31m+   "space+LF+- -> \"\\\" \\n-2+5\\\"\"",[39m
+[31m+   "space+LF+@ -> \"\\\" \\n@2+5\\\"\"",[39m
+[31m+   "NBSP+= -> \" =2+5\"",[39m
+[31m+   "NBSP++ -> \" +2+5\"",[39m
+[31m+   "NBSP+- -> \" -2+5\"",[39m
+[31m+   "NBSP+@ -> \" @2+5\"",[39m
+[31m+   "EM SPACE+= -> \" =2+5\"",[39m
+[31m+   "EM SPACE++ -> \" +2+5\"",[39m
+[31m+   "EM SPACE+- -> \" -2+5\"",[39m
+[31m+   "EM SPACE+@ -> \" @2+5\"",[39m
+[31m+   "IDEOGRAPHIC SPACE+= -> \"　=2+5\"",[39m
+[31m+   "IDEOGRAPHIC SPACE++ -> \"　+2+5\"",[39m
+[31m+   "IDEOGRAPHIC SPACE+- -> \"　-2+5\"",[39m
+[31m+   "IDEOGRAPHIC SPACE+@ -> \"　@2+5\"",[39m
+[31m+   "BOM+= -> \"﻿=2+5\"",[39m
+[31m+   "BOM++ -> \"﻿+2+5\"",[39m
+[31m+   "BOM+- -> \"﻿-2+5\"",[39m
+[31m+   "BOM+@ -> \"﻿@2+5\"",[39m
+[31m+   "ZWSP+= -> \"​=2+5\"",[39m
+[31m+   "ZWSP++ -> \"​+2+5\"",[39m
+[31m+   "ZWSP+- -> \"​-2+5\"",[39m
+[31m+   "ZWSP+@ -> \"​@2+5\"",[39m
+[31m+   "SOH+= -> \"\\u0001=2+5\"",[39m
+[31m+   "SOH++ -> \"\\u0001+2+5\"",[39m
+[31m+   "SOH+- -> \"\\u0001-2+5\"",[39m
+[31m+   "SOH+@ -> \"\\u0001@2+5\"",[39m
+[31m+   "US+= -> \"\\u001f=2+5\"",[39m
+[31m+   "US++ -> \"\\u001f+2+5\"",[39m
+[31m+   "US+- -> \"\\u001f-2+5\"",[39m
+[31m+   "US+@ -> \"\\u001f@2+5\"",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m evidence/review/repro-export-matrix.test.ts:[2m41:23[22m[39m
+    [90m 39|[39m     }
+    [90m 40|[39m     console.log(`unguarded combinations (${unguarded.length}):\n${ungu…
+    [90m 41|[39m     [34mexpect[39m(unguarded)[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                       [31m^[39m
+    [90m 42|[39m   })[33m;[39m
+    [90m 43|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-export-matrix.test.ts[2m > [22mcsv formula-lead guard matrix[2m > [22mparser trim reachability: control-prefixed symbol survives parsing
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m evidence/review/repro-export-matrix.test.ts:[2m64:41[22m[39m
+    [90m 62|[39m     )[33m;[39m
+    [90m 63|[39m     [34mexpect[39m(parsed[33m.[39mrows)[33m.[39m[34mtoHaveLength[39m([34m2[39m)[33m;[39m
+    [90m 64|[39m     [34mexpect[39m([34misGuarded[39m([34mcsvField[39m(symbol)))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                                         [31m^[39m
+    [90m 65|[39m   })[33m;[39m
+    [90m 66|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 03:02:51
+[2m   Duration [22m 1.46s[2m (transform 50%, import 34%, tests 14%, worker 2%)[22m
+

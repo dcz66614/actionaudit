@@ -1,0 +1,12 @@
+P048 T014 A-01 cleanup gates (2026-12-13, coordinator-run, base 0fd4a94)
+Change: src/core/split-audit.ts mergeNote row-distance split (adjacent only when every consecutive anchor pair is 1 row apart); tests/unit/repro-r14-coordinator.test.ts migrated verbatim from evidence/review/ (cmp identical). Codex gpt-6.2-sol implemented (47,235 tokens, exit 0); coordinator verified diff and re-ran all gates personally.
+
+npm run typecheck -> exit 0
+npm run test -> exit 0, 62 files / 749 tests passed (737 + 12 migrated R14; R11 green, R12 control green)
+npm run build -> exit 0
+npm run verify:fixtures -> exit 0 (8 fixtures, oracle field-for-field, spec literals)
+npm run test:e2e -> exit 0, 18 passed (53.5s)
+  perf 50,000 daily: attempts 1001/922/1403 ms, min 922 ms (limit 5000) PASS
+  perf 250,000 intraday: attempts 4795/4920/4038 ms, min 4038 ms (limit 8000) PASS
+
+Load disclosure: the first full gate run under loadavg ~6.9 had 1 unit timeout (validate 250,000-row test, 5s cap; isolated run 1480 ms) and 2 perf failures (50k min 6095 ms; 250k min 26885 ms). Re-runs at loadavg ~1.3-1.8 passed everything above. No limits were changed.

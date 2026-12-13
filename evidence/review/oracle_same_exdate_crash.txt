@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/hatch/workspace/p048-establishment-r2/oracle/reference_math.py", line 412, in <module>
+    print(json.dumps(audit(Path(sys.argv[1])), indent=2, sort_keys=False))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/p048-establishment-r2/oracle/reference_math.py", line 392, in audit
+    describe_splits(actions, prices_by_symbol)
+  File "/home/hatch/workspace/p048-establishment-r2/oracle/reference_math.py", line 129, in describe_splits
+    windows.append(split_window(
+                   ^^^^^^^^^^^^^
+  File "/home/hatch/workspace/p048-establishment-r2/oracle/reference_math.py", line 78, in split_window
+    post_close = median(row["close"] for row in after)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/p048-establishment-r2/oracle/reference_math.py", line 54, in median
+    return (ordered[middle - 1] + ordered[middle]) / 2
+            ~~~~~~~^^^^^^^^^^^^
+IndexError: list index out of range

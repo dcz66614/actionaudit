@@ -1,0 +1,168 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-r9[39m
+
+ [31m❯[39m evidence/review/repro-r9-coordinator.test.ts [2m([22m[2m14 tests[22m[2m | [22m[31m8 failed[39m[2m)[22m[33m 620[2mms[22m[39m
+   [31m❯[39m R9 coordinator repro: candidate defects (failure = defect reproduced) [2m(8)[22m
+[31m     [31m×[31m F-01 merged-jump interior price row with undeclared currency gates the hypothesis[39m[32m 216[2mms[22m[39m
+[31m     [31m×[31m F-01b merged-jump interior price row in USD gates the hypothesis[39m[32m 93[2mms[22m[39m
+[31m     [31m×[31m F-02 an undeclared-currency ROC row does not void the TOTAL amount (no dependency)[39m[32m 12[2mms[22m[39m
+[31m     [31m×[31m F-02b an undeclared-currency unknown-distribution row does not void the TOTAL amount[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m F-03 a zero capital-gain amount is currency-invariant for subtraction[39m[32m 61[2mms[22m[39m
+[31m     [31m×[31m F-04 the all-undeclared common-basis assumption is disclosed in the report[39m[32m 16[2mms[22m[39m
+[31m     [31m×[31m F-05 a single dropped intraday row uses singular wording in session evidence[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m F-06 an unproven-currency hypothesis does not presuppose a suspected split[39m[32m 178[2mms[22m[39m
+   [32m✓[39m R9 coordinator controls (expected to pass) [2m(6)[22m
+     [32m✓[39m C1 undeclared prices gate the comparison but keep the internal subtraction[32m 12[2mms[22m[39m
+     [32m✓[39m C2 internally comparable EUR amounts vs USD prices prove the contradiction only[32m 2[2mms[22m[39m
+     [32m✓[39m C3 a symbol-unreliable row reliably dated in-interval retains this-date amounts[32m 4[2mms[22m[39m
+     [32m✓[39m C4 serialization is byte-identical across runs with mixed-currency breakdowns[32m 2[2mms[22m[39m
+     [32m✓[39m C5 a reliable cash dropped row does not make the stripped factor unknown[32m 1[2mms[22m[39m
+     [32m✓[39m C6 a missing ROC amount retains the TOTAL amount but withholds the multiplier[32m 6[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 8 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r9-coordinator.test.ts[2m > [22mR9 coordinator repro: candidate defects (failure = defect reproduced)[2m > [22mF-01 merged-jump interior price row with undeclared currency gates the hypothesis
+[31m[1mAssertionError[22m: expected 'SUSPECTED_ANOMALY' to be 'INDETERMINATE' // Object.is equality[39m
+
+Expected: [32m"INDETERMINATE"[39m
+Received: [31m"SUSPECTED_ANOMALY"[39m
+
+[36m [2m❯[22m evidence/review/repro-r9-coordinator.test.ts:[2m75:28[22m[39m
+    [90m 73|[39m     [35mconst[39m report [33m=[39m [35mawait[39m [34mworkerReport[39m(prices[33m,[39m [])[33m;[39m
+    [90m 74|[39m     const finding = report.findings.find((f) => f.category === 'SPLIT'…
+    [90m 75|[39m     [34mexpect[39m(finding[33m.[39mstatus)[33m.[39m[34mtoBe[39m([32m'INDETERMINATE'[39m)[33m;[39m
+    [90m   |[39m                            [31m^[39m
+    [90m 76|[39m     [34mexpect[39m(finding[33m.[39mcode)[33m.[39m[34mtoBeUndefined[39m()[33m;[39m
+    [90m 77|[39m     const all = [...finding.supportingEvidence, ...finding.counterEvid…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r9-coordinator.test.ts[2m > [22mR9 coordinator repro: candidate defects (failure = defect reproduced)[2m > [22mF-01b merged-jump interior price row in USD gates the hypothesis
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'status')[39m
+[36m [2m❯[22m evidence/review/repro-r9-coordinator.test.ts:[2m88:20[22m[39m
+    [90m 86|[39m     [35mconst[39m report [33m=[39m [35mawait[39m [34mworkerReport[39m(prices[33m,[39m [])[33m;[39m
+    [90m 87|[39m     const finding = report.findings.find((f) => f.category === 'SPLIT'…
+    [90m 88|[39m     [34mexpect[39m(finding[33m.[39mstatus)[33m.[39m[34mtoBe[39m([32m'INDETERMINATE'[39m)[33m;[39m
+    [90m   |[39m                    [31m^[39m
+    [90m 89|[39m     [34mexpect[39m(finding[33m.[39mcode)[33m.[39m[34mtoBeUndefined[39m()[33m;[39m
+    [90m 90|[39m     const all = [...finding.supportingEvidence, ...finding.counterEvid…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r9-coordinator.test.ts[2m > [22mR9 coordinator repro: candidate defects (failure = defect reproduced)[2m > [22mF-02 an undeclared-currency ROC row does not void the TOTAL amount (no dependency)
+[31m[1mAssertionError[22m: expected undefined to be '2' // Object.is equality[39m
+
+[32m- Expected:[39m
+"2"
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m evidence/review/repro-r9-coordinator.test.ts:[2m99:50[22m[39m
+    [90m 97|[39m     ][33m,[39m [33mCONFIG[39m)[[34m0[39m][33m![39m[33m;[39m
+    [90m 98|[39m     const total = check.interpretations.find((i) => i.kind === 'TOTAL'…
+    [90m 99|[39m     [34mexpect[39m(total[33m.[39mdistributionAmount[33m?.[39m[34mtoString[39m())[33m.[39m[34mtoBe[39m([32m'2'[39m)[33m;[39m
+    [90m   |[39m                                                  [31m^[39m
+    [90m100|[39m     expect(check.categoryPresentations.returnOfCapital).toBe('undeclar…
+    [90m101|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r9-coordinator.test.ts[2m > [22mR9 coordinator repro: candidate defects (failure = defect reproduced)[2m > [22mF-02b an undeclared-currency unknown-distribution row does not void the TOTAL amount
+[31m[1mAssertionError[22m: expected undefined to be '2' // Object.is equality[39m
+
+[32m- Expected:[39m
+"2"
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m evidence/review/repro-r9-coordinator.test.ts:[2m108:50[22m[39m
+    [90m106|[39m     ][33m,[39m [33mCONFIG[39m)[[34m0[39m][33m![39m[33m;[39m
+    [90m107|[39m     const total = check.interpretations.find((i) => i.kind === 'TOTAL'…
+    [90m108|[39m     [34mexpect[39m(total[33m.[39mdistributionAmount[33m?.[39m[34mtoString[39m())[33m.[39m[34mtoBe[39m([32m'2'[39m)[33m;[39m
+    [90m   |[39m                                                  [31m^[39m
+    [90m109|[39m     const counted = check.interpretations.find((i) => i.kind === 'UNKN…
+    [90m110|[39m     [34mexpect[39m(counted[33m.[39mdistributionAmount)[33m.[39m[34mtoBeUndefined[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r9-coordinator.test.ts[2m > [22mR9 coordinator repro: candidate defects (failure = defect reproduced)[2m > [22mF-03 a zero capital-gain amount is currency-invariant for subtraction
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m evidence/review/repro-r9-coordinator.test.ts:[2m117:38[22m[39m
+    [90m115|[39m       action('cash_dividend', 2, 2), action('capital_gain_distribution…
+    [90m116|[39m     ][33m,[39m [33mCONFIG[39m)[[34m0[39m][33m![39m[33m;[39m
+    [90m117|[39m     [34mexpect[39m(check[33m.[39mordinaryComputable)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                                      [31m^[39m
+    [90m118|[39m     [34mexpect[39m(check[33m.[39mordinaryAmount[33m.[39m[34mtoString[39m())[33m.[39m[34mtoBe[39m([32m'2'[39m)[33m;[39m
+    [90m119|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r9-coordinator.test.ts[2m > [22mR9 coordinator repro: candidate defects (failure = defect reproduced)[2m > [22mF-04 the all-undeclared common-basis assumption is disclosed in the report
+[31m[1mAssertionError[22m: expected 'Session labels are taken as given in …' to match /undeclared currenc|common.*currency …/i[39m
+
+[32m- Expected:[39m
+/undeclared currenc|common.*currency basis|currency.*assum/i
+
+[31m+ Received:[39m
+"Session labels are taken as given in the input and are never inferred. Split windows use a 5-trading-day median heuristic; volume is weak corroboration only and can never confirm a split. Distribution multiplier matching uses a fixed 0.1% relative tolerance. Vendor basis declarations (price basis, volume basis, Adj Close semantics, and Dividends field semantics) are trusted as declared and are not independently verified. No external data is fetched; the audit uses only the supplied files. Raw input data is not modified; the report only describes the supplied rows. No intraday file was provided; session checks could not be performed. The distribution inputs and semantics declarations are complete."
+
+[36m [2m❯[22m evidence/review/repro-r9-coordinator.test.ts:[2m133:24[22m[39m
+    [90m131|[39m     [34mexpect[39m(finding[33m.[39mstatus)[33m.[39m[34mtoBe[39m([32m'CONSISTENT'[39m)[33m;[39m
+    [90m132|[39m     const disclosure = [...report.limitations, ...finding.missingEvide…
+    [90m133|[39m     expect(disclosure).toMatch(/undeclared currenc|common.*currency ba…
+    [90m   |[39m                        [31m^[39m
+    [90m134|[39m   })[33m;[39m
+    [90m135|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r9-coordinator.test.ts[2m > [22mR9 coordinator repro: candidate defects (failure = defect reproduced)[2m > [22mF-05 a single dropped intraday row uses singular wording in session evidence
+[31m[1mAssertionError[22m: expected 'open=101, high=103, low=100, close=10…' not to match /1 (dropped )?intraday row\(s\)[^.]*we…/[39m
+
+[32m- Expected:[39m
+/1 (dropped )?intraday row\(s\)[^.]*were dropped/
+
+[31m+ Received:[39m
+"open=101, high=103, low=100, close=102, volume=50000 The regular-only aggregation of the labelled regular bars. open=100, high=103, low=99, close=102, volume=50000 The daily bar the session aggregations are compared against. INVALID_NUMBER at intraday:intraday.csv:3 1 intraday row(s) for this session date were dropped during parsing or validation (for example a missing session label) (intraday:intraday.csv:3), so the surviving bars cannot verify the regular-session reconstruction. open, low The daily bar matches neither the regular-only nor the all-session aggregation; differing fields: open, low.1 intraday row(s) for this session date were dropped before the audit (INVALID_NUMBER) (intraday:intraday.csv:3); their session labels and values are unavailable."
+
+[36m [2m❯[22m evidence/review/repro-r9-coordinator.test.ts:[2m155:22[22m[39m
+    [90m153|[39m     const text = [...check.supportingEvidence, ...check.counterEvidenc…
+    [90m154|[39m       .map((e) => `${e.observed} ${e.explanation}`).join(' ') + check.…
+    [90m155|[39m     expect(text).not.toMatch(/1 (dropped )?intraday row\(s\)[^.]*were …
+    [90m   |[39m                      [31m^[39m
+    [90m156|[39m     expect(text).not.toMatch(/1 (dropped )?daily price row\(s\)[^.]*we…
+    [90m157|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r9-coordinator.test.ts[2m > [22mR9 coordinator repro: candidate defects (failure = defect reproduced)[2m > [22mF-06 an unproven-currency hypothesis does not presuppose a suspected split
+[31m[1mAssertionError[22m: expected 'A corporate action record for the sus…' not to contain 'suspected split'[39m
+
+Expected: [32m"suspected split"[39m
+Received: [31m"A corporate action record for the suspected split is missing. The window price currency basis is unproven for prices:prices.csv:3 (undeclared), so the median close ratio cannot be judged."[39m
+
+[36m [2m❯[22m evidence/review/repro-r9-coordinator.test.ts:[2m168:51[22m[39m
+    [90m166|[39m     const finding = report.findings.find((f) => f.category === 'SPLIT'…
+    [90m167|[39m     [34mexpect[39m(finding[33m.[39mstatus)[33m.[39m[34mtoBe[39m([32m'INDETERMINATE'[39m)[33m;[39m
+    [90m168|[39m     expect(finding.missingEvidence.join(' ')).not.toContain('suspected…
+    [90m   |[39m                                                   [31m^[39m
+    [90m169|[39m   })[33m;[39m
+    [90m170|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m8 failed[39m[22m[2m | [22m[1m[32m6 passed[39m[22m[90m (14)[39m
+[2m   Start at [22m 08:08:00
+[2m   Duration [22m 3.80s[2m (transform 48%, tests 28%, import 24%)[22m
+

@@ -1,0 +1,36 @@
+P048 T013 fix6-2 gates 2026-12-13T06:42:09Z
+repro-r6 after fix6-2 (pre-migration run): 27 passed / 27
+
+== npm run typecheck ==
+exit=0
+
+== npm test ==
+exit=0
+[2m Test Files [22m [1m[32m42 passed[39m[22m[90m (42)[39m
+[2m      Tests [22m [1m[32m429 passed[39m[22m[90m (429)[39m
+
+== npm run build ==
+exit=0
+✓ built in 2.43s
+
+== npm run verify:fixtures ==
+exit=0
+PASS types.ts LIMITS maxFileBytes 25 MiB
+PASS types.ts DEFAULT_AUDIT_CONFIG priceTolerancePct 8
+PASS types.ts DEFAULT_AUDIT_CONFIG volumeSupportTolerancePct 45
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionPriceTolerancePct 0.1
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionVolumeTolerancePct 0.5
+verify:fixtures OK (all checks passed)
+
+== npm run test:e2e ==
+exit=0
+  18 passed (43.1s)
+
+== node scripts/verify-privacy.mjs ==
+exit=0
+PASS no 'fetch(' in src/, index.html, dist/ (27 files scanned)
+PASS no 'XMLHttpRequest' in src/, index.html, dist/ (27 files scanned)
+PASS no 'WebSocket' in src/, index.html, dist/ (27 files scanned)
+PASS no 'EventSource' in src/, index.html, dist/ (27 files scanned)
+PASS no 'document.cookie' in src/, index.html, dist/ (27 files scanned)
+PASS no 'caches' in src/, index.html, dist/ (27 files scanned)

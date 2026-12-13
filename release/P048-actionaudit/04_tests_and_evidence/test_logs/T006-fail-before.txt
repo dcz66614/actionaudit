@@ -1,0 +1,189 @@
+P048-T006 fail-before: split-hypothesis tests written before candidate/hypothesis implementation exists
+date: 2026-12-13T01:21:33Z
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-t005[39m
+
+ [31m❯[39m tests/unit/split-hypothesis.test.ts [2m([22m[2m13 tests[22m[2m | [22m[31m13 failed[39m[2m)[22m[32m 67[2mms[22m[39m
+   [31m❯[39m split candidate selection (T006) [2m(3)[22m
+[31m     [31m×[31m selects the frozen candidate with the smallest log residual[39m[32m 45[2mms[22m[39m
+[31m     [31m×[31m breaks exact log-residual ties by frozen candidate order[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m is deterministic across repeated selections[39m[32m 1[2mms[22m[39m
+   [31m❯[39m split-like hypotheses (T006) [2m(9)[22m
+[31m     [31m×[31m AA-03: price shock without a record caps at SUSPECTED_ANOMALY with full counter-evidence[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m AA-01: a jump with a matching action record assembles recorded evidence[39m[32m 3[2mms[22m[39m
+[31m     [31m×[31m caps a volume-supported 4:1 shape at SUSPECTED without a record[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m detects a reverse-split shape without a record[39m[32m 0[2mms[22m[39m
+[31m     [31m×[31m downgrades to INDETERMINATE when volume data is zero[39m[32m 0[2mms[22m[39m
+[31m     [31m×[31m notes an undeclared volume basis without confirming anything[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m confirms inconsistency only when a record exists and price contradicts it[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m emits no hypothesis for flat prices or sub-tolerance moves[39m[32m 0[2mms[22m[39m
+[31m     [31m×[31m status matrix: no-record hypotheses never reach CONFIRMED or CONSISTENT[39m[32m 1[2mms[22m[39m
+   [31m❯[39m 1000-case perturbation sweep (T006, seed 20261213) [2m(1)[22m
+[31m     [31m×[31m never upgrades a no-record jump to CONFIRMED or CONSISTENT[39m[32m 1[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 13 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/unit/split-hypothesis.test.ts[2m > [22msplit candidate selection (T006)[2m > [22mselects the frozen candidate with the smallest log residual
+[31m[1mTypeError[22m: selectSplitCandidate is not a function[39m
+[36m [2m❯[22m tests/unit/split-hypothesis.test.ts:[2m39:16[22m[39m
+    [90m 37|[39m [34mdescribe[39m([32m'split candidate selection (T006)'[39m[33m,[39m () [33m=>[39m {
+    [90m 38|[39m   it('selects the frozen candidate with the smallest log residual', ()…
+    [90m 39|[39m     expect(str(selectSplitCandidate(new Decimal('2')).factor.ratio)).t…
+    [90m   |[39m                [31m^[39m
+    [90m 40|[39m     expect(str(selectSplitCandidate(new Decimal('2.1')).factor.ratio))…
+    [90m 41|[39m     expect(str(selectSplitCandidate(new Decimal('3.9')).factor.ratio))…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/split-hypothesis.test.ts[2m > [22msplit candidate selection (T006)[2m > [22mbreaks exact log-residual ties by frozen candidate order
+[31m[1mTypeError[22m: selectSplitCandidate is not a function[39m
+[36m [2m❯[22m tests/unit/split-hypothesis.test.ts:[2m49:23[22m[39m
+    [90m 47|[39m   it('breaks exact log-residual ties by frozen candidate order', () =>…
+    [90m 48|[39m     // Ratio 1 is equidistant in log space from 2 and 1/2; 2 comes fir…
+    [90m 49|[39m     [35mconst[39m selection [33m=[39m [34mselectSplitCandidate[39m([35mnew[39m [33mDecimal[39m([32m'1'[39m))[33m;[39m
+    [90m   |[39m                       [31m^[39m
+    [90m 50|[39m     [34mexpect[39m([34mstr[39m(selection[33m.[39mfactor[33m.[39mratio))[33m.[39m[34mtoBe[39m([32m'2'[39m)[33m;[39m
+    [90m 51|[39m     [34mexpect[39m(selection[33m.[39mfactor[33m.[39mnum)[33m.[39m[34mtoBe[39m([34m2n[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/split-hypothesis.test.ts[2m > [22msplit candidate selection (T006)[2m > [22mis deterministic across repeated selections
+[31m[1mTypeError[22m: selectSplitCandidate is not a function[39m
+[36m [2m❯[22m tests/unit/split-hypothesis.test.ts:[2m56:19[22m[39m
+    [90m 54|[39m
+    [90m 55|[39m   [34mit[39m([32m'is deterministic across repeated selections'[39m[33m,[39m () [33m=>[39m {
+    [90m 56|[39m     const first = selectSplitCandidate(new Decimal('2.449489742783178'…
+    [90m   |[39m                   [31m^[39m
+    [90m 57|[39m     const second = selectSplitCandidate(new Decimal('2.449489742783178…
+    [90m 58|[39m     [34mexpect[39m([34mstr[39m(first[33m.[39mfactor[33m.[39mratio))[33m.[39m[34mtoBe[39m([34mstr[39m(second[33m.[39mfactor[33m.[39mratio))[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/split-hypothesis.test.ts[2m > [22msplit-like hypotheses (T006)[2m > [22mAA-03: price shock without a record caps at SUSPECTED_ANOMALY with full counter-evidence
+[31m[1mTypeError[22m: detectSplitHypotheses is not a function[39m
+[36m [2m❯[22m tests/unit/split-hypothesis.test.ts:[2m66:24[22m[39m
+    [90m 64|[39m   it('AA-03: price shock without a record caps at SUSPECTED_ANOMALY wi…
+    [90m 65|[39m     [35mconst[39m fixture [33m=[39m [34mloadFixture[39m([32m'AA-03'[39m)[33m;[39m
+    [90m 66|[39m     const hypotheses = detectSplitHypotheses(fixture.prices, fixture.a…
+    [90m   |[39m                        [31m^[39m
+    [90m 67|[39m     [34mexpect[39m(hypotheses)[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m 68|[39m     [35mconst[39m hypothesis [33m=[39m hypotheses[[34m0[39m][33m![39m[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/split-hypothesis.test.ts[2m > [22msplit-like hypotheses (T006)[2m > [22mAA-01: a jump with a matching action record assembles recorded evidence
+[31m[1mTypeError[22m: detectSplitHypotheses is not a function[39m
+[36m [2m❯[22m tests/unit/split-hypothesis.test.ts:[2m95:24[22m[39m
+    [90m 93|[39m   it('AA-01: a jump with a matching action record assembles recorded e…
+    [90m 94|[39m     [35mconst[39m fixture [33m=[39m [34mloadFixture[39m([32m'AA-01'[39m)[33m;[39m
+    [90m 95|[39m     const hypotheses = detectSplitHypotheses(fixture.prices, fixture.a…
+    [90m   |[39m                        [31m^[39m
+    [90m 96|[39m     [34mexpect[39m(hypotheses)[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m 97|[39m     [35mconst[39m hypothesis [33m=[39m hypotheses[[34m0[39m][33m![39m[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/split-hypothesis.test.ts[2m > [22msplit-like hypotheses (T006)[2m > [22mcaps a volume-supported 4:1 shape at SUSPECTED without a record
+[31m[1mTypeError[22m: detectSplitHypotheses is not a function[39m
+[36m [2m❯[22m tests/unit/split-hypothesis.test.ts:[2m107:24[22m[39m
+    [90m105|[39m
+    [90m106|[39m   it('caps a volume-supported 4:1 shape at SUSPECTED without a record'…
+    [90m107|[39m     const hypotheses = detectSplitHypotheses(jumpRows('25', 4000000n),…
+    [90m   |[39m                        [31m^[39m
+    [90m108|[39m     [34mexpect[39m(hypotheses)[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m109|[39m     [34mexpect[39m([34mstr[39m(hypotheses[[34m0[39m][33m![39m[33m.[39mcandidate[33m.[39mratio))[33m.[39m[34mtoBe[39m([32m'4'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/split-hypothesis.test.ts[2m > [22msplit-like hypotheses (T006)[2m > [22mdetects a reverse-split shape without a record
+[31m[1mTypeError[22m: detectSplitHypotheses is not a function[39m
+[36m [2m❯[22m tests/unit/split-hypothesis.test.ts:[2m116:24[22m[39m
+    [90m114|[39m   [34mit[39m([32m'detects a reverse-split shape without a record'[39m[33m,[39m () [33m=>[39m {
+    [90m115|[39m     [35mconst[39m rows [33m=[39m [34mjumpRows[39m([32m'500'[39m[33m,[39m [34m200000n[39m)[33m;[39m
+    [90m116|[39m     [35mconst[39m hypotheses [33m=[39m [34mdetectSplitHypotheses[39m(rows[33m,[39m [][33m,[39m [33mUNADJUSTED[39m)[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m117|[39m     [34mexpect[39m(hypotheses)[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m118|[39m     [34mexpect[39m([34mstr[39m(hypotheses[[34m0[39m][33m![39m[33m.[39mcandidate[33m.[39mratio))[33m.[39m[34mtoBe[39m([32m'0.2'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/split-hypothesis.test.ts[2m > [22msplit-like hypotheses (T006)[2m > [22mdowngrades to INDETERMINATE when volume data is zero
+[31m[1mTypeError[22m: detectSplitHypotheses is not a function[39m
+[36m [2m❯[22m tests/unit/split-hypothesis.test.ts:[2m123:24[22m[39m
+    [90m121|[39m
+    [90m122|[39m   [34mit[39m([32m'downgrades to INDETERMINATE when volume data is zero'[39m[33m,[39m () [33m=>[39m {
+    [90m123|[39m     const hypotheses = detectSplitHypotheses(jumpRows('50', 2000000n, …
+    [90m   |[39m                        [31m^[39m
+    [90m124|[39m     [34mexpect[39m(hypotheses)[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m125|[39m     [34mexpect[39m(hypotheses[[34m0[39m][33m![39m[33m.[39mvolumeSupport)[33m.[39m[34mtoBe[39m([32m'MISSING'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/split-hypothesis.test.ts[2m > [22msplit-like hypotheses (T006)[2m > [22mnotes an undeclared volume basis without confirming anything
+[31m[1mTypeError[22m: detectSplitHypotheses is not a function[39m
+[36m [2m❯[22m tests/unit/split-hypothesis.test.ts:[2m131:24[22m[39m
+    [90m129|[39m
+    [90m130|[39m   it('notes an undeclared volume basis without confirming anything', (…
+    [90m131|[39m     const hypotheses = detectSplitHypotheses(jumpRows('50', 2000000n),…
+    [90m   |[39m                        [31m^[39m
+    [90m132|[39m       [33m...[39m[33mUNADJUSTED[39m[33m,[39m volumeBasis[33m:[39m [32m'UNKNOWN'[39m[33m,[39m
+    [90m133|[39m     })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/split-hypothesis.test.ts[2m > [22msplit-like hypotheses (T006)[2m > [22mconfirms inconsistency only when a record exists and price contradicts it
+[31m[1mTypeError[22m: detectSplitHypotheses is not a function[39m
+[36m [2m❯[22m tests/unit/split-hypothesis.test.ts:[2m145:24[22m[39m
+    [90m143|[39m       row.date >= '2026-03-09' ? { ...row, close: new Decimal('60') } …
+    [90m144|[39m     )[33m;[39m
+    [90m145|[39m     const hypotheses = detectSplitHypotheses(wrong, fixture.actions, f…
+    [90m   |[39m                        [31m^[39m
+    [90m146|[39m     [34mexpect[39m(hypotheses)[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m147|[39m     [34mexpect[39m(hypotheses[[34m0[39m][33m![39m[33m.[39mhasActionRecord)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/split-hypothesis.test.ts[2m > [22msplit-like hypotheses (T006)[2m > [22memits no hypothesis for flat prices or sub-tolerance moves
+[31m[1mTypeError[22m: detectSplitHypotheses is not a function[39m
+[36m [2m❯[22m tests/unit/split-hypothesis.test.ts:[2m152:12[22m[39m
+    [90m150|[39m
+    [90m151|[39m   it('emits no hypothesis for flat prices or sub-tolerance moves', () …
+    [90m152|[39m     expect(detectSplitHypotheses(jumpRows('100', 1000000n), [], UNADJU…
+    [90m   |[39m            [31m^[39m
+    [90m153|[39m     expect(detectSplitHypotheses(jumpRows('95', 1000000n), [], UNADJUS…
+    [90m154|[39m     expect(detectSplitHypotheses(jumpRows('70', 1000000n), [], UNADJUS…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/split-hypothesis.test.ts[2m > [22msplit-like hypotheses (T006)[2m > [22mstatus matrix: no-record hypotheses never reach CONFIRMED or CONSISTENT
+[31m[1mTypeError[22m: detectSplitHypotheses is not a function[39m
+[36m [2m❯[22m tests/unit/split-hypothesis.test.ts:[2m176:26[22m[39m
+    [90m174|[39m     ][33m;[39m
+    [90m175|[39m     [35mfor[39m ([35mconst[39m { rows[33m,[39m config[33m,[39m expected } [35mof[39m cases) {
+    [90m176|[39m       [35mconst[39m hypotheses [33m=[39m [34mdetectSplitHypotheses[39m(rows[33m,[39m [][33m,[39m config)[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m177|[39m       [34mexpect[39m(hypotheses)[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m178|[39m       [34mexpect[39m(hypotheses[[34m0[39m][33m![39m[33m.[39mconclusion)[33m.[39m[34mtoBe[39m(expected)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/split-hypothesis.test.ts[2m > [22m1000-case perturbation sweep (T006, seed 20261213)[2m > [22mnever upgrades a no-record jump to CONFIRMED or CONSISTENT
+[31m[1mTypeError[22m: detectSplitHypotheses is not a function[39m
+[36m [2m❯[22m runSweep tests/unit/split-hypothesis.test.ts:[2m236:21[22m[39m
+    [90m234|[39m       [35mconst[39m all[33m:[39m [33mSplitHypothesis[39m[] [33m=[39m [][33m;[39m
+    [90m235|[39m       [35mfor[39m ([35mlet[39m index [33m=[39m [34m0[39m[33m;[39m index [33m<[39m [34m1000[39m[33m;[39m index [33m+=[39m [34m1[39m) {
+    [90m236|[39m         all.push(...detectSplitHypotheses(perturbationCase(random), []…
+    [90m   |[39m                     [31m^[39m
+    [90m237|[39m       }
+    [90m238|[39m       [35mreturn[39m all[33m;[39m
+[90m [2m❯[22m tests/unit/split-hypothesis.test.ts:[2m240:24[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m13 failed[39m[22m[90m (13)[39m
+[2m   Start at [22m 01:21:34
+[2m   Duration [22m 1.39s[2m (transform 79%, import 10%, tests 10%, worker 1%)[22m
+
+test exit=1

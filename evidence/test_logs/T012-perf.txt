@@ -1,0 +1,9 @@
+T012 performance measurements (click Run -> results rendered, min of 3 attempts)
+50000 daily rows attempt 1: 864 ms (loadavg 2.99 3.70 4.01)
+50000 daily rows attempt 2: 837 ms (loadavg 2.91 3.67 4.00)
+50000 daily rows attempt 3: 864 ms (loadavg 2.91 3.67 4.00)
+50000 daily rows: min 837 ms of [864, 837, 864] (limit 5000 ms) -> PASS
+250000 intraday rows attempt 1: 2938 ms (loadavg 3.24 3.73 4.02)
+250000 intraday rows attempt 2: 4075 ms (loadavg 3.14 3.70 4.00)
+250000 intraday rows attempt 3: 3901 ms (loadavg 3.14 3.70 4.00)
+250000 intraday rows: min 2938 ms of [2938, 4075, 3901] (limit 8000 ms) -> PASS

@@ -1,0 +1,57 @@
+# T005 gate run 2026-12-13T01:20:31Z
+note: resume after VM restart; fixed cumulative-factor expectation to oracle sequential-rounding value (...334), spaced multi-event fixture 5 rows/segment so 5-day windows stay in-segment, and fail-closed volume UNKNOWN/zero-volume to INDETERMINATE per Plan §0.5
+$ npm run typecheck
+
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+exit=0
+$ npm run test
+
+> actionaudit@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-t005[39m
+
+ [32m✓[39m tests/unit/split-audit.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 505[2mms[22m[39m
+ [32m✓[39m tests/unit/csv-parse.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 920[2mms[22m[39m
+   [32m✓[39m prices parsing [2m(12)[22m
+     [33m[2m✓[22m[39m rejects more than 100,000 price rows[33m 708[2mms[22m[39m
+ [32m✓[39m tests/unit/validate.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 3105[2mms[22m[39m
+   [32m✓[39m validateIntradayRows [2m(3)[22m
+     [33m[2m✓[22m[39m rejects more than 250,000 intraday rows[33m 3018[2mms[22m[39m
+ [32m✓[39m tests/unit/oracle-parity.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 3601[2mms[22m[39m
+   [32m✓[39m independent Python oracle parity (T003) [2m(14)[22m
+     [33m[2m✓[22m[39m is deterministic: repeated oracle runs are byte-identical[33m 509[2mms[22m[39m
+     [33m[2m✓[22m[39m aggregates AA-07 sessions by timestamp order when intraday rows are shuffled[33m 302[2mms[22m[39m
+     [33m[2m✓[22m[39m orders bars by actual instant across differing UTC offsets[33m 393[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps file order for bars sharing the same instant[33m 407[2mms[22m[39m
+ [32m✓[39m tests/unit/types-schema.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 92[2mms[22m[39m
+ [32m✓[39m tests/unit/decimal.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m tests/unit/smoke.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m      Tests [22m [1m[32m92 passed[39m[22m[90m (92)[39m
+[2m   Start at [22m 01:20:52
+[2m   Duration [22m 5.58s[2m (tests 84%, transform 8%, import 6%, worker 2%)[22m
+
+[2m    Isolate [22m [33m7 workers spawned[39m[2m · ~796ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~1.06s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+exit=0
+$ npm run build
+
+> actionaudit@0.1.0 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 28 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:  0.27 kB
+dist/assets/index-BCPc-QaO.css    0.20 kB │ gzip:  0.17 kB
+dist/assets/index-K8AWmAMj.js   222.84 kB │ gzip: 69.48 kB
+✓ built in 2.56s
+exit=0

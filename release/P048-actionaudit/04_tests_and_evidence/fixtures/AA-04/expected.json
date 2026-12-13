@@ -1,0 +1,43 @@
+{
+  "fixture": "AA-04",
+  "splits": [],
+  "cumulativePriceFactor": "1",
+  "cumulativeVolumeFactor": "1",
+  "cumulativeBySymbol": {},
+  "splitWindow": null,
+  "splitWindows": [],
+  "jump": null,
+  "distributions": [
+    {
+      "exDate": "2026-04-15",
+      "exDates": [
+        "2026-04-15"
+      ],
+      "prevClose": "100",
+      "fPrev": "0.98",
+      "fEx": "1",
+      "mObserved": "0.98",
+      "splitFactorProduct": null,
+      "mDistribution": "0.98",
+      "ordinaryAmount": "2",
+      "capitalGainAmount": "0",
+      "returnOfCapitalAmount": "0",
+      "unknownAmount": "0",
+      "mOrdinary": "0.98",
+      "mTotal": "0.98",
+      "mDoubleCount": "0.98",
+      "mUnknownCounted": "0.98",
+      "residualOrdinary": "0",
+      "residualTotal": "0",
+      "residualDoubleCount": "0",
+      "residualUnknownCounted": "0",
+      "cumulativeObserved": "0.98",
+      "cumulativeTheoreticalOrdinary": "0.98",
+      "cumulativeTheoreticalTotal": "0.98",
+      "cumulativeTheoreticalDoubleCount": "0.98",
+      "cumulativeTheoreticalUnknownCounted": "0.98",
+      "hasUnknownDistribution": false
+    }
+  ],
+  "sessions": []
+}

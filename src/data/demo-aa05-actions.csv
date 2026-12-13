@@ -1,0 +1,3 @@
+symbol,ex_date,action_type,cash_amount,currency,split_num,split_den,source_ref
+SYNTH,2026-06-15,cash_dividend,1.20,USD,,,synthetic-fixture
+SYNTH,2026-06-15,capital_gain_distribution,3.00,USD,,,synthetic-fixture

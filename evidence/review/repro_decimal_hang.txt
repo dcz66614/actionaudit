@@ -1,0 +1,3 @@
+command: timeout 10 node decimalToString(1e999999999)
+parsed finite=true
+EXIT=124 (124 = killed by timeout: stringification did not finish in 10s)

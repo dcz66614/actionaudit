@@ -1,0 +1,33 @@
+FIX-5 gates 2026-12-13T04:09:09Z loadavg 2.11 5.90 6.85
+== typecheck ==
+
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+typecheck exit: 0
+== unit ==
+[2m Test Files [22m [1m[32m26 passed[39m[22m[90m (26)[39m
+[2m      Tests [22m [1m[32m224 passed[39m[22m[90m (224)[39m
+== build ==
+dist/assets/index-D7hQkSGj.js         298.34 kB │ gzip: 96.91 kB
+✓ built in 7.17s
+build exit: 0
+== verify:fixtures ==
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionVolumeTolerancePct 0.5
+verify:fixtures OK (all checks passed)
+verify exit: 0
+== privacy ==
+PASS no 'document.cookie' in src/, index.html, dist/ (27 files scanned)
+PASS no 'caches' in src/, index.html, dist/ (27 files scanned)
+verify-privacy OK (no storage/telemetry literals)
+privacy exit: 0
+== e2e ==
+  ✓  11 tests/privacy/network.spec.ts:19:1 › privacy: full audit + exports make zero external requests (1.8s)
+  ✓  12 tests/privacy/network.spec.ts:71:1 › privacy: exported HTML opened via file:// makes zero network requests (2.3s)
+  ✓  13 tests/privacy/perf.spec.ts:99:1 › perf: 50,000 daily rows audit within 5s (5.9s)
+  ✓  14 tests/privacy/perf.spec.ts:113:1 › perf: 250,000 intraday rows audit within 8s (21.7s)
+  ✓  15 tests/privacy/storage.spec.ts:17:1 › privacy: audit leaves browser storage empty (1.8s)
+  ✓  16 tests/privacy/storage.spec.ts:56:1 › privacy: no storage/telemetry literals in src or dist (225ms)
+
+  16 passed (1.0m)
+e2e exit: 0

@@ -1,0 +1,251 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-r7[39m
+
+ [31m❯[39m evidence/review/repro-r7-coordinator.test.ts [2m([22m[2m6 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[33m 1139[2mms[22m[39m
+   [31m❯[39m R7 coordinator probes: complete-group qualifiers [2m(3)[22m
+[31m     [31m×[31m R7-C1 joint: complete 03-10 group is not described as possibly incomplete[39m[33m 426[2mms[22m[39m
+[31m     [31m×[31m R7-C2 single group: symbol-unreliable other-date row does not make ex-date amount unknown[39m[32m 107[2mms[22m[39m
+[31m     [31m×[31m R7-C5 return-of-capital note is scoped to rows that could add to this ex-date[39m[32m 183[2mms[22m[39m
+   [32m✓[39m R7 coordinator controls [2m(3)[22m
+     [32m✓[39m R7-C3 certain cash row dropped at split event date stays absent tier[32m 182[2mms[22m[39m
+     [32m✓[39m R7-C4 complete joint interval carries no dropped-row qualifiers[32m 117[2mms[22m[39m
+     [32m✓[39m R7-C6 incomplete group keeps its usable-only qualifier[32m 98[2mms[22m[39m
+ [31m❯[39m evidence/review/repro-r7-astra.test.ts [2m([22m[2m10 tests[22m[2m | [22m[31m9 failed[39m[2m)[22m[33m 1814[2mms[22m[39m
+   [31m❯[39m R7 Astra H-01 currency conflict [2m(1)[22m
+[31m     [31m×[31m cross-currency amounts do not prove a negative ordinary amount or numeric multipliers[39m[33m 583[2mms[22m[39m
+   [31m❯[39m R7 Astra H-02 negated theory in joint evidence [2m(1)[22m
+[31m     [31m×[31m a proven-negative group is not presented as a valid multiplier-1 event[39m[32m 100[2mms[22m[39m
+   [31m❯[39m R7 Astra H-03 dropped-split qualifier [2m(1)[22m
+[31m     [31m×[31m a dropped split row does not make cash amounts possibly incomplete[39m[33m 372[2mms[22m[39m
+   [31m❯[39m R7 Astra H-04 off-date unknown variant scope [2m(2)[22m
+[31m     [31m×[31m A1: observed scopes the unknown to symbol attribution, event date excluded[39m[32m 207[2mms[22m[39m
+[31m     [31m×[31m B: hypothesis does not call one off-date set the only dropped candidates[39m[32m 132[2mms[22m[39m
+   [31m❯[39m R7 Astra H-05 median-input claim [2m(2)[22m
+[31m     [31m×[31m a dropped action row does not make price/volume medians incomplete[39m[32m 97[2mms[22m[39m
+     [32m✓[39m control: a dropped price row in the window does support the median claim[32m 88[2mms[22m[39m
+   [31m❯[39m R7 Astra H-06 reliable ROC dropped row [2m(1)[22m
+[31m     [31m×[31m cash and capital-gain totals stay provable when only the ROC amount is missing[39m[32m 96[2mms[22m[39m
+   [31m❯[39m R7 Astra H-07/H-08 traceability and number agreement [2m(2)[22m
+[31m     [31m×[31m H-07: certain-branch attribution-unknown clause names its rows[39m[32m 89[2mms[22m[39m
+[31m     [31m×[31m H-08: two same-date other-date records are not described in the singular[39m[32m 22[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 12 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r7-astra.test.ts[2m > [22mR7 Astra H-01 currency conflict[2m > [22mcross-currency amounts do not prove a negative ordinary amount or numeric multipliers
+[31m[1mAssertionError[22m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m evidence/review/repro-r7-astra.test.ts:[2m101:75[22m[39m
+    [90m 99|[39m     [90m// Spec-correct: USD 2 minus EUR 3 proves nothing.[39m
+    [90m100|[39m     [34mexpect[39m(finding[33m.[39mcounterEvidence
+    [90m101|[39m       .some((e) => e.formulaId === 'DIST.FIELD_SEMANTICS_CONTRADICTION…
+    [90m   |[39m                                                                           [31m^[39m
+    [90m102|[39m     [34mexpect[39m([34mallText[39m(finding))[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'derivedOrdinary=-1'[39m)[33m;[39m
+    [90m103|[39m     [35mconst[39m joint [33m=[39m finding[33m.[39msupportingEvidence
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r7-astra.test.ts[2m > [22mR7 Astra H-02 negated theory in joint evidence[2m > [22ma proven-negative group is not presented as a valid multiplier-1 event
+[31m[1mAssertionError[22m: expected '2026-03-10: D=2, multiplier=0.98; 202…' not to contain '2026-03-11: D=0, multiplier=1'[39m
+
+Expected: [32m"2026-03-11: D=0, multiplier=1"[39m
+Received: [31m"[7m2026-03-10: D=2, multiplier=0.98; [27m2026-03-11: D=0, multiplier=1"[39m
+
+[36m [2m❯[22m evidence/review/repro-r7-astra.test.ts:[2m128:32[22m[39m
+    [90m126|[39m       [33m.[39m[34mfind[39m((e) [33m=>[39m e[33m.[39mformulaId [33m===[39m [32m'DIST.INTERVAL_JOINT'[39m)[33m![39m[33m;[39m
+    [90m127|[39m     // Spec-correct: the negated group carries no valid theoretical mu…
+    [90m128|[39m     expect(joint.observed).not.toContain('2026-03-11: D=0, multiplier=…
+    [90m   |[39m                                [31m^[39m
+    [90m129|[39m     expect(joint.explanation).not.toContain('multiplied together and c…
+    [90m130|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r7-astra.test.ts[2m > [22mR7 Astra H-03 dropped-split qualifier[2m > [22ma dropped split row does not make cash amounts possibly incomplete
+[31m[1mAssertionError[22m: expected 'X distribution ex-date 2026-03-10: ob…' not to contain 'dropped rows may add unknown amounts'[39m
+
+Expected: [32m"dropped rows may add unknown amounts"[39m
+Received: [31m"[7mX distribution ex-date 2026-03-10: observed Adj Close multiplier 1, total-distribution expectation 0.98 (ordinary 2, capital gain 0, usable records only ([27mdropped rows may add unknown amounts[7m)).[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r7-astra.test.ts:[2m147:36[22m[39m
+    [90m145|[39m       [33m.[39m[34mfind[39m((f) [33m=>[39m f[33m.[39meventDate [33m===[39m [32m'2026-03-10'[39m)[33m![39m[33m;[39m
+    [90m146|[39m     [34mexpect[39m([34mallText[39m(finding))[33m.[39m[34mtoContain[39m([32m'the split factor is unknown'[39m)[33m;[39m
+    [90m147|[39m     expect(finding.hypothesis).not.toContain('dropped rows may add unk…
+    [90m   |[39m                                    [31m^[39m
+    [90m148|[39m     [35mconst[39m record [33m=[39m finding[33m.[39msupportingEvidence
+    [90m149|[39m       [33m.[39m[34mfind[39m((e) [33m=>[39m e[33m.[39mformulaId [33m===[39m [32m'DIST.ACTION_RECORD'[39m)[33m![39m[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r7-astra.test.ts[2m > [22mR7 Astra H-04 off-date unknown variant scope[2m > [22mA1: observed scopes the unknown to symbol attribution, event date excluded
+[31m[1mAssertionError[22m: expected 'split record existence undetermined (…' not to contain 'split record existence undetermined'[39m
+
+Expected: [32m"split record existence undetermined"[39m
+Received: [31m"split record existence undetermined[7m (dropped action rows: MISSING_SYMBOL at actions:actions.csv:2)[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r7-astra.test.ts:[2m169:34[22m[39m
+    [90m167|[39m     // Explanation correctly excludes the event date; observed must to…
+    [90m168|[39m     expect(unknown.explanation).toContain('excludes them as records fo…
+    [90m169|[39m     expect(unknown.observed).not.toContain('split record existence und…
+    [90m   |[39m                                  [31m^[39m
+    [90m170|[39m     expect(allText(finding)).not.toContain('falls in the judged window…
+    [90m171|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r7-astra.test.ts[2m > [22mR7 Astra H-04 off-date unknown variant scope[2m > [22mB: hypothesis does not call one off-date set the only dropped candidates
+[31m[1mAssertionError[22m: expected 'X close moved by a split-like ratio o…' not to contain 'the only dropped candidate rows are r…'[39m
+
+Expected: [32m"the only dropped candidate rows are reliably dated 2026-03-06"[39m
+Received: [31m"X close moved by a split-like ratio of 2 on 2026-03-10 (candidate 2:1, window-median volume ratio 2) with no usable split action record; the only dropped candidate rows are reliably dated 2026-03-06 (not the event date), so they cannot be split records for this date, but whether they all belong to this symbol cannot be determined."[39m
+
+[36m [2m❯[22m evidence/review/repro-r7-astra.test.ts:[2m187:36[22m[39m
+    [90m185|[39m     [34mexpect[39m(finding[33m.[39mcounterEvidence
+    [90m186|[39m       .some((e) => e.formulaId === 'SPLIT.HYPOTHESIS.OFF_DATE_DROPPED_…
+    [90m187|[39m     expect(finding.hypothesis).not.toContain('the only dropped candida…
+    [90m   |[39m                                    [31m^[39m
+    [90m188|[39m   })[33m;[39m
+    [90m189|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r7-astra.test.ts[2m > [22mR7 Astra H-05 median-input claim[2m > [22ma dropped action row does not make price/volume medians incomplete
+[31m[1mAssertionError[22m: expected 'X close moved by a split-like ratio o…' not to contain 'window medians were computed from inc…'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- window medians were computed from incomplete input[39m
+[31m+ X close moved by a split-like ratio of 2 on 2026-03-10 (candidate 2:1, window-median volume ratio 2) with a split action record that was provided but dropped before the audit and cannot be used.[39m
+[31m+ 2 The window-median price ratio is within tolerance of the candidate split ratio; a price ratio alone can never confirm a split.[39m
+[31m+ 2 The window-median volume ratio weakly corroborates the candidate split ratio; volume corroboration alone cannot confirm a split.[39m
+[31m+ split action record provided but dropped (INVALID_SPLIT_RATIO at actions:actions.csv:2) A corporate action record declares a split at this date, but it was dropped during parsing or validation, so its declared ratio cannot be used and the jump cannot be confirmed as a split.[39m
+[31m+ INVALID_SPLIT_RATIO at actions:actions.csv:2 1 dropped row(s) fall in the judged window, so the window medians were computed from incomplete input.[39m
+[31m+ A usable split ratio from the dropped split record (INVALID_SPLIT_RATIO at actions:actions.csv:2); the record was provided but dropped before the audit, so its ratio is unknown.[39m
+[31m+ 1 dropped row(s) fall in the judged window and were dropped before the audit (INVALID_SPLIT_RATIO); the window input is incomplete.[39m
+
+[36m [2m❯[22m evidence/review/repro-r7-astra.test.ts:[2m203:34[22m[39m
+    [90m201|[39m       [33m.[39m[34mfind[39m((f) [33m=>[39m f[33m.[39meventDate [33m===[39m [32m'2026-03-10'[39m)[33m![39m[33m;[39m
+    [90m202|[39m     [34mexpect[39m([34mallText[39m(finding))[33m.[39m[34mtoContain[39m([32m'INVALID_SPLIT_RATIO'[39m)[33m;[39m
+    [90m203|[39m     expect(allText(finding)).not.toContain('window medians were comput…
+    [90m   |[39m                                  [31m^[39m
+    [90m204|[39m   })[33m;[39m
+    [90m205|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r7-astra.test.ts[2m > [22mR7 Astra H-06 reliable ROC dropped row[2m > [22mcash and capital-gain totals stay provable when only the ROC amount is missing
+[31m[1mAssertionError[22m: expected 'X distribution ex-date 2026-03-10: ob…' not to contain 'dropped rows leave the cash and capit…'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- dropped rows leave the cash and capital-gain totals unknown[39m
+[31m+ X distribution ex-date 2026-03-10: observed Adj Close multiplier 1 (ordinary -1, capital gain 3, usable records only (dropped rows may add unknown amounts)).[39m
+[31m+ cashDividend=2, ordinary=-1, capitalGain=3, returnOfCapital=0, unknown=0 (usable records only; dropped rows may add unknown amounts) Cash distribution records declare distributions on 2026-03-10; same-day records are merged. The cash_dividend records transcribe a Dividends field that already includes capital gains, so the ordinary amount is derived by subtracting the capital-gain total. The amounts sum only the usable records; dropped rows may add unknown amounts.[39m
+[31m+ 1 F_prev = AdjClose/Close = 1 and F_ex = 1, so m_observed = F_prev/F_ex.[39m
+[31m+ INVALID_CASH_AMOUNT at actions:actions.csv:4 1 dropped action row(s) falls in the interval and bear on this distribution; they were dropped during parsing or validation, so the total distribution amount is unknown and the check cannot be judged.[39m
+[31m+ 1 dropped action row(s) falls in the interval and were dropped before the audit (INVALID_CASH_AMOUNT); the dropped cash amounts for 2026-03-10 are unknown.[39m
+[31m+ Consistency with the INCLUDES_CAPITAL_GAINS declaration cannot be verified for ex-date 2026-03-10 because dropped rows leave the cash and capital-gain totals unknown.[39m
+
+[36m [2m❯[22m evidence/review/repro-r7-astra.test.ts:[2m238:12[22m[39m
+    [90m236|[39m     [90m// Cash 2 and capital gain 3 are complete: derived -1 is proven.[39m
+    [90m237|[39m     [34mexpect[39m([34mallText[39m(finding))
+    [90m238|[39m       .not.toContain('dropped rows leave the cash and capital-gain tot…
+    [90m   |[39m            [31m^[39m
+    [90m239|[39m     [34mexpect[39m(finding[33m.[39mcounterEvidence
+    [90m240|[39m       .some((e) => e.formulaId === 'DIST.FIELD_SEMANTICS_CONTRADICTION…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r7-astra.test.ts[2m > [22mR7 Astra H-07/H-08 traceability and number agreement[2m > [22mH-07: certain-branch attribution-unknown clause names its rows
+[31m[1mAssertionError[22m: expected 'Every cash distribution record for 20…' to contain 'attribution unknown (actions:actions.…'[39m
+
+Expected: [32m"attribution unknown (actions:actions.csv:4)"[39m
+Received: [31m"Every cash distribution record for 2026-03-10 was dropped during parsing or validation; the references cite the dropped records, whose amounts are unknown. Additional dropped cash-type record(s) with attribution unknown may also involve 2026-03-10; whether they belong to this symbol and date cannot be proven. Additional dropped row(s) with unknown type (actions:actions.csv:3, actions:actions.csv:5) may also involve a cash distribution. All amounts are unknown."[39m
+
+[36m [2m❯[22m evidence/review/repro-r7-astra.test.ts:[2m261:32[22m[39m
+    [90m259|[39m     [35mconst[39m record [33m=[39m finding[33m.[39msupportingEvidence
+    [90m260|[39m       [33m.[39m[34mfind[39m((e) [33m=>[39m e[33m.[39mformulaId [33m===[39m [32m'DIST.ACTION_RECORD'[39m)[33m![39m[33m;[39m
+    [90m261|[39m     expect(record.explanation).toContain('attribution unknown (actions…
+    [90m   |[39m                                [31m^[39m
+    [90m262|[39m   })[33m;[39m
+    [90m263|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r7-astra.test.ts[2m > [22mR7 Astra H-07/H-08 traceability and number agreement[2m > [22mH-08: two same-date other-date records are not described in the singular
+[31m[1mAssertionError[22m: expected 'Every cash distribution record for 20…' not to contain 'A dropped cash record dated 2026-03-1…'[39m
+
+Expected: [32m"A dropped cash record dated 2026-03-11 (actions:actions.csv:3, actions:actions.csv:4) is proven"[39m
+Received: [31m"Every cash distribution record for 2026-03-10 was dropped during parsing or validation; the references cite the dropped records, whose amounts are unknown. A dropped cash record dated 2026-03-11 (actions:actions.csv:3, actions:actions.csv:4) is proven to belong to another ex-date of the joint interval and is not a record for 2026-03-10. All amounts are unknown."[39m
+
+[36m [2m❯[22m evidence/review/repro-r7-astra.test.ts:[2m279:36[22m[39m
+    [90m277|[39m     [35mconst[39m record [33m=[39m finding[33m.[39msupportingEvidence
+    [90m278|[39m       [33m.[39m[34mfind[39m((e) [33m=>[39m e[33m.[39mformulaId [33m===[39m [32m'DIST.ACTION_RECORD'[39m)[33m![39m[33m;[39m
+    [90m279|[39m     expect(record.explanation).not.toContain('A dropped cash record da…
+    [90m   |[39m                                    [31m^[39m
+    [90m280|[39m   })[33m;[39m
+    [90m281|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r7-coordinator.test.ts[2m > [22mR7 coordinator probes: complete-group qualifiers[2m > [22mR7-C1 joint: complete 03-10 group is not described as possibly incomplete
+[31m[1mAssertionError[22m: expected 'cashDividend=2, ordinary=2, capitalGa…' not to contain 'dropped rows may add unknown amounts'[39m
+
+Expected: [32m"dropped rows may add unknown amounts"[39m
+Received: [31m"[7mcashDividend=2, ordinary=2, capitalGain=0, returnOfCapital=0, unknown=0 (usable records only; [27mdropped rows may add unknown amounts[7m)[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r7-coordinator.test.ts:[2m87:33[22m[39m
+    [90m 85|[39m     [35mconst[39m record [33m=[39m finding[33m.[39msupportingEvidence
+    [90m 86|[39m       [33m.[39m[34mfind[39m((e) [33m=>[39m e[33m.[39mformulaId [33m===[39m [32m'DIST.ACTION_RECORD'[39m)[33m![39m[33m;[39m
+    [90m 87|[39m     expect(record.observed).not.toContain('dropped rows may add unknow…
+    [90m   |[39m                                 [31m^[39m
+    [90m 88|[39m     expect(record.explanation).not.toContain('dropped rows may add unk…
+    [90m 89|[39m     [34mexpect[39m(finding[33m.[39mmissingEvidence[33m.[39m[34mjoin[39m([32m'\n'[39m))
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r7-coordinator.test.ts[2m > [22mR7 coordinator probes: complete-group qualifiers[2m > [22mR7-C2 single group: symbol-unreliable other-date row does not make ex-date amount unknown
+[31m[1mAssertionError[22m: expected '1 dropped action row(s) may fall in t…' not to contain 'any cash distribution amount for 2026…'[39m
+
+Expected: [32m"any cash distribution amount for 2026-03-10 beyond the usable records is unknown"[39m
+Received: [31m"[7m1 dropped action row(s) may fall in the interval (attribution unknown) and were dropped before the audit (MISSING_SYMBOL); the dropped cash-type record(s) reliably dated 2026-03-11 are not records for 2026-03-10, and whether they belong to this symbol is unknown; [27many cash distribution amount for 2026-03-10 beyond the usable records is unknown[7m.[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r7-coordinator.test.ts:[2m113:12[22m[39m
+    [90m111|[39m     [90m// amount beyond usable records is known to be none.[39m
+    [90m112|[39m     [34mexpect[39m(finding[33m.[39mmissingEvidence[33m.[39m[34mjoin[39m([32m'\n'[39m))
+    [90m113|[39m       .not.toContain('any cash distribution amount for 2026-03-10 beyo…
+    [90m   |[39m            [31m^[39m
+    [90m114|[39m     [35mconst[39m record [33m=[39m finding[33m.[39msupportingEvidence
+    [90m115|[39m       [33m.[39m[34mfind[39m((e) [33m=>[39m e[33m.[39mformulaId [33m===[39m [32m'DIST.ACTION_RECORD'[39m)[33m![39m[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r7-coordinator.test.ts[2m > [22mR7 coordinator probes: complete-group qualifiers[2m > [22mR7-C5 return-of-capital note is scoped to rows that could add to this ex-date
+[31m[1mAssertionError[22m: expected 'The return of capital is reported sep…' not to contain 'dropped rows may add unknown amounts'[39m
+
+Expected: [32m"dropped rows may add unknown amounts"[39m
+Received: [31m"[7mThe return of capital is reported separately and is not counted as an ordinary dividend in any multiplier interpretation. The amount sums only the usable records; [27mdropped rows may add unknown amounts[7m.[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r7-coordinator.test.ts:[2m137:33[22m[39m
+    [90m135|[39m       [33m.[39m[34mfind[39m((e) [33m=>[39m e[33m.[39mformulaId [33m===[39m [32m'DIST.RETURN_OF_CAPITAL'[39m)[33m![39m[33m;[39m
+    [90m136|[39m     // The dropped 03-11 cash row cannot add return of capital to 03-1…
+    [90m137|[39m     expect(roc.explanation).not.toContain('dropped rows may add unknow…
+    [90m   |[39m                                 [31m^[39m
+    [90m138|[39m   })[33m;[39m
+    [90m139|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m12 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[90m (16)[39m
+[2m   Start at [22m 06:58:11
+[2m   Duration [22m 7.35s[2m (transform 42%, tests 36%, import 18%, worker 4%)[22m
+

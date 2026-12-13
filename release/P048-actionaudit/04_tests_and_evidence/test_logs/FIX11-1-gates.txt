@@ -1,0 +1,77 @@
+=== repro-r11 ===
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m15 passed[39m[22m[90m (19)[39m
+[2m   Start at [22m 09:29:43
+[2m   Duration [22m 1.07s[2m (tests 65%, transform 14%, import 13%, worker 8%)[22m
+
+repro exit: 1
+=== npm run typecheck ===
+
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+typecheck exit: 0
+=== npm run test ===
+[2m Test Files [22m [1m[32m52 passed[39m[22m[90m (52)[39m
+[2m      Tests [22m [1m[32m594 passed[39m[22m[90m (594)[39m
+[2m   Start at [22m 09:30:08
+[2m   Duration [22m 32.23s[2m (tests 78%, import 16%, transform 4%, worker 3%)[22m
+
+[2m    Isolate [22m [33m52 workers spawned[39m[2m · ~738ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~12.05s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+test exit: 0
+=== npm run build ===
+✓ 42 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                         0.40 kB │ gzip:  0.27 kB
+dist/assets/audit.worker-DLiHIySm.js  134.09 kB
+dist/assets/index-DWlRpKQ2.css          7.78 kB │ gzip:  2.28 kB
+dist/assets/index-CFS4yLS8.js         299.16 kB │ gzip: 97.17 kB
+✓ built in 12.92s
+build exit: 0
+=== npm run verify:fixtures ===
+PASS types.ts LIMITS maxActionRows 10000
+PASS types.ts LIMITS maxIntradayRows 250000
+PASS types.ts LIMITS maxFileBytes 25 MiB
+PASS types.ts DEFAULT_AUDIT_CONFIG priceTolerancePct 8
+PASS types.ts DEFAULT_AUDIT_CONFIG volumeSupportTolerancePct 45
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionPriceTolerancePct 0.1
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionVolumeTolerancePct 0.5
+verify:fixtures OK (all checks passed)
+verify:fixtures exit: 0
+=== npm run test:e2e ===
+      97 | }
+      98 |
+      99 | test('perf: 50,000 daily rows audit within 5s', async ({ page }) => {
+        at perfGate (/home/hatch/workspace/p048-establishment-fix11/tests/privacy/perf.spec.ts:96:6)
+        at /home/hatch/workspace/p048-establishment-fix11/tests/privacy/perf.spec.ts:116:3
+
+    Error Context: test-results/privacy-perf-perf-250-000-intraday-rows-audit-within-8s/error-context.md
+
+  2 failed
+    tests/privacy/perf.spec.ts:99:1 › perf: 50,000 daily rows audit within 5s ──────────────────────
+    tests/privacy/perf.spec.ts:113:1 › perf: 250,000 intraday rows audit within 8s ─────────────────
+  16 passed (5.2m)
+e2e exit: 1
+=== e2e perf rerun (load-noise retry) ===
+      94 |   );
+      95 |   expect(best, `${label} min-of-3 ${best} ms (attempts ${attempts.join(', ')}), limit ${limitMs} ms`)
+    > 96 |     .toBeLessThanOrEqual(limitMs);
+         |      ^
+      97 | }
+      98 |
+      99 | test('perf: 50,000 daily rows audit within 5s', async ({ page }) => {
+        at perfGate (/home/hatch/workspace/p048-establishment-fix11/tests/privacy/perf.spec.ts:96:6)
+        at /home/hatch/workspace/p048-establishment-fix11/tests/privacy/perf.spec.ts:116:3
+
+    Error Context: test-results/privacy-perf-perf-250-000-intraday-rows-audit-within-8s/error-context.md
+
+  1 failed
+    tests/privacy/perf.spec.ts:113:1 › perf: 250,000 intraday rows audit within 8s ─────────────────
+  1 passed (2.5m)
+perf rerun exit: 1
+
+NOTE: e2e perf 250k failed under loadavg ~11 (min 25638ms vs 8000ms limit; 50k passed on rerun). fix11-1 diff is wording-only; perf to be rerun at fix11-2 gates and baseline-compared if still failing.

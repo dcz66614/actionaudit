@@ -1,0 +1,103 @@
+== typecheck ==
+
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+typecheck exit=0
+== test ==
+[2m   Start at [22m 09:53:35
+[2m   Duration [22m 30.67s[2m (tests 78%, import 15%, transform 4%, worker 2%)[22m
+
+[2m    Isolate [22m [33m55 workers spawned[39m[2m · ~634ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~10.99s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+== build ==
+
+> actionaudit@0.1.0 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 42 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                         0.40 kB │ gzip:  0.27 kB
+dist/assets/audit.worker-jexLkwHh.js  134.21 kB
+dist/assets/index-DWlRpKQ2.css          7.78 kB │ gzip:  2.28 kB
+dist/assets/index-CGUHyOwU.js         299.16 kB │ gzip: 97.17 kB
+✓ built in 3.56s
+build exit=0
+== verify:fixtures ==
+
+> actionaudit@0.1.0 verify:fixtures
+> node scripts/verify-fixtures.mjs
+
+PASS AA-01 fixture.json id
+PASS AA-01 fixture.json config complete
+PASS AA-01 fixture.json expectedStatus in four states
+PASS AA-01 fixture.json derivation present
+PASS AA-01 expected.json == oracle (field for field)
+PASS AA-02 fixture.json id
+PASS AA-02 fixture.json config complete
+PASS AA-02 fixture.json expectedStatus in four states
+PASS AA-02 fixture.json derivation present
+PASS AA-02 expected.json == oracle (field for field)
+PASS AA-03 fixture.json id
+PASS AA-03 fixture.json config complete
+PASS AA-03 fixture.json expectedStatus in four states
+PASS AA-03 fixture.json derivation present
+PASS AA-03 expected.json == oracle (field for field)
+PASS AA-04 fixture.json id
+PASS AA-04 fixture.json config complete
+PASS AA-04 fixture.json expectedStatus in four states
+PASS AA-04 fixture.json derivation present
+PASS AA-04 expected.json == oracle (field for field)
+PASS AA-05 fixture.json id
+PASS AA-05 fixture.json config complete
+PASS AA-05 fixture.json expectedStatus in four states
+PASS AA-05 fixture.json derivation present
+PASS AA-05 expected.json == oracle (field for field)
+PASS AA-06 fixture.json id
+PASS AA-06 fixture.json config complete
+PASS AA-06 fixture.json expectedStatus in four states
+PASS AA-06 fixture.json derivation present
+PASS AA-06 expected.json == oracle (field for field)
+PASS AA-07 fixture.json id
+PASS AA-07 fixture.json config complete
+PASS AA-07 fixture.json expectedStatus in four states
+PASS AA-07 fixture.json derivation present
+PASS AA-07 expected.json == oracle (field for field)
+PASS AA-08 fixture.json id
+PASS AA-08 fixture.json config complete
+PASS AA-08 fixture.json expectedStatus in four states
+PASS AA-08 fixture.json derivation present
+PASS AA-08 expected.json == oracle (field for field)
+PASS types.ts REPORT_SCHEMA_VERSION === 'actionaudit.report/v1'
+PASS audit.ts rawDataModified literal false
+PASS types.ts rawDataModified: false type literal
+PASS types.ts CANDIDATE_SPLIT_RATIOS = 2,3,4,5,10,20 + reciprocals
+PASS types.ts LIMITS maxSymbols 20
+PASS types.ts LIMITS maxPriceRows 100000
+PASS types.ts LIMITS maxActionRows 10000
+PASS types.ts LIMITS maxIntradayRows 250000
+PASS types.ts LIMITS maxFileBytes 25 MiB
+PASS types.ts DEFAULT_AUDIT_CONFIG priceTolerancePct 8
+PASS types.ts DEFAULT_AUDIT_CONFIG volumeSupportTolerancePct 45
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionPriceTolerancePct 0.1
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionVolumeTolerancePct 0.5
+verify:fixtures OK (all checks passed)
+verify exit=0
+== privacy ==
+PASS no 'localStorage' in src/, index.html, dist/ (27 files scanned)
+PASS no 'sessionStorage' in src/, index.html, dist/ (27 files scanned)
+PASS no 'indexedDB' in src/, index.html, dist/ (27 files scanned)
+PASS no 'sendBeacon' in src/, index.html, dist/ (27 files scanned)
+PASS no 'analytics' in src/, index.html, dist/ (27 files scanned)
+PASS no 'fetch(' in src/, index.html, dist/ (27 files scanned)
+PASS no 'XMLHttpRequest' in src/, index.html, dist/ (27 files scanned)
+PASS no 'WebSocket' in src/, index.html, dist/ (27 files scanned)
+PASS no 'EventSource' in src/, index.html, dist/ (27 files scanned)
+PASS no 'document.cookie' in src/, index.html, dist/ (27 files scanned)
+PASS no 'caches' in src/, index.html, dist/ (27 files scanned)
+verify-privacy OK (no storage/telemetry literals)
+privacy exit=0

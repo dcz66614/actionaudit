@@ -1,0 +1,143 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-r13[39m
+
+ [31m❯[39m evidence/review/repro-r13-coordinator.test.ts [2m([22m[2m15 tests[22m[2m | [22m[31m7 failed[39m[2m)[22m[32m 221[2mms[22m[39m
+   [31m❯[39m R13 coordinator probes: per-leg split-like criterion band (B-01 candidates) [2m(6)[22m
+[31m     [31m×[31m Q1 merged leg 1.5 (25% from candidate 2) is not labeled split-like[39m[32m 57[2mms[22m[39m
+[31m     [31m×[31m Q2 single-anchor leg 2.17 (8.5% from candidate 2) is not labeled split-like[39m[32m 11[2mms[22m[39m
+[31m     [31m×[31m Q3 three-leg merge: 2.5 leg (16.7% from candidate 3) is not labeled split-like[39m[32m 15[2mms[22m[39m
+[31m     [31m×[31m Q4 reverse-direction leg 0.6667 (33% from candidate 1/2) is not labeled split-like[39m[32m 9[2mms[22m[39m
+     [32m✓[39m Q5 control: leg 1.9 (within 8% of candidate 2) stays split-like[32m 9[2mms[22m[39m
+     [32m✓[39m Q6 control: leg 1.41 (below sqrt(2) threshold) stays neutral[32m 48[2mms[22m[39m
+   [31m❯[39m R13 coordinator probes: window-range bracket completeness (B-02 candidates) [2m(3)[22m
+[31m     [31m×[31m Q7 recorded-path window-median ratio carries its window range[39m[32m 16[2mms[22m[39m
+[31m     [31m×[31m Q8 check-only window-median ratio carries its window range[39m[32m 3[2mms[22m[39m
+     [32m✓[39m Q9 control: no-record bracket dates equal the median window row dates[32m 8[2mms[22m[39m
+   [31m❯[39m R13 coordinator probes: measurement-interval endpoints and zero-median channels [2m(6)[22m
+     [32m✓[39m Q10 control: dropped row on current date does not span the measurement interval[32m 7[2mms[22m[39m
+     [32m✓[39m Q11 control: zero pre median with post rows still discloses the common-basis assumption[32m 1[2mms[22m[39m
+     [32m✓[39m Q12 control: zero post median presents expected value with zero-post missing evidence[32m 1[2mms[22m[39m
+     [32m✓[39m Q13 control: deterministic serialization across two runs (merged legs + bracket)[32m 16[2mms[22m[39m
+[31m     [31m×[31m Q15 neutral-leg merge evidence does not describe the jumps as split-like (B-03)[39m[32m 11[2mms[22m[39m
+     [32m✓[39m Q14 control: C-01 gap variant dates the anchor ratio, window ratio scoped[32m 7[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 7 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r13-coordinator.test.ts[2m > [22mR13 coordinator probes: per-leg split-like criterion band (B-01 candidates)[2m > [22mQ1 merged leg 1.5 (25% from candidate 2) is not labeled split-like
+[31m[1mAssertionError[22m: expected 'X close moved by a split-like ratio o…' to contain 'by a close ratio of 1.5 on 2026-03-10'[39m
+
+Expected: [32m"by a close ratio of 1.5 on 2026-03-10"[39m
+Received: [31m"X close moved by a split-like ratio of 1.5 on 2026-03-10 and by a further split-like ratio of 2.666666666666666666666666667 on 2026-03-11, a combined window ratio of 4 (window 2026-03-06 to 2026-03-14; candidate 4:1, window-median volume ratio 4) with no split action record."[39m
+
+[36m [2m❯[22m evidence/review/repro-r13-coordinator.test.ts:[2m92:32[22m[39m
+    [90m 90|[39m     ][33m,[39m [])[33m;[39m
+    [90m 91|[39m     [35mconst[39m finding [33m=[39m [34manySplitFinding[39m(report)[33m;[39m
+    [90m 92|[39m     expect(finding.hypothesis).toContain('by a close ratio of 1.5 on 2…
+    [90m   |[39m                                [31m^[39m
+    [90m 93|[39m     expect(finding.hypothesis).not.toContain('split-like ratio of 1.5'…
+    [90m 94|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r13-coordinator.test.ts[2m > [22mR13 coordinator probes: per-leg split-like criterion band (B-01 candidates)[2m > [22mQ2 single-anchor leg 2.17 (8.5% from candidate 2) is not labeled split-like
+[31m[1mAssertionError[22m: expected 'X close moved by a split-like ratio o…' to contain 'by a close ratio of 2.17 on 2026-03-10'[39m
+
+Expected: [32m"by a close ratio of 2.17 on 2026-03-10"[39m
+Received: [31m"X close moved by a split-like ratio of 2.17 on 2026-03-10, a window-median ratio of 2 (window 2026-03-06 to 2026-03-13; candidate 2:1, window-median volume ratio 2) with no split action record."[39m
+
+[36m [2m❯[22m evidence/review/repro-r13-coordinator.test.ts:[2m111:32[22m[39m
+    [90m109|[39m     ][33m,[39m [])[33m;[39m
+    [90m110|[39m     [35mconst[39m finding [33m=[39m [34manySplitFinding[39m(report)[33m;[39m
+    [90m111|[39m     expect(finding.hypothesis).toContain('by a close ratio of 2.17 on …
+    [90m   |[39m                                [31m^[39m
+    [90m112|[39m     expect(finding.hypothesis).not.toContain('split-like ratio of 2.17…
+    [90m113|[39m     [34mexpect[39m(finding[33m.[39mhypothesis)[33m.[39m[34mtoContain[39m([32m'a window-median ratio of 2'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r13-coordinator.test.ts[2m > [22mR13 coordinator probes: per-leg split-like criterion band (B-01 candidates)[2m > [22mQ3 three-leg merge: 2.5 leg (16.7% from candidate 3) is not labeled split-like
+[31m[1mAssertionError[22m: expected 'X close moved by a split-like ratio o…' to contain 'further close ratio of 2.5 on 2026-03…'[39m
+
+Expected: [32m"further close ratio of 2.5 on 2026-03-13"[39m
+Received: [31m"X close moved by a split-like ratio of 2 on 2026-03-11, by a further split-like ratio of 2 on 2026-03-12, and by a further split-like ratio of 2.5 on 2026-03-13, a combined window ratio of 10 (window 2026-03-06 to 2026-03-16; candidate 10:1, window-median volume ratio 10) with no split action record."[39m
+
+[36m [2m❯[22m evidence/review/repro-r13-coordinator.test.ts:[2m132:32[22m[39m
+    [90m130|[39m     ][33m,[39m [])[33m;[39m
+    [90m131|[39m     [35mconst[39m finding [33m=[39m [34manySplitFinding[39m(report)[33m;[39m
+    [90m132|[39m     expect(finding.hypothesis).toContain('further close ratio of 2.5 o…
+    [90m   |[39m                                [31m^[39m
+    [90m133|[39m     expect(finding.hypothesis).not.toContain('split-like ratio of 2.5'…
+    [90m134|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r13-coordinator.test.ts[2m > [22mR13 coordinator probes: per-leg split-like criterion band (B-01 candidates)[2m > [22mQ4 reverse-direction leg 0.6667 (33% from candidate 1/2) is not labeled split-like
+[31m[1mAssertionError[22m: expected 'X close moved by a split-like ratio o…' to contain 'by a close ratio of 0.666'[39m
+
+Expected: [32m"by a close ratio of 0.666"[39m
+Received: [31m"X close moved by a split-like ratio of 0.6666666666666666666666666667 on 2026-03-10 and by a further split-like ratio of 6 on 2026-03-11, a combined window ratio of 4 (window 2026-03-06 to 2026-03-14; candidate 4:1, window-median volume ratio 4) with no split action record."[39m
+
+[36m [2m❯[22m evidence/review/repro-r13-coordinator.test.ts:[2m150:32[22m[39m
+    [90m148|[39m     ][33m,[39m [])[33m;[39m
+    [90m149|[39m     [35mconst[39m finding [33m=[39m [34manySplitFinding[39m(report)[33m;[39m
+    [90m150|[39m     [34mexpect[39m(finding[33m.[39mhypothesis)[33m.[39m[34mtoContain[39m([32m'by a close ratio of 0.666'[39m)[33m;[39m
+    [90m   |[39m                                [31m^[39m
+    [90m151|[39m     expect(finding.hypothesis).not.toContain('split-like ratio of 0.66…
+    [90m152|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r13-coordinator.test.ts[2m > [22mR13 coordinator probes: window-range bracket completeness (B-02 candidates)[2m > [22mQ7 recorded-path window-median ratio carries its window range
+[31m[1mAssertionError[22m: expected 'X declares a 4:1 split ex-date 2026-0…' to contain 'window 2026-03-06 to 2026-03-13'[39m
+
+Expected: [32m"window 2026-03-06 to 2026-03-13"[39m
+Received: [31m"X declares a 4:1 split ex-date 2026-03-10; the window-median close ratio is 4 (single-day ratio 4)."[39m
+
+[36m [2m❯[22m evidence/review/repro-r13-coordinator.test.ts:[2m204:32[22m[39m
+    [90m202|[39m     [35mconst[39m finding [33m=[39m [34msplitFinding[39m(report)[33m;[39m
+    [90m203|[39m     expect(finding.hypothesis).toContain('window-median close ratio is…
+    [90m204|[39m     expect(finding.hypothesis).toContain('window 2026-03-06 to 2026-03…
+    [90m   |[39m                                [31m^[39m
+    [90m205|[39m   })[33m;[39m
+    [90m206|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r13-coordinator.test.ts[2m > [22mR13 coordinator probes: window-range bracket completeness (B-02 candidates)[2m > [22mQ8 check-only window-median ratio carries its window range
+[31m[1mAssertionError[22m: expected 'X declares a 4:1 split ex-date 2026-0…' to contain 'window 2026-03-06 to 2026-03-13'[39m
+
+Expected: [32m"window 2026-03-06 to 2026-03-13"[39m
+Received: [31m"X declares a 4:1 split ex-date 2026-03-10; the window-median close ratio is 1, expected post-split median close 25."[39m
+
+[36m [2m❯[22m evidence/review/repro-r13-coordinator.test.ts:[2m217:32[22m[39m
+    [90m215|[39m     const finding = splitFinding(coreReport(prices, [splitAction(4n, 1…
+    [90m216|[39m     expect(finding.hypothesis).toContain('window-median close ratio is…
+    [90m217|[39m     expect(finding.hypothesis).toContain('window 2026-03-06 to 2026-03…
+    [90m   |[39m                                [31m^[39m
+    [90m218|[39m   })[33m;[39m
+    [90m219|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r13-coordinator.test.ts[2m > [22mR13 coordinator probes: measurement-interval endpoints and zero-median channels[2m > [22mQ15 neutral-leg merge evidence does not describe the jumps as split-like (B-03)
+[31m[1mAssertionError[22m: expected 'Single-day close ratio into 2026-03-1…' not to contain 'split-like jumps'[39m
+
+Expected: [32m"split-like jumps"[39m
+Received: [31m"Single-day close ratio into 2026-03-10; adjacent split-like jumps within one window are reported as one hypothesis (combined window ratio above)."[39m
+
+[36m [2m❯[22m evidence/review/repro-r13-coordinator.test.ts:[2m318:40[22m[39m
+    [90m316|[39m     [34mexpect[39m(legEvidence[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m317|[39m     const neutralLeg = legEvidence.find((e) => e.observed.startsWith('…
+    [90m318|[39m     [34mexpect[39m(neutralLeg[33m.[39mexplanation)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'split-like jumps'[39m)[33m;[39m
+    [90m   |[39m                                        [31m^[39m
+    [90m319|[39m   })[33m;[39m
+    [90m320|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m7 failed[39m[22m[2m | [22m[1m[32m8 passed[39m[22m[90m (15)[39m
+[2m   Start at [22m 10:16:40
+[2m   Duration [22m 855ms[2m (transform 45%, tests 42%, import 12%, worker 1%)[22m
+

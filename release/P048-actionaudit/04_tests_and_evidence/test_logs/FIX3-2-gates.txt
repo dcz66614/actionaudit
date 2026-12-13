@@ -1,0 +1,39 @@
+== FIX3-2 gates 2026-12-13T05:02:57Z ==
+$ npm run typecheck
+exit=0
+
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+$ npm run test
+exit=0
+[2m   Duration [22m 16.18s[2m (tests 79%, transform 10%, import 10%, worker 1%)[22m
+
+[2m    Isolate [22m [33m30 workers spawned[39m[2m · ~578ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~5.20s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+$ npm run build
+exit=0
+dist/index.html                         0.40 kB │ gzip:  0.27 kB
+dist/assets/audit.worker-JbkowrmE.js  106.94 kB
+dist/assets/index-DWlRpKQ2.css          7.78 kB │ gzip:  2.28 kB
+dist/assets/index-BHalvyRJ.js         299.05 kB │ gzip: 97.14 kB
+✓ built in 2.57s
+$ npm run verify:fixtures
+exit=0
+PASS types.ts DEFAULT_AUDIT_CONFIG priceTolerancePct 8
+PASS types.ts DEFAULT_AUDIT_CONFIG volumeSupportTolerancePct 45
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionPriceTolerancePct 0.1
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionVolumeTolerancePct 0.5
+verify:fixtures OK (all checks passed)
+$ npm run test:e2e
+exit=0
+  ✓  16 tests/privacy/perf.spec.ts:113:1 › perf: 250,000 intraday rows audit within 8s (14.8s)
+  ✓  17 tests/privacy/storage.spec.ts:17:1 › privacy: audit leaves browser storage empty (1.0s)
+  ✓  18 tests/privacy/storage.spec.ts:56:1 › privacy: no storage/telemetry literals in src or dist (387ms)
+
+  18 passed (45.8s)
+$ npx vitest run --config evidence/review/vitest.repro-r3.config.ts
+exit=1
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m26 passed[39m[22m[90m (28)[39m

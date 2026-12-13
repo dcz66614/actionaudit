@@ -1,0 +1,4 @@
+symbol,session_date,timestamp,session,open,high,low,close,volume
+SYNTH,2026-03-10,2026-03-10T09:30:00-04:00,regular,100,102,99,101,100000
+SYNTH,2026-03-10,2026-03-10T12:00:00-04:00,unknown,101,104,100,103,30000
+SYNTH,2026-03-10,2026-03-10T15:30:00-04:00,regular,101,103,100,102,50000

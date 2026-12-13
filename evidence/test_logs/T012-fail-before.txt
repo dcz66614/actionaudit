@@ -1,0 +1,17 @@
+T012 fail-before (pre-implementation) 2026-12-13T02:37:11Z
+$ npm run test:e2e
+
+> actionaudit@0.1.0 test:e2e
+> playwright test
+
+Error: No tests found
+
+exit=1
+
+$ npm run verify:fixtures
+npm error Missing script: "verify:fixtures"
+npm error
+npm error To see a list of scripts, run:
+npm error   npm run
+npm error A complete log of this run can be found in: /home/hatch/workspace/tmp-cache/npm/_logs/2026-12-13T02_37_15_377Z-debug-0.log
+exit=1

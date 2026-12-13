@@ -1,0 +1,15 @@
+=== typecheck ===
+
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+exit=0
+=== test ===
+[2m Test Files [22m [1m[32m30 passed[39m[22m[90m (30)[39m
+[2m      Tests [22m [1m[32m262 passed[39m[22m[90m (262)[39m
+=== build ===
+dist/assets/index-KoI1QxFP.js         298.34 kB │ gzip: 96.89 kB
+✓ built in 2.45s
+=== verify:fixtures ===
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionVolumeTolerancePct 0.5
+verify:fixtures OK (all checks passed)

@@ -1,0 +1,44 @@
+# T004 fail-before 2026-12-13T00:53:03Z — csv/validate tests written before implementation
+
+> actionaudit@0.1.0 test
+> vitest run tests/unit/csv-parse.test.ts tests/unit/validate.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-t001[39m
+
+ [31m❯[39m tests/unit/validate.test.ts [2m([22m[2m0 test[22m[2m)[22m
+ [31m❯[39m tests/unit/csv-parse.test.ts [2m([22m[2m0 test[22m[2m)[22m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/unit/csv-parse.test.ts[2m [ tests/unit/csv-parse.test.ts ][22m
+[31m[1mError[22m: Cannot find module '../../src/io/csv' imported from /home/hatch/workspace/p048-establishment-t001/tests/unit/csv-parse.test.ts[39m
+[36m [2m❯[22m tests/unit/csv-parse.test.ts:[2m4:1[22m[39m
+    [90m  2|[39m [35mimport[39m { join } [35mfrom[39m [32m'node:path'[39m[33m;[39m
+    [90m  3|[39m [35mimport[39m { describe[33m,[39m expect[33m,[39m it } [35mfrom[39m [32m'vitest'[39m[33m;[39m
+    [90m  4|[39m [35mimport[39m {
+    [90m   |[39m [31m^[39m
+    [90m  5|[39m   parseActionsCsv[33m,[39m
+    [90m  6|[39m   parseIntradayCsv[33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/validate.test.ts[2m [ tests/unit/validate.test.ts ][22m
+[31m[1mError[22m: Cannot find module '../../src/core/validate' imported from /home/hatch/workspace/p048-establishment-t001/tests/unit/validate.test.ts[39m
+[36m [2m❯[22m tests/unit/validate.test.ts:[2m4:1[22m[39m
+    [90m  2|[39m [35mimport[39m [33mDecimal[39m [35mfrom[39m [32m'decimal.js'[39m[33m;[39m
+    [90m  3|[39m import type { CorporateAction, IntradayBar, PriceRow } from '../../src…
+    [90m  4|[39m import { validateActions, validateIntradayRows, validatePriceRows } fr…
+    [90m   |[39m [31m^[39m
+    [90m  5|[39m
+    [90m  6|[39m [35mfunction[39m [34mprice[39m(overrides[33m:[39m [33mPartial[39m[33m<[39m[33mPriceRow[39m[33m>[39m [33m=[39m {})[33m:[39m [33mPriceRow[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [2mno tests[22m
+[2m   Start at [22m 00:53:04
+[2m   Duration [22m 1.39s[2m (worker 97%, environment 3%)[22m
+
+exit=1

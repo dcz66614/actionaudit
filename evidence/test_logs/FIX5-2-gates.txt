@@ -1,0 +1,61 @@
+== FIX5-2 gates 2026-12-13T06:10:45Z ==
+$ npm run typecheck
+
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+exit=0
+$ npm run test
+ Test Files  39 passed (39)
+      Tests  394 passed (394)
+   Start at  06:11:04
+   Duration  25.41s (tests 81%, import 13%, worker 3%, transform 3%)
+
+    Isolate  39 workers spawned · ~762ms startup each (spawn + environment, per file)
+             at least ~9.15s faster with isolate: false — reuses workers across files instead of one per file
+
+exit=0
+$ npm run build
+✓ 42 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                         0.40 kB │ gzip:  0.27 kB
+dist/assets/audit.worker-DxLGFjOo.js  113.83 kB
+dist/assets/index-DWlRpKQ2.css          7.78 kB │ gzip:  2.28 kB
+dist/assets/index-CLKwIEUJ.js         299.16 kB │ gzip: 97.17 kB
+✓ built in 3.60s
+exit=0
+$ npm run verify:fixtures
+PASS types.ts LIMITS maxActionRows 10000
+PASS types.ts LIMITS maxIntradayRows 250000
+PASS types.ts LIMITS maxFileBytes 25 MiB
+PASS types.ts DEFAULT_AUDIT_CONFIG priceTolerancePct 8
+PASS types.ts DEFAULT_AUDIT_CONFIG volumeSupportTolerancePct 45
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionPriceTolerancePct 0.1
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionVolumeTolerancePct 0.5
+verify:fixtures OK (all checks passed)
+exit=0
+$ node scripts/verify-privacy.mjs
+PASS no 'analytics' in src/, index.html, dist/ (27 files scanned)
+PASS no 'fetch(' in src/, index.html, dist/ (27 files scanned)
+PASS no 'XMLHttpRequest' in src/, index.html, dist/ (27 files scanned)
+PASS no 'WebSocket' in src/, index.html, dist/ (27 files scanned)
+PASS no 'EventSource' in src/, index.html, dist/ (27 files scanned)
+PASS no 'document.cookie' in src/, index.html, dist/ (27 files scanned)
+PASS no 'caches' in src/, index.html, dist/ (27 files scanned)
+verify-privacy OK (no storage/telemetry literals)
+exit=0
+$ npm run test:e2e
+  ✓   9 tests/e2e/audit-flow.spec.ts:207:3 › ActionAudit main path (Plan §6.3) › flow 9: cancel during read, re-run with another profile — last run wins (4.2s)
+  ✓  10 tests/e2e/audit-flow.spec.ts:234:3 › ActionAudit main path (Plan §6.3) › flow 10: import race — large then small file, manifest keeps both (2.4s)
+  ✓  11 tests/e2e/audit-flow.spec.ts:258:3 › ActionAudit main path (Plan §6.3) › flow 11: demo load and manual pick share the load generation — last selection wins (4.8s)
+  ✓  12 tests/e2e/audit-flow.spec.ts:293:3 › ActionAudit main path (Plan §6.3) › flow 12: findings count matches the rendered rows beyond one page (2.1s)
+  ✓  13 tests/privacy/network.spec.ts:19:1 › privacy: full audit + exports make zero external requests (2.7s)
+  ✓  14 tests/privacy/network.spec.ts:71:1 › privacy: exported HTML opened via file:// makes zero network requests (2.6s)
+  ✓  15 tests/privacy/perf.spec.ts:99:1 › perf: 50,000 daily rows audit within 5s (7.3s)
+  ✓  16 tests/privacy/perf.spec.ts:113:1 › perf: 250,000 intraday rows audit within 8s (26.0s)
+  ✓  17 tests/privacy/storage.spec.ts:17:1 › privacy: audit leaves browser storage empty (1.5s)
+  ✓  18 tests/privacy/storage.spec.ts:56:1 › privacy: no storage/telemetry literals in src or dist (252ms)
+
+  18 passed (1.2m)
+exit=0

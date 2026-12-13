@@ -1,0 +1,193 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-r10[39m
+
+ [31m❯[39m evidence/review/repro-r10-coordinator.test.ts [2m([22m[2m15 tests[22m[2m | [22m[31m9 failed[39m[2m)[22m[32m 102[2mms[22m[39m
+   [31m❯[39m R10 coordinator repro: candidate defects (failure = defect reproduced) [2m(9)[22m
+[31m     [31m×[31m E-01a recorded split ACTION_RECORD qualifies the first trading day after a currency-conflict drop[39m[32m 29[2mms[22m[39m
+[31m     [31m×[31m E-01b recorded split ACTION_RECORD qualifies the first trading day after a bad-numeric drop[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m E-02 a joint finding names the sibling unknown category instead of claiming completeness[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m E-03 a displayed joint per-event multiplier discloses the common-basis assumption[39m[32m 4[2mms[22m[39m
+[31m     [31m×[31m E-03b a displayed joint per-event D under UNKNOWN semantics discloses the assumption[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m E-04 a declared currency conflict identifies the conflicting rows[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m X-01 two undeclared cash rows are not summed into a proven undeclared subtotal[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m X-02 a zero pre-split median still discloses common-basis reliance (core API)[39m[32m 3[2mms[22m[39m
+[31m     [31m×[31m X-03 a merged single-day ratio spanning a dropped-row gap does not claim a single day[39m[32m 10[2mms[22m[39m
+   [32m✓[39m R10 coordinator controls (expected to pass) [2m(6)[22m
+     [32m✓[39m C1 Worker conflict interior drop gates the merged hypothesis and dates the event to the drop[32m 8[2mms[22m[39m
+     [32m✓[39m C2 a sibling proven-negative contradiction is named in the joint evidence[32m 1[2mms[22m[39m
+     [32m✓[39m C3 a currency-conflict price drop inside the distribution interval downgrades and is named[32m 20[2mms[22m[39m
+     [32m✓[39m C4 a reliably typed split dropped for a bad ratio makes the stripped factor unknown[32m 1[2mms[22m[39m
+     [32m✓[39m C5 an all-undeclared CONSISTENT distribution discloses the assumption and qualifies completeness[32m 1[2mms[22m[39m
+     [32m✓[39m C6 serialization is byte-identical across runs on the joint-unknown scenario[32m 2[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 9 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r10-coordinator.test.ts[2m > [22mR10 coordinator repro: candidate defects (failure = defect reproduced)[2m > [22mE-01a recorded split ACTION_RECORD qualifies the first trading day after a currency-conflict drop
+[31m[1mAssertionError[22m: expected 'The corporate action record declares …' not to contain 'first trading day on or after the ex-…'[39m
+
+Expected: [32m"first trading day on or after the ex-date in the price data is 2026-03-11"[39m
+Received: [31m"[7mThe corporate action record declares a stock_split ex-date 2026-03-10. The [27mfirst trading day on or after the ex-date in the price data is 2026-03-11[7m.[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r10-coordinator.test.ts:[2m96:36[22m[39m
+    [90m 94|[39m     // The supplied price data contains a March 10 observation; the ev…
+    [90m 95|[39m     [90m// must not call March 11 the first trading day in the price data.[39m
+    [90m 96|[39m     expect(record.explanation).not.toContain('first trading day on or …
+    [90m   |[39m                                    [31m^[39m
+    [90m 97|[39m     [34mexpect[39m(record[33m.[39mexplanation)[33m.[39m[34mtoMatch[39m([36m/surviving|usable|dropped/[39m)[33m;[39m
+    [90m 98|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r10-coordinator.test.ts[2m > [22mR10 coordinator repro: candidate defects (failure = defect reproduced)[2m > [22mE-01b recorded split ACTION_RECORD qualifies the first trading day after a bad-numeric drop
+[31m[1mAssertionError[22m: expected 'The corporate action record declares …' not to contain 'first trading day on or after the ex-…'[39m
+
+Expected: [32m"first trading day on or after the ex-date in the price data is 2026-03-11"[39m
+Received: [31m"[7mThe corporate action record declares a stock_split ex-date 2026-03-10. The [27mfirst trading day on or after the ex-date in the price data is 2026-03-11[7m.[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r10-coordinator.test.ts:[2m106:36[22m[39m
+    [90m104|[39m     const finding = report.findings.find((f) => f.category === 'SPLIT'…
+    [90m105|[39m     const record = finding.supportingEvidence.find((e) => e.formulaId …
+    [90m106|[39m     expect(record.explanation).not.toContain('first trading day on or …
+    [90m   |[39m                                    [31m^[39m
+    [90m107|[39m     [34mexpect[39m(record[33m.[39mexplanation)[33m.[39m[34mtoMatch[39m([36m/surviving|usable|dropped/[39m)[33m;[39m
+    [90m108|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r10-coordinator.test.ts[2m > [22mR10 coordinator repro: candidate defects (failure = defect reproduced)[2m > [22mE-02 a joint finding names the sibling unknown category instead of claiming completeness
+[31m[1mAssertionError[22m: expected 'The distribution inputs and semantics…' not to contain 'declarations are complete'[39m
+
+Expected: [32m"declarations are complete"[39m
+Received: [31m"[7mThe distribution inputs and semantics [27mdeclarations are complete[7m.[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r10-coordinator.test.ts:[2m117:51[22m[39m
+    [90m115|[39m     [35mconst[39m finding [33m=[39m [34mdistFinding[39m(report)[33m;[39m
+    [90m116|[39m     [34mexpect[39m(finding[33m.[39mstatus)[33m.[39m[34mtoBe[39m([32m'INDETERMINATE'[39m)[33m;[39m
+    [90m117|[39m     expect(finding.missingEvidence.join(' ')).not.toContain('declarati…
+    [90m   |[39m                                                   [31m^[39m
+    [90m118|[39m     [34mexpect[39m(finding[33m.[39mmissingEvidence[33m.[39m[34mjoin[39m([32m' '[39m))[33m.[39m[34mtoMatch[39m([36m/unknown/[39m)[33m;[39m
+    [90m119|[39m     [34mexpect[39m(finding[33m.[39mmissingEvidence[33m.[39m[34mjoin[39m([32m' '[39m))[33m.[39m[34mtoContain[39m([32m'2026-03-11'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r10-coordinator.test.ts[2m > [22mR10 coordinator repro: candidate defects (failure = defect reproduced)[2m > [22mE-03 a displayed joint per-event multiplier discloses the common-basis assumption
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m evidence/review/repro-r10-coordinator.test.ts:[2m132:23[22m[39m
+    [90m130|[39m     [35mconst[39m disclosed [33m=[39m report[33m.[39mlimitations[33m.[39m[34mjoin[39m([32m' '[39m)[33m.[39m[34mincludes[39m([33mASSUMPTION[39m)
+    [90m131|[39m       || finding.missingEvidence.join(' ').includes('common currency b…
+    [90m132|[39m     [34mexpect[39m(disclosed)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                       [31m^[39m
+    [90m133|[39m   })[33m;[39m
+    [90m134|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r10-coordinator.test.ts[2m > [22mR10 coordinator repro: candidate defects (failure = defect reproduced)[2m > [22mE-03b a displayed joint per-event D under UNKNOWN semantics discloses the assumption
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m evidence/review/repro-r10-coordinator.test.ts:[2m147:23[22m[39m
+    [90m145|[39m     [35mconst[39m disclosed [33m=[39m report[33m.[39mlimitations[33m.[39m[34mjoin[39m([32m' '[39m)[33m.[39m[34mincludes[39m([33mASSUMPTION[39m)
+    [90m146|[39m       || finding.missingEvidence.join(' ').includes('common currency b…
+    [90m147|[39m     [34mexpect[39m(disclosed)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                       [31m^[39m
+    [90m148|[39m   })[33m;[39m
+    [90m149|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r10-coordinator.test.ts[2m > [22mR10 coordinator repro: candidate defects (failure = defect reproduced)[2m > [22mE-04 a declared currency conflict identifies the conflicting rows
+[31m[1mAssertionError[22m: expected 'Conflicting currencies (EUR, USD) pre…' to contain 'actions:actions.csv:2'[39m
+
+Expected: [32m"actions:actions.csv:2"[39m
+Received: [31m"Conflicting currencies (EUR, USD) prevent comparing amounts with prices."[39m
+
+[36m [2m❯[22m evidence/review/repro-r10-coordinator.test.ts:[2m156:41[22m[39m
+    [90m154|[39m     const b = distFinding(coreReport(usdEndpoint, [action('cash_divide…
+    [90m155|[39m     // Audit A: the USD participant is the action row; audit B: the en…
+    [90m156|[39m     expect(a.missingEvidence.join(' ')).toContain('actions:actions.csv…
+    [90m   |[39m                                         [31m^[39m
+    [90m157|[39m     expect(b.missingEvidence.join(' ')).toContain('prices:prices.csv:3…
+    [90m158|[39m     [34mexpect[39m(a[33m.[39mmissingEvidence[33m.[39m[34mjoin[39m([32m' '[39m))[33m.[39m[34mtoContain[39m([32m'USD'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r10-coordinator.test.ts[2m > [22mR10 coordinator repro: candidate defects (failure = defect reproduced)[2m > [22mX-01 two undeclared cash rows are not summed into a proven undeclared subtotal
+[31m[1mAssertionError[22m: expected 'cashDividend=EUR 2 + undeclared 2, or…' not to contain 'undeclared 2'[39m
+
+Expected: [32m"undeclared 2"[39m
+Received: [31m"cashDividend=EUR 2 + undeclared 2, ordinary=not computable (currency not declared for actions:actions.csv:3, actions:actions.csv:4), capitalGain=0, returnOfCapital=0, unknown=0"[39m
+
+[36m [2m❯[22m evidence/review/repro-r10-coordinator.test.ts:[2m174:33[22m[39m
+    [90m172|[39m     // Two rows with undeclared currency are not a proven same-currenc…
+    [90m173|[39m     [90m// presenting their sum as "undeclared 2" states an unproven total.[39m
+    [90m174|[39m     [34mexpect[39m(record[33m.[39mobserved)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'undeclared 2'[39m)[33m;[39m
+    [90m   |[39m                                 [31m^[39m
+    [90m175|[39m   })[33m;[39m
+    [90m176|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r10-coordinator.test.ts[2m > [22mR10 coordinator repro: candidate defects (failure = defect reproduced)[2m > [22mX-02 a zero pre-split median still discloses common-basis reliance (core API)
+[31m[1mAssertionError[22m: expected 0 to be undefined[39m
+
+[32m- Expected:[39m
+undefined
+
+[31m+ Received:[39m
+Decimal {
+  "constructor": [Function Decimal],
+  "d": [
+    0,
+  ],
+  "e": 0,
+  "s": 1,
+}
+
+[36m [2m❯[22m evidence/review/repro-r10-coordinator.test.ts:[2m189:39[22m[39m
+    [90m187|[39m     [35mconst[39m check [33m=[39m [34mcheckSplitEvent[39m(prices[33m,[39m split[33m,[39m [33mCONFIG[39m)[33m;[39m
+    [90m188|[39m     [34mexpect[39m(check[33m.[39mexpectedPostClose)[33m.[39m[34mtoBeDefined[39m()[33m;[39m
+    [90m189|[39m     [34mexpect[39m(check[33m.[39mprice[33m.[39mobservedRatio)[33m.[39m[34mtoBeUndefined[39m()[33m;[39m
+    [90m   |[39m                                       [31m^[39m
+    [90m190|[39m     [35mconst[39m report [33m=[39m [34mcoreReport[39m(prices[33m,[39m [split])[33m;[39m
+    [90m191|[39m     const finding = report.findings.find((f) => f.category === 'SPLIT'…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r10-coordinator.test.ts[2m > [22mR10 coordinator repro: candidate defects (failure = defect reproduced)[2m > [22mX-03 a merged single-day ratio spanning a dropped-row gap does not claim a single day
+[31m[1mAssertionError[22m: expected 'Single-day close ratio into 2026-03-1…' to match /dropped|gap|surviving/[39m
+
+[32m- Expected:[39m
+/dropped|gap|surviving/
+
+[31m+ Received:[39m
+"Single-day close ratio into 2026-03-11; adjacent split-like jumps within one window are reported as one hypothesis (combined window ratio above)."
+
+[36m [2m❯[22m evidence/review/repro-r10-coordinator.test.ts:[2m218:34[22m[39m
+    [90m216|[39m     // row; calling it a single-day ratio without qualification overst…
+    [90m217|[39m     const gapRatio = singleDay.find((e) => e.explanation.includes('202…
+    [90m218|[39m     [34mexpect[39m(gapRatio[33m.[39mexplanation)[33m.[39m[34mtoMatch[39m([36m/dropped|gap|surviving/[39m)[33m;[39m
+    [90m   |[39m                                  [31m^[39m
+    [90m219|[39m   })[33m;[39m
+    [90m220|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m9 failed[39m[22m[2m | [22m[1m[32m6 passed[39m[22m[90m (15)[39m
+[2m   Start at [22m 08:43:16
+[2m   Duration [22m 536ms[2m (tests 42%, transform 35%, import 21%, worker 2%)[22m
+

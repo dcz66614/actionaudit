@@ -1,0 +1,200 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-r8[39m
+
+ [31m❯[39m evidence/review/repro-r8-astra.test.ts [2m([22m[2m10 tests[22m[2m | [22m[31m9 failed[39m[2m)[22m[32m 60[2mms[22m[39m
+   [31m❯[39m R8 Astra G-01 unstated currency in deterministic formulas [2m(3)[22m
+[31m     [31m×[31m unstated cash 2 minus EUR capital gain 3 proves no contradiction[39m[32m 25[2mms[22m[39m
+[31m     [31m×[31m unstated cash 2 with EUR capital gain 1 does not yield CONSISTENT[39m[32m 5[2mms[22m[39m
+[31m     [31m×[31m unstated cash 4 with EUR capital gain 1 does not yield CONFIRMED[39m[32m 2[2mms[22m[39m
+   [31m❯[39m R8 Astra G-02 category totals summed across currencies [2m(2)[22m
+[31m     [31m×[31m USD 2 + EUR 3 cash is not presented as a single definite total 5[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m USD 2 + EUR 3 ROC is not presented as a single definite total 5[39m[32m 2[2mms[22m[39m
+   [31m❯[39m R8 Astra G-03 core API missing amount zero-substituted [2m(1)[22m
+[31m     [31m×[31m a usable cash record without an amount is not presented as cashDividend=0, ordinary=-3[39m[32m 1[2mms[22m[39m
+   [31m❯[39m R8 Astra G-04 core interpretations expose unprovable distributionAmount [2m(1)[22m
+[31m     [31m×[31m a dropped cash row leaves interpretation amounts undefined, not usable subtotals[39m[32m 3[2mms[22m[39m
+   [31m❯[39m R8 Astra G-05 unknown-type dropped row and split stripping [2m(1)[22m
+[31m     [31m×[31m a possibly-split dropped row leaves the stripped multiplier unknown[39m[32m 10[2mms[22m[39m
+   [32m✓[39m R8 Astra G-06 zero-group definition (program behaviour) [2m(1)[22m
+     [32m✓[39m cash = capital gain gives ordinary=0 but TOTAL D = cash, not D=0[32m 3[2mms[22m[39m
+   [31m❯[39m R8 Astra G-07 singular/plural in dropped-row templates [2m(1)[22m
+[31m     [31m×[31m one dropped row is not described with mixed singular/plural verbs[39m[32m 5[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 9 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r8-astra.test.ts[2m > [22mR8 Astra G-01 unstated currency in deterministic formulas[2m > [22munstated cash 2 minus EUR capital gain 3 proves no contradiction
+[31m[1mAssertionError[22m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m evidence/review/repro-r8-astra.test.ts:[2m82:75[22m[39m
+    [90m 80|[39m     [35mconst[39m finding [33m=[39m [34mbyCategory[39m(report[33m,[39m [32m'DISTRIBUTION'[39m[33m,[39m [32m'X'[39m)[[34m0[39m][33m![39m[33m;[39m
+    [90m 81|[39m     [34mexpect[39m(finding[33m.[39mcounterEvidence
+    [90m 82|[39m       .some((e) => e.formulaId === 'DIST.FIELD_SEMANTICS_CONTRADICTION…
+    [90m   |[39m                                                                           [31m^[39m
+    [90m 83|[39m     [34mexpect[39m([34mallText[39m(finding))[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'derivedOrdinary=-1'[39m)[33m;[39m
+    [90m 84|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r8-astra.test.ts[2m > [22mR8 Astra G-01 unstated currency in deterministic formulas[2m > [22munstated cash 2 with EUR capital gain 1 does not yield CONSISTENT
+[31m[1mAssertionError[22m: expected 'CONSISTENT' to be 'INDETERMINATE' // Object.is equality[39m
+
+Expected: [32m"INDETERMINATE"[39m
+Received: [31m"CONSISTENT"[39m
+
+[36m [2m❯[22m evidence/review/repro-r8-astra.test.ts:[2m99:28[22m[39m
+    [90m 97|[39m     [90m// Without a proven common currency basis the 0.98 match[39m
+    [90m 98|[39m     [90m// proves nothing; the conclusion must stay indeterminate.[39m
+    [90m 99|[39m     [34mexpect[39m(finding[33m.[39mstatus)[33m.[39m[34mtoBe[39m([32m'INDETERMINATE'[39m)[33m;[39m
+    [90m   |[39m                            [31m^[39m
+    [90m100|[39m   })[33m;[39m
+    [90m101|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r8-astra.test.ts[2m > [22mR8 Astra G-01 unstated currency in deterministic formulas[2m > [22munstated cash 4 with EUR capital gain 1 does not yield CONFIRMED
+[31m[1mAssertionError[22m: expected 'CONFIRMED_INCONSISTENCY' to be 'INDETERMINATE' // Object.is equality[39m
+
+Expected: [32m"INDETERMINATE"[39m
+Received: [31m"CONFIRMED_INCONSISTENCY"[39m
+
+[36m [2m❯[22m evidence/review/repro-r8-astra.test.ts:[2m113:28[22m[39m
+    [90m111|[39m     ][33m,[39m [33mINCLUDES[39m)[33m;[39m
+    [90m112|[39m     [35mconst[39m finding [33m=[39m [34mbyCategory[39m(report[33m,[39m [32m'DISTRIBUTION'[39m[33m,[39m [32m'X'[39m)[[34m0[39m][33m![39m[33m;[39m
+    [90m113|[39m     [34mexpect[39m(finding[33m.[39mstatus)[33m.[39m[34mtoBe[39m([32m'INDETERMINATE'[39m)[33m;[39m
+    [90m   |[39m                            [31m^[39m
+    [90m114|[39m   })[33m;[39m
+    [90m115|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r8-astra.test.ts[2m > [22mR8 Astra G-02 category totals summed across currencies[2m > [22mUSD 2 + EUR 3 cash is not presented as a single definite total 5
+[31m[1mAssertionError[22m: expected 'cashDividend=5, ordinary=not computab…' not to contain 'cashDividend=5'[39m
+
+Expected: [32m"cashDividend=5"[39m
+Received: [31m"cashDividend=5[7m, ordinary=not computable (conflicting currencies), capitalGain=1, returnOfCapital=0, unknown=0[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r8-astra.test.ts:[2m131:33[22m[39m
+    [90m129|[39m     [35mconst[39m finding [33m=[39m [34mbyCategory[39m(report[33m,[39m [32m'DISTRIBUTION'[39m[33m,[39m [32m'X'[39m)[[34m0[39m][33m![39m[33m;[39m
+    [90m130|[39m     const record = finding.supportingEvidence.find((e) => e.formulaId …
+    [90m131|[39m     [34mexpect[39m(record[33m.[39mobserved)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'cashDividend=5'[39m)[33m;[39m
+    [90m   |[39m                                 [31m^[39m
+    [90m132|[39m   })[33m;[39m
+    [90m133|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r8-astra.test.ts[2m > [22mR8 Astra G-02 category totals summed across currencies[2m > [22mUSD 2 + EUR 3 ROC is not presented as a single definite total 5
+[31m[1mAssertionError[22m: expected '5' not to be '5' // Object.is equality[39m
+[36m [2m❯[22m evidence/review/repro-r8-astra.test.ts:[2m147:30[22m[39m
+    [90m145|[39m     [35mconst[39m finding [33m=[39m [34mbyCategory[39m(report[33m,[39m [32m'DISTRIBUTION'[39m[33m,[39m [32m'X'[39m)[[34m0[39m][33m![39m[33m;[39m
+    [90m146|[39m     const roc = finding.supportingEvidence.find((e) => e.formulaId ===…
+    [90m147|[39m     [34mexpect[39m(roc[33m.[39mobserved)[33m.[39mnot[33m.[39m[34mtoBe[39m([32m'5'[39m)[33m;[39m
+    [90m   |[39m                              [31m^[39m
+    [90m148|[39m   })[33m;[39m
+    [90m149|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r8-astra.test.ts[2m > [22mR8 Astra G-03 core API missing amount zero-substituted[2m > [22ma usable cash record without an amount is not presented as cashDividend=0, ordinary=-3
+[31m[1mAssertionError[22m: expected 'cashDividend=0, ordinary=-3, capitalG…' not to contain 'cashDividend=0'[39m
+
+Expected: [32m"cashDividend=0"[39m
+Received: [31m"cashDividend=0[7m, ordinary=-3, capitalGain=3, returnOfCapital=0, unknown=0[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r8-astra.test.ts:[2m179:33[22m[39m
+    [90m177|[39m     [35mconst[39m check [33m=[39m checks[[34m0[39m][33m![39m[33m;[39m
+    [90m178|[39m     const record = check.supportingEvidence.find((e) => e.formulaId ==…
+    [90m179|[39m     [34mexpect[39m(record[33m.[39mobserved)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'cashDividend=0'[39m)[33m;[39m
+    [90m   |[39m                                 [31m^[39m
+    [90m180|[39m     [34mexpect[39m(record[33m.[39mobserved)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'ordinary=-3'[39m)[33m;[39m
+    [90m181|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r8-astra.test.ts[2m > [22mR8 Astra G-04 core interpretations expose unprovable distributionAmount[2m > [22ma dropped cash row leaves interpretation amounts undefined, not usable subtotals
+[31m[1mAssertionError[22m: expected 1 to be undefined[39m
+
+[32m- Expected:[39m
+undefined
+
+[31m+ Received:[39m
+Decimal {
+  "constructor": [Function Decimal],
+  "d": [
+    1,
+  ],
+  "e": 0,
+  "s": 1,
+}
+
+[36m [2m❯[22m evidence/review/repro-r8-astra.test.ts:[2m198:49[22m[39m
+    [90m196|[39m     [35mconst[39m check [33m=[39m checks[[34m0[39m][33m![39m[33m;[39m
+    [90m197|[39m     [35mfor[39m ([35mconst[39m interpretation [35mof[39m check[33m.[39minterpretations) {
+    [90m198|[39m       [34mexpect[39m(interpretation[33m.[39mdistributionAmount)[33m.[39m[34mtoBeUndefined[39m()[33m;[39m
+    [90m   |[39m                                                 [31m^[39m
+    [90m199|[39m     }
+    [90m200|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r8-astra.test.ts[2m > [22mR8 Astra G-05 unknown-type dropped row and split stripping[2m > [22ma possibly-split dropped row leaves the stripped multiplier unknown
+[31m[1mAssertionError[22m: expected 'X distribution ex-date 2026-03-10: ob…' not to contain 'after stripping the in-interval split…'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- after stripping the in-interval split factor 1.96[39m
+[31m+ X distribution ex-date 2026-03-10: observed Adj Close multiplier 0.98, distribution multiplier after stripping the in-interval split factor 1.96 (ordinary 2, capital gain 0, usable records only (dropped rows may add unknown amounts)).[39m
+[31m+ cashDividend=2, ordinary=2, capitalGain=0, returnOfCapital=0, unknown=0 (usable records only; dropped rows may add unknown amounts) Cash distribution records declare distributions on 2026-03-10; same-day records are merged. The cash_dividend records transcribe a Dividends field that already includes capital gains. The ordinary amount is derived by subtracting the capital-gain total. The amounts sum only the usable records; dropped rows may add unknown amounts.[39m
+[31m+ 0.98 F_prev = AdjClose/Close = 0.98 and F_ex = 1, so m_observed = F_prev/F_ex.[39m
+[31m+ 1.96 Split(s) in the observation interval contribute a factor of 1/2 to m_observed; stripping it gives m_dist = m_observed × 2 = 1.96.[39m
+[31m+ UNKNOWN_ACTION_TYPE at actions:actions.csv:3 1 dropped action row(s) falls in the interval and were dropped during parsing or validation, so the total distribution amount across the observation interval is unknown and the interval comparison cannot be completed.[39m
+[31m+ 1 dropped action row(s) falls in the interval and were dropped before the audit (UNKNOWN_ACTION_TYPE); whether the unknown-type rows (actions:actions.csv:3) involve a cash distribution for 2026-03-10 is unknown.[39m
+[31m+ Consistency with the INCLUDES_CAPITAL_GAINS declaration cannot be verified for ex-date 2026-03-10 since the cash and capital-gain totals are unknown because dropped rows may add to the cash and capital-gain totals.[39m
+
+[36m [2m❯[22m evidence/review/repro-r8-astra.test.ts:[2m218:34[22m[39m
+    [90m216|[39m     [90m// The mistyped row may be a further split record, so the[39m
+    [90m217|[39m     [90m// known 2:1 factor is not provably the complete factor.[39m
+    [90m218|[39m     expect(allText(finding)).not.toContain('after stripping the in-int…
+    [90m   |[39m                                  [31m^[39m
+    [90m219|[39m     [35mconst[39m stripped [33m=[39m finding[33m.[39msupportingEvidence
+    [90m220|[39m       [33m.[39m[34mfind[39m((e) [33m=>[39m e[33m.[39mformulaId [33m===[39m [32m'DIST.SPLIT_FACTOR_STRIPPED'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r8-astra.test.ts[2m > [22mR8 Astra G-07 singular/plural in dropped-row templates[2m > [22mone dropped row is not described with mixed singular/plural verbs
+[31m[1mAssertionError[22m: expected 'X distribution ex-date 2026-03-10: ob…' not to contain 'row(s) falls in the interval and were…'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [7mrow(s) falls [27min the [7minterval and were dropped[27m[39m
+[31m+ X distribution ex-date 2026-03-10: observed Adj Close multiplier 0.98 (ordinary 2, capital gain 0, usable records only (dropped rows may add unknown amounts)).[39m
+[31m+ [7mcashDividend=2, ordinary=2, capitalGain=0, returnOfCapital=0, unknown=0 (usable records only; dropped rows may add unknown amounts) Cash distribution records declare distributions on 2026-03-10; same-day records are merged. The cash_dividend records transcribe a Dividends field that already includes capital gains. The ordinary amount is derived by subtract[27min[7mg[27m the [7mcapital-gain total. The amounts sum only the usable records; dropped rows may add unknown amounts.[27m[39m
+[31m+ 0.98 F_prev = AdjClose/Close = 0.98 and F_ex = 1, so m_observed = F_prev/F_ex.[39m
+[31m+ INVALID_NUMBER at actions:actions.csv:3 1 dropped action row(s) falls in the interval and were dropped during parsing or validation, so the total distribution amount across the observation interval is unknown and the interval comparison cannot be completed.[39m
+[31m+ 1 dropped action row(s) falls in the interval and were dropped before the audit (INVALID_NUMBER); the dropped cash amounts for 2026-03-10 are unknown.[39m
+[31m+ Consistency with the INCLUDES_CAPITAL_GAINS declaration cannot be verified for ex-date 2026-03-10 since the cash total is unknown because dropped rows may add to the cash total.[39m
+
+[36m [2m❯[22m evidence/review/repro-r8-astra.test.ts:[2m264:34[22m[39m
+    [90m262|[39m     ][33m,[39m [33mINCLUDES[39m)[33m;[39m
+    [90m263|[39m     [35mconst[39m finding [33m=[39m [34mbyCategory[39m(report[33m,[39m [32m'DISTRIBUTION'[39m[33m,[39m [32m'X'[39m)[[34m0[39m][33m![39m[33m;[39m
+    [90m264|[39m     expect(allText(finding)).not.toContain('row(s) falls in the interv…
+    [90m   |[39m                                  [31m^[39m
+    [90m265|[39m   })[33m;[39m
+    [90m266|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m9 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 07:36:46
+[2m   Duration [22m 717ms[2m (transform 58%, tests 20%, import 17%, worker 4%)[22m
+

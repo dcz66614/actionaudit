@@ -1,0 +1,7 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 tests/privacy/perf.spec.ts:99:1 › perf: 50,000 daily rows audit within 5s (8.1s)
+  ✓  2 tests/privacy/perf.spec.ts:113:1 › perf: 250,000 intraday rows audit within 8s (25.2s)
+
+  2 passed (38.5s)

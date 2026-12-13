@@ -1,0 +1,65 @@
+# T006 gate run 2026-12-13T01:22:51Z
+note: recorded anchors bypass the window-candidate match so recorded contradictions surface with the T005 conclusion; volume support judged against the recorded ratio when a record exists; perturbation sweep test carries an explicit 60s timeout
+$ npm run typecheck
+
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+exit=0
+$ npm run test
+
+> actionaudit@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-t005[39m
+
+ [32m✓[39m tests/unit/validate.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 3593[2mms[22m[39m
+   [32m✓[39m validateIntradayRows [2m(3)[22m
+     [33m[2m✓[22m[39m rejects more than 250,000 intraday rows[33m 3492[2mms[22m[39m
+ [32m✓[39m tests/unit/oracle-parity.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 3813[2mms[22m[39m
+   [32m✓[39m independent Python oracle parity (T003) [2m(14)[22m
+     [33m[2m✓[22m[39m is deterministic: repeated oracle runs are byte-identical[33m 364[2mms[22m[39m
+     [33m[2m✓[22m[39m aggregates AA-07 sessions by timestamp order when intraday rows are shuffled[33m 326[2mms[22m[39m
+     [33m[2m✓[22m[39m orders bars by actual instant across differing UTC offsets[33m 408[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps file order for bars sharing the same instant[33m 509[2mms[22m[39m
+     [33m[2m✓[22m[39m never confirms a split without an action record (AA-03 guard)[33m 383[2mms[22m[39m
+ [32m✓[39m tests/unit/split-audit.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 727[2mms[22m[39m
+   [32m✓[39m split event checks against fixtures and oracle (T005) [2m(11)[22m
+     [33m[2m✓[22m[39m matches oracle cumulative factors across multiple events[33m 377[2mms[22m[39m
+ [32m✓[39m tests/unit/csv-parse.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 1347[2mms[22m[39m
+   [32m✓[39m prices parsing [2m(12)[22m
+     [33m[2m✓[22m[39m rejects more than 100,000 price rows[33m 1077[2mms[22m[39m
+ [32m✓[39m tests/unit/types-schema.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 199[2mms[22m[39m
+ [32m✓[39m tests/unit/decimal.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 80[2mms[22m[39m
+ [32m✓[39m tests/unit/smoke.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m tests/unit/split-hypothesis.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 9333[2mms[22m[39m
+   [32m✓[39m 1000-case perturbation sweep (T006, seed 20261213) [2m(1)[22m
+     [33m[2m✓[22m[39m never upgrades a no-record jump to CONFIRMED or CONSISTENT[33m 8832[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m      Tests [22m [1m[32m105 passed[39m[22m[90m (105)[39m
+[2m   Start at [22m 01:23:12
+[2m   Duration [22m 10.93s[2m (tests 88%, import 7%, transform 5%, worker 1%)[22m
+
+[2m    Isolate [22m [33m8 workers spawned[39m[2m · ~987ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~1.64s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+exit=0
+$ npm run build
+
+> actionaudit@0.1.0 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 28 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:  0.27 kB
+dist/assets/index-BCPc-QaO.css    0.20 kB │ gzip:  0.17 kB
+dist/assets/index-K8AWmAMj.js   222.84 kB │ gzip: 69.48 kB
+✓ built in 3.30s
+exit=0
+
+perturbation sweep (seed 20261213, 1000 no-record cases): 507 hypotheses detected, 507 SUSPECTED_ANOMALY, 0 INDETERMINATE, 0 CONFIRMED_INCONSISTENCY, 0 CONSISTENT

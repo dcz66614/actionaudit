@@ -1,0 +1,218 @@
+== typecheck ==
+
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+typecheck exit=0
+== unit (incl migrated repro-r10) ==
+
+> actionaudit@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-fix10[39m
+
+ [32m✓[39m tests/unit/oracle-parity.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 4890[2mms[22m[39m
+   [32m✓[39m independent Python oracle parity (T003) [2m(19)[22m
+     [33m[2m✓[22m[39m is deterministic: repeated oracle runs are byte-identical[33m 308[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps file order for bars sharing the same instant[33m 431[2mms[22m[39m
+     [33m[2m✓[22m[39m N-09 missing-amount chain break and AdjClose-independent theory chain agree[33m 497[2mms[22m[39m
+ [32m✓[39m tests/unit/worker.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 8885[2mms[22m[39m
+   [32m✓[39m 1000-case perturbation sweep through the Worker (R-19, seed 20261213) [2m(1)[22m
+     [33m[2m✓[22m[39m never produces a CONFIRMED or CONSISTENT SPLIT finding[33m 8701[2mms[22m[39m
+ [32m✓[39m tests/unit/split-hypothesis.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 8919[2mms[22m[39m
+   [32m✓[39m split-like hypotheses (T006) [2m(10)[22m
+     [33m[2m✓[22m[39m chooses the jump candidate from the window median, in line with the oracle (R-18)[33m 315[2mms[22m[39m
+   [32m✓[39m 1000-case perturbation sweep (T006, seed 20261213) [2m(1)[22m
+     [33m[2m✓[22m[39m never upgrades a no-record jump to CONFIRMED or CONSISTENT[33m 8023[2mms[22m[39m
+ [32m✓[39m tests/unit/validate.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 3183[2mms[22m[39m
+   [32m✓[39m validateIntradayRows [2m(3)[22m
+     [33m[2m✓[22m[39m rejects more than 250,000 intraday rows[33m 3073[2mms[22m[39m
+ [32m✓[39m tests/unit/split-audit.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 1113[2mms[22m[39m
+   [32m✓[39m split event checks against fixtures and oracle (T005) [2m(13)[22m
+     [33m[2m✓[22m[39m matches oracle cumulative factors across multiple events[33m 362[2mms[22m[39m
+     [33m[2m✓[22m[39m matches the oracle on a reverse split[33m 340[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-r5-coordinator.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 1279[2mms[22m[39m
+   [32m✓[39m R5 coordinator: rowCount reconciliation [2m(2)[22m
+     [33m[2m✓[22m[39m Q9 multi-layer rejection beyond the row limit: encountered count is not silently capped[33m 580[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-r4-coordinator.test.ts [2m([22m[2m28 tests[22m[2m)[22m[33m 1708[2mms[22m[39m
+   [32m✓[39m R4 additional probes: file-unavailable split events and rowCount reconciliation [2m(4)[22m
+     [33m[2m✓[22m[39m Q25 manifest rowCount reconciles with parsed + dropped records (usable and rejected files)[33m 515[2mms[22m[39m
+ [32m✓[39m tests/unit/fix5-regressions.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 902[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-r6-coordinator.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 917[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-r8-coordinator.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 784[2mms[22m[39m
+ [32m✓[39m tests/unit/fix6-regressions.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 434[2mms[22m[39m
+ [32m✓[39m tests/unit/audit.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 891[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-r7-astra.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 639[2mms[22m[39m
+ [32m✓[39m tests/unit/fix4-regressions.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 516[2mms[22m[39m
+ [32m✓[39m tests/unit/csv-parse.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 806[2mms[22m[39m
+   [32m✓[39m prices parsing [2m(12)[22m
+     [33m[2m✓[22m[39m rejects more than 100,000 price rows[33m 680[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-r6-astra.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 624[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-r2-dropped.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 592[2mms[22m[39m
+ [32m✓[39m tests/unit/fix8-regressions.test.ts [2m([22m[2m33 tests[22m[2m)[22m[33m 1068[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-r4-astra.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 1125[2mms[22m[39m
+   [32m✓[39m K-01 ragged + unterminated quote defeats per-field reliability [2m(6)[22m
+     [33m[2m✓[22m[39m A: extra leading cell + unterminated last field must downgrade both symbols (split + session)[33m 310[2mms[22m[39m
+ [32m✓[39m tests/unit/fix9-regressions.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 866[2mms[22m[39m
+ [32m✓[39m tests/unit/fix7-regressions.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 416[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-r3-coordinator.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 807[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-r7-coordinator.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 1206[2mms[22m[39m
+ [32m✓[39m tests/unit/distribution-audit.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 597[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-r3-astra.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 669[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-r10-coordinator.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 808[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-r01-r13-r15-splits.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 233[2mms[22m[39m
+ [32m✓[39m tests/unit/fix10-regressions.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 466[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-r5-astra.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 492[2mms[22m[39m
+ [32m✓[39m tests/unit/export-render.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 195[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-r11-r12-r14-traceability.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 126[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-r2-status.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 208[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-r9-coordinator.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 320[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-export-matrix.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 282[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-r02-r03-r05-r06-distributions.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 137[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-hypothesis-duplicates.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 180[2mms[22m[39m
+ [32m✓[39m tests/unit/export.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 323[2mms[22m[39m
+ [32m✓[39m tests/unit/fix3-regressions.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 376[2mms[22m[39m
+ [32m✓[39m tests/unit/session-audit.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 193[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-r2-csv.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 207[2mms[22m[39m
+ [32m✓[39m tests/unit/types-schema.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 78[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-r8-astra.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 170[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-csv-quote-scan.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-export-guard.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m tests/unit/validation-codes.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-r04-r08-r10-r17-sessions.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 80[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-distribution-weekend.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m tests/unit/decimal.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 105[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-r22-r23-r24-input.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-split-rally.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 88[2mms[22m[39m
+ [32m✓[39m tests/unit/repro-decimal-exponent.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m tests/unit/smoke.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m52 passed[39m[22m[90m (52)[39m
+[2m      Tests [22m [1m[32m594 passed[39m[22m[90m (594)[39m
+[2m   Start at [22m 09:04:53
+[2m   Duration [22m 39.69s[2m (tests 74%, import 19%, transform 4%, worker 3%)[22m
+
+[2m    Isolate [22m [33m52 workers spawned[39m[2m · ~932ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~15.23s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+unit exit=0
+== build ==
+
+> actionaudit@0.1.0 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 42 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                         0.40 kB │ gzip:  0.27 kB
+dist/assets/audit.worker-D9LR8sSJ.js  133.42 kB
+dist/assets/index-DWlRpKQ2.css          7.78 kB │ gzip:  2.28 kB
+dist/assets/index-CYDm3ACq.js         299.16 kB │ gzip: 97.17 kB
+✓ built in 7.22s
+build exit=0
+== verify:fixtures ==
+
+> actionaudit@0.1.0 verify:fixtures
+> node scripts/verify-fixtures.mjs
+
+PASS AA-01 fixture.json id
+PASS AA-01 fixture.json config complete
+PASS AA-01 fixture.json expectedStatus in four states
+PASS AA-01 fixture.json derivation present
+PASS AA-01 expected.json == oracle (field for field)
+PASS AA-02 fixture.json id
+PASS AA-02 fixture.json config complete
+PASS AA-02 fixture.json expectedStatus in four states
+PASS AA-02 fixture.json derivation present
+PASS AA-02 expected.json == oracle (field for field)
+PASS AA-03 fixture.json id
+PASS AA-03 fixture.json config complete
+PASS AA-03 fixture.json expectedStatus in four states
+PASS AA-03 fixture.json derivation present
+PASS AA-03 expected.json == oracle (field for field)
+PASS AA-04 fixture.json id
+PASS AA-04 fixture.json config complete
+PASS AA-04 fixture.json expectedStatus in four states
+PASS AA-04 fixture.json derivation present
+PASS AA-04 expected.json == oracle (field for field)
+PASS AA-05 fixture.json id
+PASS AA-05 fixture.json config complete
+PASS AA-05 fixture.json expectedStatus in four states
+PASS AA-05 fixture.json derivation present
+PASS AA-05 expected.json == oracle (field for field)
+PASS AA-06 fixture.json id
+PASS AA-06 fixture.json config complete
+PASS AA-06 fixture.json expectedStatus in four states
+PASS AA-06 fixture.json derivation present
+PASS AA-06 expected.json == oracle (field for field)
+PASS AA-07 fixture.json id
+PASS AA-07 fixture.json config complete
+PASS AA-07 fixture.json expectedStatus in four states
+PASS AA-07 fixture.json derivation present
+PASS AA-07 expected.json == oracle (field for field)
+PASS AA-08 fixture.json id
+PASS AA-08 fixture.json config complete
+PASS AA-08 fixture.json expectedStatus in four states
+PASS AA-08 fixture.json derivation present
+PASS AA-08 expected.json == oracle (field for field)
+PASS types.ts REPORT_SCHEMA_VERSION === 'actionaudit.report/v1'
+PASS audit.ts rawDataModified literal false
+PASS types.ts rawDataModified: false type literal
+PASS types.ts CANDIDATE_SPLIT_RATIOS = 2,3,4,5,10,20 + reciprocals
+PASS types.ts LIMITS maxSymbols 20
+PASS types.ts LIMITS maxPriceRows 100000
+PASS types.ts LIMITS maxActionRows 10000
+PASS types.ts LIMITS maxIntradayRows 250000
+PASS types.ts LIMITS maxFileBytes 25 MiB
+PASS types.ts DEFAULT_AUDIT_CONFIG priceTolerancePct 8
+PASS types.ts DEFAULT_AUDIT_CONFIG volumeSupportTolerancePct 45
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionPriceTolerancePct 0.1
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionVolumeTolerancePct 0.5
+verify:fixtures OK (all checks passed)
+verify exit=0
+== privacy ==
+PASS no 'localStorage' in src/, index.html, dist/ (27 files scanned)
+PASS no 'sessionStorage' in src/, index.html, dist/ (27 files scanned)
+PASS no 'indexedDB' in src/, index.html, dist/ (27 files scanned)
+PASS no 'sendBeacon' in src/, index.html, dist/ (27 files scanned)
+PASS no 'analytics' in src/, index.html, dist/ (27 files scanned)
+PASS no 'fetch(' in src/, index.html, dist/ (27 files scanned)
+PASS no 'XMLHttpRequest' in src/, index.html, dist/ (27 files scanned)
+PASS no 'WebSocket' in src/, index.html, dist/ (27 files scanned)
+PASS no 'EventSource' in src/, index.html, dist/ (27 files scanned)
+PASS no 'document.cookie' in src/, index.html, dist/ (27 files scanned)
+PASS no 'caches' in src/, index.html, dist/ (27 files scanned)
+verify-privacy OK (no storage/telemetry literals)
+privacy exit=0
+== e2e ==
+
+> actionaudit@0.1.0 test:e2e
+> playwright test
+
+
+Running 18 tests using 1 worker
+
+  ✓   1 tests/e2e/audit-flow.spec.ts:32:3 › ActionAudit main path (Plan §6.3) › flow 1: load AA-01 and see a CONSISTENT split finding (2.6s)
+  ✓   2 tests/e2e/audit-flow.spec.ts:43:3 › ActionAudit main path (Plan §6.3) › flow 2: import all three CSV kinds (AA-07) and see a SESSION finding (2.0s)
+  ✓   3 tests/e2e/audit-flow.spec.ts:56:3 › ActionAudit main path (Plan §6.3) › flow 3: change the declared profile (AA-05) and the conclusion changes (2.3s)
+  ✓   4 tests/e2e/audit-flow.spec.ts:74:3 › ActionAudit main path (Plan §6.3) › flow 4: running the audit shows progress, then results replace it (2.9s)
+  ✓   5 tests/e2e/audit-flow.spec.ts:104:3 › ActionAudit main path (Plan §6.3) › flow 5: clicking a finding shows supporting and counter evidence with file:row (1.5s)
+  ✓   6 tests/e2e/audit-flow.spec.ts:120:3 › ActionAudit main path (Plan §6.3) › flow 6: export JSON/HTML/CSV with schema, hash, and exact CSV header (1.7s)
+  ✓   7 tests/e2e/audit-flow.spec.ts:165:3 › ActionAudit main path (Plan §6.3) › flow 7: re-runs show the latest run only (stale requestId never wins) (2.3s)
+  ✓   8 tests/e2e/audit-flow.spec.ts:193:3 › ActionAudit main path (Plan §6.3) › flow 8: unknown session label shows INDETERMINATE (AA-08) (2.6s)
+  ✓   9 tests/e2e/audit-flow.spec.ts:207:3 › ActionAudit main path (Plan §6.3) › flow 9: cancel during read, re-run with another profile — last run wins (4.1s)
+  ✓  10 tests/e2e/audit-flow.spec.ts:234:3 › ActionAudit main path (Plan §6.3) › flow 10: import race — large then small file, manifest keeps both (2.3s)
+  ✓  11 tests/e2e/audit-flow.spec.ts:258:3 › ActionAudit main path (Plan §6.3) › flow 11: demo load and manual pick share the load generation — last selection wins (4.5s)
+  ✓  12 tests/e2e/audit-flow.spec.ts:293:3 › ActionAudit main path (Plan §6.3) › flow 12: findings count matches the rendered rows beyond one page (1.5s)
+  ✓  13 tests/privacy/network.spec.ts:19:1 › privacy: full audit + exports make zero external requests (2.4s)
+  ✓  14 tests/privacy/network.spec.ts:71:1 › privacy: exported HTML opened via file:// makes zero network requests (2.9s)
+  ✓  15 tests/privacy/perf.spec.ts:99:1 › perf: 50,000 daily rows audit within 5s (5.6s)
+  ✓  16 tests/privacy/perf.spec.ts:113:1 › perf: 250,000 intraday rows audit within 8s (22.7s)
+  ✓  17 tests/privacy/storage.spec.ts:17:1 › privacy: audit leaves browser storage empty (5.5s)
+  ✓  18 tests/privacy/storage.spec.ts:56:1 › privacy: no storage/telemetry literals in src or dist (1.8s)
+
+  18 passed (1.3m)
+e2e exit=0

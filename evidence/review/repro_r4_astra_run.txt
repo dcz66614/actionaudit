@@ -1,0 +1,259 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-r4[39m
+
+ [31m❯[39m evidence/review/repro-r4-astra.test.ts [2m([22m[2m12 tests[22m[2m | [22m[31m12 failed[39m[2m)[22m[32m 206[2mms[22m[39m
+   [31m❯[39m K-01 ragged + unterminated quote defeats per-field reliability [2m(6)[22m
+[31m     [31m×[31m A: extra leading cell + unterminated last field must downgrade both symbols (split + session)[39m[32m 50[2mms[22m[39m
+[31m     [31m×[31m B: same row must downgrade CONFIRMED to SUSPECTED for both symbols[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m C: misaligned cash row + unterminated tail must downgrade X distribution[39m[32m 13[2mms[22m[39m
+[31m     [31m×[31m D: misaligned action_type must not be trusted as known cash[39m[32m 22[2mms[22m[39m
+[31m     [31m×[31m E: misaligned intraday row + unterminated tail must downgrade X session[39m[32m 10[2mms[22m[39m
+[31m     [31m×[31m F (coordinator extension): early unterminated quote with cells <= header still misaligns[39m[32m 44[2mms[22m[39m
+   [31m❯[39m K-02 dropped split record still described as nonexistent [2m(2)[22m
+[31m     [31m×[31m validation-dropped split record: hypothesis must not assert no record declares a split[39m[32m 21[2mms[22m[39m
+[31m     [31m×[31m unattributable split row: hypothesis must not assert record absence either[39m[32m 9[2mms[22m[39m
+   [31m❯[39m K-03 synthetic distribution group asserts cash identity for type-unreliable row [2m(1)[22m
+[31m     [31m×[31m type-unreliable sole action row: evidence must not claim cash distribution records[39m[32m 8[2mms[22m[39m
+   [31m❯[39m K-04 file-level unavailability degraded in limitations [2m(1)[22m
+[31m     [31m×[31m limitations name the unavailable file and its rejection code[39m[32m 13[2mms[22m[39m
+   [31m❯[39m K-05 mixed certain/possible coverage collapsed into may-fall [2m(1)[22m
+[31m     [31m×[31m certain and possible dropped rows are described separately[39m[32m 3[2mms[22m[39m
+   [31m❯[39m K-06 unrecognized action_type marked reliable [2m(1)[22m
+[31m     [31m×[31m enum-invalid action_type is not a reliable attribution field[39m[32m 2[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 12 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r4-astra.test.ts[2m > [22mK-01 ragged + unterminated quote defeats per-field reliability[2m > [22mA: extra leading cell + unterminated last field must downgrade both symbols (split + session)
+[31m[1mAssertionError[22m: expected [ 'CONSISTENT' ] to deeply equal [ 'INDETERMINATE' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "INDETERMINATE",[39m
+[31m+   "CONSISTENT",[39m
+[2m  ][22m
+
+[36m [2m❯[22m evidence/review/repro-r4-astra.test.ts:[2m94:44[22m[39m
+    [90m 92|[39m     [90m// 9 cells vs 8-column header: alignment is guesswork even though[39m
+    [90m 93|[39m     [90m// the last field is unterminated; the row may be X's.[39m
+    [90m 94|[39m     [34mexpect[39m([34mstatuses[39m(report[33m,[39m [32m'SPLIT'[39m[33m,[39m [32m'X'[39m))[33m.[39m[34mtoEqual[39m([[32m'INDETERMINATE'[39m])[33m;[39m
+    [90m   |[39m                                            [31m^[39m
+    [90m 95|[39m     [34mexpect[39m([34mstatuses[39m(report[33m,[39m [32m'SPLIT'[39m[33m,[39m [32m'Y'[39m))[33m.[39m[34mtoEqual[39m([[32m'INDETERMINATE'[39m])[33m;[39m
+    [90m 96|[39m     expect(statuses(report, 'SESSION', 'X')).toEqual(['INDETERMINATE']…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r4-astra.test.ts[2m > [22mK-01 ragged + unterminated quote defeats per-field reliability[2m > [22mB: same row must downgrade CONFIRMED to SUSPECTED for both symbols
+[31m[1mAssertionError[22m: expected [ 'CONFIRMED_INCONSISTENCY' ] to deeply equal [ 'SUSPECTED_ANOMALY' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "SUSPECTED_ANOMALY",[39m
+[31m+   "CONFIRMED_INCONSISTENCY",[39m
+[2m  ][22m
+
+[36m [2m❯[22m evidence/review/repro-r4-astra.test.ts:[2m105:44[22m[39m
+    [90m103|[39m       { role: 'actions', fileName: 'actions.csv', text: SPLIT_ACTIONS …
+    [90m104|[39m     ])[33m;[39m
+    [90m105|[39m     expect(statuses(report, 'SPLIT', 'X')).toEqual(['SUSPECTED_ANOMALY…
+    [90m   |[39m                                            [31m^[39m
+    [90m106|[39m     expect(statuses(report, 'SPLIT', 'Y')).toEqual(['SUSPECTED_ANOMALY…
+    [90m107|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r4-astra.test.ts[2m > [22mK-01 ragged + unterminated quote defeats per-field reliability[2m > [22mC: misaligned cash row + unterminated tail must downgrade X distribution
+[31m[1mAssertionError[22m: expected [ 'CONSISTENT' ] to deeply equal [ 'INDETERMINATE' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "INDETERMINATE",[39m
+[31m+   "CONSISTENT",[39m
+[2m  ][22m
+
+[36m [2m❯[22m evidence/review/repro-r4-astra.test.ts:[2m127:51[22m[39m
+    [90m125|[39m       }[33m,[39m
+    [90m126|[39m     ])[33m;[39m
+    [90m127|[39m     expect(statuses(report, 'DISTRIBUTION', 'X')).toEqual(['INDETERMIN…
+    [90m   |[39m                                                   [31m^[39m
+    [90m128|[39m     expect(statuses(report, 'DISTRIBUTION', 'Y')).toEqual(['INDETERMIN…
+    [90m129|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r4-astra.test.ts[2m > [22mK-01 ragged + unterminated quote defeats per-field reliability[2m > [22mD: misaligned action_type must not be trusted as known cash
+[31m[1mAssertionError[22m: expected [ 'CONSISTENT' ] to deeply equal [ 'INDETERMINATE' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "INDETERMINATE",[39m
+[31m+   "CONSISTENT",[39m
+[2m  ][22m
+
+[36m [2m❯[22m evidence/review/repro-r4-astra.test.ts:[2m144:44[22m[39m
+    [90m142|[39m     [90m// 7 cells vs 6-column header with unterminated tail: the[39m
+    [90m143|[39m     [90m// cash_dividend cell is shifted text, not a reliable type.[39m
+    [90m144|[39m     [34mexpect[39m([34mstatuses[39m(report[33m,[39m [32m'SPLIT'[39m[33m,[39m [32m'X'[39m))[33m.[39m[34mtoEqual[39m([[32m'INDETERMINATE'[39m])[33m;[39m
+    [90m   |[39m                                            [31m^[39m
+    [90m145|[39m     [34mexpect[39m([34mstatuses[39m(report[33m,[39m [32m'SPLIT'[39m[33m,[39m [32m'Y'[39m))[33m.[39m[34mtoEqual[39m([[32m'INDETERMINATE'[39m])[33m;[39m
+    [90m146|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r4-astra.test.ts[2m > [22mK-01 ragged + unterminated quote defeats per-field reliability[2m > [22mE: misaligned intraday row + unterminated tail must downgrade X session
+[31m[1mAssertionError[22m: expected [ 'CONSISTENT' ] to deeply equal [ 'INDETERMINATE' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "INDETERMINATE",[39m
+[31m+   "CONSISTENT",[39m
+[2m  ][22m
+
+[36m [2m❯[22m evidence/review/repro-r4-astra.test.ts:[2m158:46[22m[39m
+    [90m156|[39m       }[33m,[39m
+    [90m157|[39m     ])[33m;[39m
+    [90m158|[39m     expect(statuses(report, 'SESSION', 'X')).toEqual(['INDETERMINATE']…
+    [90m   |[39m                                              [31m^[39m
+    [90m159|[39m   })[33m;[39m
+    [90m160|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r4-astra.test.ts[2m > [22mK-01 ragged + unterminated quote defeats per-field reliability[2m > [22mF (coordinator extension): early unterminated quote with cells <= header still misaligns
+[31m[1mAssertionError[22m: expected [ 'CONSISTENT' ] to deeply equal [ 'INDETERMINATE' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "INDETERMINATE",[39m
+[31m+   "CONSISTENT",[39m
+[2m  ][22m
+
+[36m [2m❯[22m evidence/review/repro-r4-astra.test.ts:[2m170:44[22m[39m
+    [90m168|[39m       { role: 'actions', fileName: 'actions.csv', text: SPLIT_ACTIONS …
+    [90m169|[39m     ])[33m;[39m
+    [90m170|[39m     [34mexpect[39m([34mstatuses[39m(report[33m,[39m [32m'SPLIT'[39m[33m,[39m [32m'X'[39m))[33m.[39m[34mtoEqual[39m([[32m'INDETERMINATE'[39m])[33m;[39m
+    [90m   |[39m                                            [31m^[39m
+    [90m171|[39m     [34mexpect[39m([34mstatuses[39m(report[33m,[39m [32m'SPLIT'[39m[33m,[39m [32m'Y'[39m))[33m.[39m[34mtoEqual[39m([[32m'INDETERMINATE'[39m])[33m;[39m
+    [90m172|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r4-astra.test.ts[2m > [22mK-02 dropped split record still described as nonexistent[2m > [22mvalidation-dropped split record: hypothesis must not assert no record declares a split
+[31m[1mAssertionError[22m: expected '{"id":"F-0001","category":"SPLIT","co…' not to contain 'No corporate action record declares a…'[39m
+
+Expected: [32m"No corporate action record declares a split at this date"[39m
+Received: [31m"{"id":"F-0001","category":"SPLIT","code":"SPLIT_LIKE_JUMP_NO_RECORD","status":"SUSPECTED_ANOMALY","severity":"MEDIUM","symbol":"X","eventDate":"2026-03-10","hypothesis":"X close moved by a split-like ratio of 2 on 2026-03-10 (candidate 2:1, window-median volume ratio 2) with no split action record.","supportingEvidence":[{"formulaId":"SPLIT.HYPOTHESIS.PRICE_RATIO","observed":"2","expected":"2","rowRefs":[{"file":"prices:prices.csv","row":2},{"file":"prices:prices.csv","row":3}],"explanation":"The window-median price ratio is within tolerance of the candidate split ratio; a price ratio alone can never confirm a split."},{"formulaId":"SPLIT.HYPOTHESIS.VOLUME_RATIO","observed":"2","expected":"2","rowRefs":[{"file":"prices:prices.csv","row":2},{"file":"prices:prices.csv","row":3}],"explanation":"The window-median volume ratio weakly corroborates the candidate split ratio; volume corroboration alone cannot confirm a split."}],"counterEvidence":[{"formulaId":"SPLIT.HYPOTHESIS.NO_ACTION_RECORD","observed":"no split action record","rowRefs":[{"file":"prices:prices.csv","row":2},{"file":"prices:prices.csv","row":3}],"explanation":"No corporate action record declares a split at this date, so the jump cannot be confirmed as a split."},{"formulaId":"SPLIT.DROPPED_ROWS","observed":"INVALID_SPLIT_RATIO at row 2","rowRefs":[{"file":"actions:actions.csv","row":2}],"explanation":"1 dropped row(s) fall in the judged window, so the window medians were computed from incomplete input."}],"alternatives":["A genuine market price shock can move the price by a split-like ratio.","A currency or unit change in the source data can mimic a split ratio.","A provider basis change (adjusted vs unadjusted history) can mimic a split ratio."],"missingEvidence":["A corporate action record for the suspected split is missing.","1 dropped row(s) fall in the judged window and were dropped before the audit (INVALID_SPLIT_RATIO); the window input is incomplete."]}"[39m
+
+[36m [2m❯[22m evidence/review/repro-r4-astra.test.ts:[2m188:22[22m[39m
+    [90m186|[39m     [35mconst[39m hypothesis [33m=[39m [34mbyCategory[39m(report[33m,[39m [32m'SPLIT'[39m[33m,[39m [32m'X'[39m)[[34m0[39m][33m![39m[33m;[39m
+    [90m187|[39m     [35mconst[39m text [33m=[39m [33mJSON[39m[33m.[39m[34mstringify[39m(hypothesis)[33m;[39m
+    [90m188|[39m     expect(text).not.toContain('No corporate action record declares a …
+    [90m   |[39m                      [31m^[39m
+    [90m189|[39m     expect(text).not.toContain('A corporate action record for the susp…
+    [90m190|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r4-astra.test.ts[2m > [22mK-02 dropped split record still described as nonexistent[2m > [22munattributable split row: hypothesis must not assert record absence either
+[31m[1mAssertionError[22m: expected '{"id":"F-0001","category":"SPLIT","co…' not to contain 'No corporate action record declares a…'[39m
+
+Expected: [32m"No corporate action record declares a split at this date"[39m
+Received: [31m"{"id":"F-0001","category":"SPLIT","code":"SPLIT_LIKE_JUMP_NO_RECORD","status":"SUSPECTED_ANOMALY","severity":"MEDIUM","symbol":"X","eventDate":"2026-03-10","hypothesis":"X close moved by a split-like ratio of 2 on 2026-03-10 (candidate 2:1, window-median volume ratio 2) with no split action record.","supportingEvidence":[{"formulaId":"SPLIT.HYPOTHESIS.PRICE_RATIO","observed":"2","expected":"2","rowRefs":[{"file":"prices:prices.csv","row":2},{"file":"prices:prices.csv","row":3}],"explanation":"The window-median price ratio is within tolerance of the candidate split ratio; a price ratio alone can never confirm a split."},{"formulaId":"SPLIT.HYPOTHESIS.VOLUME_RATIO","observed":"2","expected":"2","rowRefs":[{"file":"prices:prices.csv","row":2},{"file":"prices:prices.csv","row":3}],"explanation":"The window-median volume ratio weakly corroborates the candidate split ratio; volume corroboration alone cannot confirm a split."}],"counterEvidence":[{"formulaId":"SPLIT.HYPOTHESIS.NO_ACTION_RECORD","observed":"no split action record","rowRefs":[{"file":"prices:prices.csv","row":2},{"file":"prices:prices.csv","row":3}],"explanation":"No corporate action record declares a split at this date, so the jump cannot be confirmed as a split."},{"formulaId":"SPLIT.DROPPED_ROWS","observed":"MISSING_SYMBOL at row 2","rowRefs":[{"file":"actions:actions.csv","row":2}],"explanation":"1 dropped row(s) may fall in the judged window (attribution unknown), so the window medians were computed from incomplete input."}],"alternatives":["A genuine market price shock can move the price by a split-like ratio.","A currency or unit change in the source data can mimic a split ratio.","A provider basis change (adjusted vs unadjusted history) can mimic a split ratio."],"missingEvidence":["A corporate action record for the suspected split is missing.","1 dropped row(s) may fall in the judged window (attribution unknown) and were dropped before the audit (MISSING_SYMBOL); the window input is incomplete."]}"[39m
+
+[36m [2m❯[22m evidence/review/repro-r4-astra.test.ts:[2m203:22[22m[39m
+    [90m201|[39m     ])[33m;[39m
+    [90m202|[39m     [35mconst[39m text [33m=[39m [33mJSON[39m[33m.[39m[34mstringify[39m([34mbyCategory[39m(report[33m,[39m [32m'SPLIT'[39m[33m,[39m [32m'X'[39m)[[34m0[39m])[33m;[39m
+    [90m203|[39m     expect(text).not.toContain('No corporate action record declares a …
+    [90m   |[39m                      [31m^[39m
+    [90m204|[39m     expect(text).not.toContain('A corporate action record for the susp…
+    [90m205|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r4-astra.test.ts[2m > [22mK-03 synthetic distribution group asserts cash identity for type-unreliable row[2m > [22mtype-unreliable sole action row: evidence must not claim cash distribution records
+[31m[1mAssertionError[22m: expected '{"id":"F-0002","category":"DISTRIBUTI…' not to contain 'Every cash distribution record for 20…'[39m
+
+Expected: [32m"Every cash distribution record for 2026-03-10 was dropped"[39m
+Received: [31m"{"id":"F-0002","category":"DISTRIBUTION","status":"INDETERMINATE","severity":"LOW","symbol":"X","eventDate":"2026-03-10","hypothesis":"X distribution ex-date 2026-03-10: observed Adj Close multiplier 1 (ordinary 0, capital gain 0).","supportingEvidence":[{"formulaId":"DIST.ACTION_RECORD","observed":"cashDividend=0, ordinary=0, capitalGain=0, returnOfCapital=0, unknown=0","rowRefs":[{"file":"actions:actions.csv","row":2}],"explanation":"Every cash distribution record for 2026-03-10 was dropped during parsing or validation; the references cite the dropped records, whose amounts are unknown."},{"formulaId":"DIST.ADJ_FACTOR","observed":"1","rowRefs":[{"file":"prices:prices.csv","row":2},{"file":"prices:prices.csv","row":3}],"explanation":"F_prev = AdjClose/Close = 1 and F_ex = 1, so m_observed = F_prev/F_ex."}],"counterEvidence":[{"formulaId":"DIST.DROPPED_ACTION","observed":"INVALID_CSV at row 2","rowRefs":[{"file":"actions:actions.csv","row":2}],"explanation":"1 dropped action row(s) falls in the interval and bear on this distribution; they were dropped during parsing or validation, so the total distribution amount is unknown and the check cannot be judged."}],"alternatives":["The provider Adj Close semantics may differ from the declared semantics.","A distribution may be misclassified in the source records.","Close and Adj Close may come from different data vintages.","The ex-date may be misaligned with the price rows."],"missingEvidence":["A cash distribution record is missing its cash amount.","1 dropped action row(s) falls in the interval and were dropped before the audit (INVALID_CSV); their amounts are unknown."]}"[39m
+
+[36m [2m❯[22m evidence/review/repro-r4-astra.test.ts:[2m222:22[22m[39m
+    [90m220|[39m     [34mexpect[39m(distribution[33m.[39mstatus)[33m.[39m[34mtoBe[39m([32m'INDETERMINATE'[39m)[33m;[39m
+    [90m221|[39m     [35mconst[39m text [33m=[39m [33mJSON[39m[33m.[39m[34mstringify[39m(distribution)[33m;[39m
+    [90m222|[39m     expect(text).not.toContain('Every cash distribution record for 202…
+    [90m   |[39m                      [31m^[39m
+    [90m223|[39m   })[33m;[39m
+    [90m224|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r4-astra.test.ts[2m > [22mK-04 file-level unavailability degraded in limitations[2m > [22mlimitations name the unavailable file and its rejection code
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m evidence/review/repro-r4-astra.test.ts:[2m234:73[22m[39m
+    [90m232|[39m       { role: 'actions', fileName: 'actions.csv', text: rows.join('\n'…
+    [90m233|[39m     ])[33m;[39m
+    [90m234|[39m     expect(report.limitations.some((l) => l.includes('TOO_MANY_ROWS'))…
+    [90m   |[39m                                                                         [31m^[39m
+    [90m235|[39m   })[33m;[39m
+    [90m236|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r4-astra.test.ts[2m > [22mK-05 mixed certain/possible coverage collapsed into may-fall[2m > [22mcertain and possible dropped rows are described separately
+[31m[1mAssertionError[22m: expected '{"id":"F-0001","category":"DISTRIBUTI…' to contain 'falls in the interval'[39m
+
+Expected: [32m"falls in the interval"[39m
+Received: [31m"{"id":"F-0001","category":"DISTRIBUTION","status":"INDETERMINATE","severity":"LOW","symbol":"X","eventDate":"2026-03-10","hypothesis":"X distribution ex-date 2026-03-10: observed Adj Close multiplier 0.9803921568627450980392156863 (ordinary 2, capital gain 0).","supportingEvidence":[{"formulaId":"DIST.ACTION_RECORD","observed":"cashDividend=2, ordinary=2, capitalGain=0, returnOfCapital=0, unknown=0","rowRefs":[{"file":"actions:actions.csv","row":2}],"explanation":"Cash distribution records declare distributions on 2026-03-10; same-day records are merged."},{"formulaId":"DIST.ADJ_FACTOR","observed":"0.9803921568627450980392156863","rowRefs":[{"file":"prices:prices.csv","row":2},{"file":"prices:prices.csv","row":3}],"explanation":"F_prev = AdjClose/Close = 1 and F_ex = 1.02, so m_observed = F_prev/F_ex."}],"counterEvidence":[{"formulaId":"DIST.DROPPED_ACTION","observed":"INVALID_NUMBER at row 3; MISSING_SYMBOL at row 4","rowRefs":[{"file":"actions:actions.csv","row":3},{"file":"actions:actions.csv","row":4}],"explanation":"2 dropped action row(s) may fall in the interval (attribution unknown) and bear on this distribution; they were dropped during parsing or validation, so the total distribution amount is unknown and the check cannot be judged."}],"alternatives":["The provider Adj Close semantics may differ from the declared semantics.","A distribution may be misclassified in the source records.","Close and Adj Close may come from different data vintages.","The ex-date may be misaligned with the price rows."],"missingEvidence":["A cash distribution record is missing its cash amount.","2 dropped action row(s) may fall in the interval (attribution unknown) and were dropped before the audit (INVALID_NUMBER, MISSING_SYMBOL); their amounts are unknown."]}"[39m
+
+[36m [2m❯[22m evidence/review/repro-r4-astra.test.ts:[2m260:18[22m[39m
+    [90m258|[39m     [90m// Row 3 certainly falls in the interval; row 4 only possibly.[39m
+    [90m259|[39m     [90m// The evidence must keep the two apart (types.ts contract).[39m
+    [90m260|[39m     [34mexpect[39m(text)[33m.[39m[34mtoContain[39m([32m'falls in the interval'[39m)[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m261|[39m     [34mexpect[39m(text)[33m.[39m[34mtoContain[39m([32m'may fall in the interval'[39m)[33m;[39m
+    [90m262|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r4-astra.test.ts[2m > [22mK-06 unrecognized action_type marked reliable[2m > [22menum-invalid action_type is not a reliable attribution field
+[31m[1mAssertionError[22m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m evidence/review/repro-r4-astra.test.ts:[2m274:55[22m[39m
+    [90m272|[39m     [90m// Parallel with calendar-invalid dates: a value failing the[39m
+    [90m273|[39m     [90m// field's formal validation is unreliable attribution.[39m
+    [90m274|[39m     [34mexpect[39m(parsed[33m.[39mdroppedRows[[34m0[39m][33m?.[39mreliableActionType)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+    [90m   |[39m                                                       [31m^[39m
+    [90m275|[39m   })[33m;[39m
+    [90m276|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m12 failed[39m[22m[90m (12)[39m
+[2m   Start at [22m 05:18:43
+[2m   Duration [22m 921ms[2m (tests 44%, transform 43%, import 10%, worker 3%)[22m
+

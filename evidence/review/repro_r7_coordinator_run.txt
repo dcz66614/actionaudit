@@ -1,0 +1,69 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-r7[39m
+
+ [31m❯[39m evidence/review/repro-r7-coordinator.test.ts [2m([22m[2m6 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[32m 84[2mms[22m[39m
+   [31m❯[39m R7 coordinator probes: complete-group qualifiers [2m(3)[22m
+[31m     [31m×[31m R7-C1 joint: complete 03-10 group is not described as possibly incomplete[39m[32m 34[2mms[22m[39m
+[31m     [31m×[31m R7-C2 single group: symbol-unreliable other-date row does not make ex-date amount unknown[39m[32m 9[2mms[22m[39m
+[31m     [31m×[31m R7-C5 return-of-capital note is scoped to rows that could add to this ex-date[39m[32m 6[2mms[22m[39m
+   [32m✓[39m R7 coordinator controls [2m(3)[22m
+     [32m✓[39m R7-C3 certain cash row dropped at split event date stays absent tier[32m 15[2mms[22m[39m
+     [32m✓[39m R7-C4 complete joint interval carries no dropped-row qualifiers[32m 13[2mms[22m[39m
+     [32m✓[39m R7-C6 incomplete group keeps its usable-only qualifier[32m 5[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 3 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r7-coordinator.test.ts[2m > [22mR7 coordinator probes: complete-group qualifiers[2m > [22mR7-C1 joint: complete 03-10 group is not described as possibly incomplete
+[31m[1mAssertionError[22m: expected 'cashDividend=2, ordinary=2, capitalGa…' not to contain 'dropped rows may add unknown amounts'[39m
+
+Expected: [32m"dropped rows may add unknown amounts"[39m
+Received: [31m"[7mcashDividend=2, ordinary=2, capitalGain=0, returnOfCapital=0, unknown=0 (usable records only; [27mdropped rows may add unknown amounts[7m)[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r7-coordinator.test.ts:[2m87:33[22m[39m
+    [90m 85|[39m     [35mconst[39m record [33m=[39m finding[33m.[39msupportingEvidence
+    [90m 86|[39m       [33m.[39m[34mfind[39m((e) [33m=>[39m e[33m.[39mformulaId [33m===[39m [32m'DIST.ACTION_RECORD'[39m)[33m![39m[33m;[39m
+    [90m 87|[39m     expect(record.observed).not.toContain('dropped rows may add unknow…
+    [90m   |[39m                                 [31m^[39m
+    [90m 88|[39m     expect(record.explanation).not.toContain('dropped rows may add unk…
+    [90m 89|[39m     [34mexpect[39m(finding[33m.[39mmissingEvidence[33m.[39m[34mjoin[39m([32m'\n'[39m))
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r7-coordinator.test.ts[2m > [22mR7 coordinator probes: complete-group qualifiers[2m > [22mR7-C2 single group: symbol-unreliable other-date row does not make ex-date amount unknown
+[31m[1mAssertionError[22m: expected '1 dropped action row(s) may fall in t…' not to contain 'any cash distribution amount for 2026…'[39m
+
+Expected: [32m"any cash distribution amount for 2026-03-10 beyond the usable records is unknown"[39m
+Received: [31m"[7m1 dropped action row(s) may fall in the interval (attribution unknown) and were dropped before the audit (MISSING_SYMBOL); the dropped cash-type record(s) reliably dated 2026-03-11 are not records for 2026-03-10, and whether they belong to this symbol is unknown; [27many cash distribution amount for 2026-03-10 beyond the usable records is unknown[7m.[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r7-coordinator.test.ts:[2m113:12[22m[39m
+    [90m111|[39m     [90m// amount beyond usable records is known to be none.[39m
+    [90m112|[39m     [34mexpect[39m(finding[33m.[39mmissingEvidence[33m.[39m[34mjoin[39m([32m'\n'[39m))
+    [90m113|[39m       .not.toContain('any cash distribution amount for 2026-03-10 beyo…
+    [90m   |[39m            [31m^[39m
+    [90m114|[39m     [35mconst[39m record [33m=[39m finding[33m.[39msupportingEvidence
+    [90m115|[39m       [33m.[39m[34mfind[39m((e) [33m=>[39m e[33m.[39mformulaId [33m===[39m [32m'DIST.ACTION_RECORD'[39m)[33m![39m[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r7-coordinator.test.ts[2m > [22mR7 coordinator probes: complete-group qualifiers[2m > [22mR7-C5 return-of-capital note is scoped to rows that could add to this ex-date
+[31m[1mAssertionError[22m: expected 'The return of capital is reported sep…' not to contain 'dropped rows may add unknown amounts'[39m
+
+Expected: [32m"dropped rows may add unknown amounts"[39m
+Received: [31m"[7mThe return of capital is reported separately and is not counted as an ordinary dividend in any multiplier interpretation. The amount sums only the usable records; [27mdropped rows may add unknown amounts[7m.[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r7-coordinator.test.ts:[2m137:33[22m[39m
+    [90m135|[39m       [33m.[39m[34mfind[39m((e) [33m=>[39m e[33m.[39mformulaId [33m===[39m [32m'DIST.RETURN_OF_CAPITAL'[39m)[33m![39m[33m;[39m
+    [90m136|[39m     // The dropped 03-11 cash row cannot add return of capital to 03-1…
+    [90m137|[39m     expect(roc.explanation).not.toContain('dropped rows may add unknow…
+    [90m   |[39m                                 [31m^[39m
+    [90m138|[39m   })[33m;[39m
+    [90m139|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 06:50:50
+[2m   Duration [22m 594ms[2m (tests 36%, transform 35%, import 19%, worker 10%)[22m
+

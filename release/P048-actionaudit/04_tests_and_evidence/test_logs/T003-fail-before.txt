@@ -1,0 +1,190 @@
+# T003 fail-before 2026-12-13T00:48:35Z — fixtures + parity test written before oracle exists
+
+> actionaudit@0.1.0 test
+> vitest run tests/unit/oracle-parity.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-t001[39m
+
+python3: can't open file '/home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py': [Errno 2] No such file or directory
+python3: can't open file '/home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py': [Errno 2] No such file or directory
+python3: can't open file '/home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py': [Errno 2] No such file or directory
+python3: can't open file '/home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py': [Errno 2] No such file or directory
+python3: can't open file '/home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py': [Errno 2] No such file or directory
+python3: can't open file '/home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py': [Errno 2] No such file or directory
+python3: can't open file '/home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py': [Errno 2] No such file or directory
+python3: can't open file '/home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py': [Errno 2] No such file or directory
+python3: can't open file '/home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py': [Errno 2] No such file or directory
+python3: can't open file '/home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py': [Errno 2] No such file or directory
+ [31m❯[39m tests/unit/oracle-parity.test.ts [2m([22m[2m11 tests[22m[2m | [22m[31m10 failed[39m[2m)[22m[33m 328[2mms[22m[39m
+   [31m❯[39m independent Python oracle parity (T003) [2m(11)[22m
+     [32m✓[39m ships exactly the eight frozen fixtures with hand-written expectations[32m 8[2mms[22m[39m
+[31m     [31m×[31m AA-01: oracle output equals the hand-derived expected values[39m[32m 39[2mms[22m[39m
+[31m     [31m×[31m AA-02: oracle output equals the hand-derived expected values[39m[32m 31[2mms[22m[39m
+[31m     [31m×[31m AA-03: oracle output equals the hand-derived expected values[39m[32m 31[2mms[22m[39m
+[31m     [31m×[31m AA-04: oracle output equals the hand-derived expected values[39m[32m 31[2mms[22m[39m
+[31m     [31m×[31m AA-05: oracle output equals the hand-derived expected values[39m[32m 31[2mms[22m[39m
+[31m     [31m×[31m AA-06: oracle output equals the hand-derived expected values[39m[32m 31[2mms[22m[39m
+[31m     [31m×[31m AA-07: oracle output equals the hand-derived expected values[39m[32m 32[2mms[22m[39m
+[31m     [31m×[31m AA-08: oracle output equals the hand-derived expected values[39m[32m 30[2mms[22m[39m
+[31m     [31m×[31m is deterministic: repeated oracle runs are byte-identical[39m[32m 30[2mms[22m[39m
+[31m     [31m×[31m never confirms a split without an action record (AA-03 guard)[39m[32m 30[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 10 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/unit/oracle-parity.test.ts[2m > [22mindependent Python oracle parity (T003)[2m > [22mAA-01: oracle output equals the hand-derived expected values
+[31m[1mError[22m: Command failed: python3 /home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py /home/hatch/workspace/p048-establishment-t001/tests/fixtures/AA-01
+python3: can't open file '/home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py': [Errno 2] No such file or directory
+[39m
+[36m [2m❯[22m runOracle tests/unit/oracle-parity.test.ts:[2m12:18[22m[39m
+    [90m 10|[39m [35mfunction[39m [34mrunOracle[39m(fixtureId[33m:[39m string)[33m:[39m unknown {
+    [90m 11|[39m   [35mconst[39m dir [33m=[39m [34mjoin[39m(process[33m.[39m[34mcwd[39m()[33m,[39m [32m'tests'[39m[33m,[39m [32m'fixtures'[39m[33m,[39m fixtureId)[33m;[39m
+    [90m 12|[39m   const stdout = execFileSync('python3', [ORACLE, dir], { encoding: 'u…
+    [90m   |[39m                  [31m^[39m
+    [90m 13|[39m   [35mreturn[39m [33mJSON[39m[33m.[39m[34mparse[39m(stdout)[33m;[39m
+    [90m 14|[39m }
+[90m [2m❯[22m tests/unit/oracle-parity.test.ts:[2m37:14[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/oracle-parity.test.ts[2m > [22mindependent Python oracle parity (T003)[2m > [22mAA-02: oracle output equals the hand-derived expected values
+[31m[1mError[22m: Command failed: python3 /home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py /home/hatch/workspace/p048-establishment-t001/tests/fixtures/AA-02
+python3: can't open file '/home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py': [Errno 2] No such file or directory
+[39m
+[36m [2m❯[22m runOracle tests/unit/oracle-parity.test.ts:[2m12:18[22m[39m
+    [90m 10|[39m [35mfunction[39m [34mrunOracle[39m(fixtureId[33m:[39m string)[33m:[39m unknown {
+    [90m 11|[39m   [35mconst[39m dir [33m=[39m [34mjoin[39m(process[33m.[39m[34mcwd[39m()[33m,[39m [32m'tests'[39m[33m,[39m [32m'fixtures'[39m[33m,[39m fixtureId)[33m;[39m
+    [90m 12|[39m   const stdout = execFileSync('python3', [ORACLE, dir], { encoding: 'u…
+    [90m   |[39m                  [31m^[39m
+    [90m 13|[39m   [35mreturn[39m [33mJSON[39m[33m.[39m[34mparse[39m(stdout)[33m;[39m
+    [90m 14|[39m }
+[90m [2m❯[22m tests/unit/oracle-parity.test.ts:[2m37:14[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/oracle-parity.test.ts[2m > [22mindependent Python oracle parity (T003)[2m > [22mAA-03: oracle output equals the hand-derived expected values
+[31m[1mError[22m: Command failed: python3 /home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py /home/hatch/workspace/p048-establishment-t001/tests/fixtures/AA-03
+python3: can't open file '/home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py': [Errno 2] No such file or directory
+[39m
+[36m [2m❯[22m runOracle tests/unit/oracle-parity.test.ts:[2m12:18[22m[39m
+    [90m 10|[39m [35mfunction[39m [34mrunOracle[39m(fixtureId[33m:[39m string)[33m:[39m unknown {
+    [90m 11|[39m   [35mconst[39m dir [33m=[39m [34mjoin[39m(process[33m.[39m[34mcwd[39m()[33m,[39m [32m'tests'[39m[33m,[39m [32m'fixtures'[39m[33m,[39m fixtureId)[33m;[39m
+    [90m 12|[39m   const stdout = execFileSync('python3', [ORACLE, dir], { encoding: 'u…
+    [90m   |[39m                  [31m^[39m
+    [90m 13|[39m   [35mreturn[39m [33mJSON[39m[33m.[39m[34mparse[39m(stdout)[33m;[39m
+    [90m 14|[39m }
+[90m [2m❯[22m tests/unit/oracle-parity.test.ts:[2m37:14[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/oracle-parity.test.ts[2m > [22mindependent Python oracle parity (T003)[2m > [22mAA-04: oracle output equals the hand-derived expected values
+[31m[1mError[22m: Command failed: python3 /home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py /home/hatch/workspace/p048-establishment-t001/tests/fixtures/AA-04
+python3: can't open file '/home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py': [Errno 2] No such file or directory
+[39m
+[36m [2m❯[22m runOracle tests/unit/oracle-parity.test.ts:[2m12:18[22m[39m
+    [90m 10|[39m [35mfunction[39m [34mrunOracle[39m(fixtureId[33m:[39m string)[33m:[39m unknown {
+    [90m 11|[39m   [35mconst[39m dir [33m=[39m [34mjoin[39m(process[33m.[39m[34mcwd[39m()[33m,[39m [32m'tests'[39m[33m,[39m [32m'fixtures'[39m[33m,[39m fixtureId)[33m;[39m
+    [90m 12|[39m   const stdout = execFileSync('python3', [ORACLE, dir], { encoding: 'u…
+    [90m   |[39m                  [31m^[39m
+    [90m 13|[39m   [35mreturn[39m [33mJSON[39m[33m.[39m[34mparse[39m(stdout)[33m;[39m
+    [90m 14|[39m }
+[90m [2m❯[22m tests/unit/oracle-parity.test.ts:[2m37:14[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/oracle-parity.test.ts[2m > [22mindependent Python oracle parity (T003)[2m > [22mAA-05: oracle output equals the hand-derived expected values
+[31m[1mError[22m: Command failed: python3 /home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py /home/hatch/workspace/p048-establishment-t001/tests/fixtures/AA-05
+python3: can't open file '/home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py': [Errno 2] No such file or directory
+[39m
+[36m [2m❯[22m runOracle tests/unit/oracle-parity.test.ts:[2m12:18[22m[39m
+    [90m 10|[39m [35mfunction[39m [34mrunOracle[39m(fixtureId[33m:[39m string)[33m:[39m unknown {
+    [90m 11|[39m   [35mconst[39m dir [33m=[39m [34mjoin[39m(process[33m.[39m[34mcwd[39m()[33m,[39m [32m'tests'[39m[33m,[39m [32m'fixtures'[39m[33m,[39m fixtureId)[33m;[39m
+    [90m 12|[39m   const stdout = execFileSync('python3', [ORACLE, dir], { encoding: 'u…
+    [90m   |[39m                  [31m^[39m
+    [90m 13|[39m   [35mreturn[39m [33mJSON[39m[33m.[39m[34mparse[39m(stdout)[33m;[39m
+    [90m 14|[39m }
+[90m [2m❯[22m tests/unit/oracle-parity.test.ts:[2m37:14[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/oracle-parity.test.ts[2m > [22mindependent Python oracle parity (T003)[2m > [22mAA-06: oracle output equals the hand-derived expected values
+[31m[1mError[22m: Command failed: python3 /home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py /home/hatch/workspace/p048-establishment-t001/tests/fixtures/AA-06
+python3: can't open file '/home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py': [Errno 2] No such file or directory
+[39m
+[36m [2m❯[22m runOracle tests/unit/oracle-parity.test.ts:[2m12:18[22m[39m
+    [90m 10|[39m [35mfunction[39m [34mrunOracle[39m(fixtureId[33m:[39m string)[33m:[39m unknown {
+    [90m 11|[39m   [35mconst[39m dir [33m=[39m [34mjoin[39m(process[33m.[39m[34mcwd[39m()[33m,[39m [32m'tests'[39m[33m,[39m [32m'fixtures'[39m[33m,[39m fixtureId)[33m;[39m
+    [90m 12|[39m   const stdout = execFileSync('python3', [ORACLE, dir], { encoding: 'u…
+    [90m   |[39m                  [31m^[39m
+    [90m 13|[39m   [35mreturn[39m [33mJSON[39m[33m.[39m[34mparse[39m(stdout)[33m;[39m
+    [90m 14|[39m }
+[90m [2m❯[22m tests/unit/oracle-parity.test.ts:[2m37:14[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/oracle-parity.test.ts[2m > [22mindependent Python oracle parity (T003)[2m > [22mAA-07: oracle output equals the hand-derived expected values
+[31m[1mError[22m: Command failed: python3 /home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py /home/hatch/workspace/p048-establishment-t001/tests/fixtures/AA-07
+python3: can't open file '/home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py': [Errno 2] No such file or directory
+[39m
+[36m [2m❯[22m runOracle tests/unit/oracle-parity.test.ts:[2m12:18[22m[39m
+    [90m 10|[39m [35mfunction[39m [34mrunOracle[39m(fixtureId[33m:[39m string)[33m:[39m unknown {
+    [90m 11|[39m   [35mconst[39m dir [33m=[39m [34mjoin[39m(process[33m.[39m[34mcwd[39m()[33m,[39m [32m'tests'[39m[33m,[39m [32m'fixtures'[39m[33m,[39m fixtureId)[33m;[39m
+    [90m 12|[39m   const stdout = execFileSync('python3', [ORACLE, dir], { encoding: 'u…
+    [90m   |[39m                  [31m^[39m
+    [90m 13|[39m   [35mreturn[39m [33mJSON[39m[33m.[39m[34mparse[39m(stdout)[33m;[39m
+    [90m 14|[39m }
+[90m [2m❯[22m tests/unit/oracle-parity.test.ts:[2m37:14[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/oracle-parity.test.ts[2m > [22mindependent Python oracle parity (T003)[2m > [22mAA-08: oracle output equals the hand-derived expected values
+[31m[1mError[22m: Command failed: python3 /home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py /home/hatch/workspace/p048-establishment-t001/tests/fixtures/AA-08
+python3: can't open file '/home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py': [Errno 2] No such file or directory
+[39m
+[36m [2m❯[22m runOracle tests/unit/oracle-parity.test.ts:[2m12:18[22m[39m
+    [90m 10|[39m [35mfunction[39m [34mrunOracle[39m(fixtureId[33m:[39m string)[33m:[39m unknown {
+    [90m 11|[39m   [35mconst[39m dir [33m=[39m [34mjoin[39m(process[33m.[39m[34mcwd[39m()[33m,[39m [32m'tests'[39m[33m,[39m [32m'fixtures'[39m[33m,[39m fixtureId)[33m;[39m
+    [90m 12|[39m   const stdout = execFileSync('python3', [ORACLE, dir], { encoding: 'u…
+    [90m   |[39m                  [31m^[39m
+    [90m 13|[39m   [35mreturn[39m [33mJSON[39m[33m.[39m[34mparse[39m(stdout)[33m;[39m
+    [90m 14|[39m }
+[90m [2m❯[22m tests/unit/oracle-parity.test.ts:[2m37:14[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/oracle-parity.test.ts[2m > [22mindependent Python oracle parity (T003)[2m > [22mis deterministic: repeated oracle runs are byte-identical
+[31m[1mError[22m: Command failed: python3 /home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py /home/hatch/workspace/p048-establishment-t001/tests/fixtures/AA-05
+python3: can't open file '/home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py': [Errno 2] No such file or directory
+[39m
+[36m [2m❯[22m tests/unit/oracle-parity.test.ts:[2m43:19[22m[39m
+    [90m 41|[39m   it('is deterministic: repeated oracle runs are byte-identical', () =…
+    [90m 42|[39m     [35mconst[39m dir [33m=[39m [34mjoin[39m(process[33m.[39m[34mcwd[39m()[33m,[39m [32m'tests'[39m[33m,[39m [32m'fixtures'[39m[33m,[39m [32m'AA-05'[39m)[33m;[39m
+    [90m 43|[39m     const first = execFileSync('python3', [ORACLE, dir], { encoding: '…
+    [90m   |[39m                   [31m^[39m
+    [90m 44|[39m     const second = execFileSync('python3', [ORACLE, dir], { encoding: …
+    [90m 45|[39m     [34mexpect[39m(second)[33m.[39m[34mtoBe[39m(first)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/oracle-parity.test.ts[2m > [22mindependent Python oracle parity (T003)[2m > [22mnever confirms a split without an action record (AA-03 guard)
+[31m[1mError[22m: Command failed: python3 /home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py /home/hatch/workspace/p048-establishment-t001/tests/fixtures/AA-03
+python3: can't open file '/home/hatch/workspace/p048-establishment-t001/oracle/reference_math.py': [Errno 2] No such file or directory
+[39m
+[36m [2m❯[22m runOracle tests/unit/oracle-parity.test.ts:[2m12:18[22m[39m
+    [90m 10|[39m [35mfunction[39m [34mrunOracle[39m(fixtureId[33m:[39m string)[33m:[39m unknown {
+    [90m 11|[39m   [35mconst[39m dir [33m=[39m [34mjoin[39m(process[33m.[39m[34mcwd[39m()[33m,[39m [32m'tests'[39m[33m,[39m [32m'fixtures'[39m[33m,[39m fixtureId)[33m;[39m
+    [90m 12|[39m   const stdout = execFileSync('python3', [ORACLE, dir], { encoding: 'u…
+    [90m   |[39m                  [31m^[39m
+    [90m 13|[39m   [35mreturn[39m [33mJSON[39m[33m.[39m[34mparse[39m(stdout)[33m;[39m
+    [90m 14|[39m }
+[90m [2m❯[22m tests/unit/oracle-parity.test.ts:[2m53:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m10 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 00:48:36
+[2m   Duration [22m 745ms[2m (tests 77%, transform 15%, import 6%, worker 2%)[22m
+
+exit=1

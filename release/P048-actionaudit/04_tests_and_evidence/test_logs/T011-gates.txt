@@ -1,0 +1,49 @@
+T011 gates run: 2026-12-13T02:34:13Z
+== npm run typecheck ==
+
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+typecheck exit: 0
+== npm run test ==
+ [32m✓[39m tests/unit/decimal.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 178[2mms[22m[39m
+ [32m✓[39m tests/unit/types-schema.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 168[2mms[22m[39m
+ [32m✓[39m tests/unit/worker.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 203[2mms[22m[39m
+ [32m✓[39m tests/unit/export-render.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 362[2mms[22m[39m
+ [32m✓[39m tests/unit/export.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 70[2mms[22m[39m
+ [32m✓[39m tests/unit/smoke.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m14 passed[39m[22m[90m (14)[39m
+[2m      Tests [22m [1m[32m180 passed[39m[22m[90m (180)[39m
+[2m   Start at [22m 02:34:35
+[2m   Duration [22m 17.24s[2m (tests 71%, transform 16%, import 10%, worker 3%)[22m
+
+[2m    Isolate [22m [33m14 workers spawned[39m[2m · ~1.15s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~4.23s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+test exit: 0
+== npm run build ==
+✓ 46 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                         0.40 kB │ gzip:   0.27 kB
+dist/assets/audit.worker-B6L3krG2.js  100.64 kB
+dist/assets/index-DWlRpKQ2.css          7.78 kB │ gzip:   2.28 kB
+dist/assets/index-PwDGiAW6.js         315.61 kB │ gzip: 102.84 kB
+✓ built in 5.26s
+build exit: 0
+== node scripts/t011-screenshots.mjs ==
+saved T011-01-inspector.png
+saved T011-02-export.png
+html download verified: actionaudit-report-2026-12-13.html
+saved T011-03-timeline.png (event-date tick 2026-06-15 present)
+console errors: 0
+screenshots exit: 0
+== export samples ==
+evidence/export_samples/report.json bytes=5559 sha256=b2ca5e2d1a74d4950d7cd5b9521e6193cef2ad1dd1964a08a2fe8f28670fefac
+evidence/export_samples/report.html bytes=6907 sha256=5073e7329275c8f22e6a71c676767768890b0c21b132f84df41832508cb32a1e
+evidence/export_samples/findings.csv bytes=2011 sha256=7481ef8c5906691381d89028f5c1595274c261490b29e1975aba4d1dfb1eb6a2
+== screenshots ==
+evidence/screenshots/T011-01-inspector.png bytes=114114
+evidence/screenshots/T011-02-export.png bytes=59306
+evidence/screenshots/T011-03-timeline.png bytes=89045

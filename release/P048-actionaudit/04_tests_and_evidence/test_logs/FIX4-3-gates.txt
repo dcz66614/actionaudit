@@ -1,0 +1,42 @@
+== repro-r4 migrated (red baseline: astra 12 failed, coordinator 1 failed) ==
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m40 passed[39m[22m[90m (40)[39m
+[2m   Start at [22m 05:28:43
+[2m   Duration [22m 1.28s[2m (tests 82%, import 10%, transform 7%, worker 1%)[22m
+
+repro exit:0
+== npm run typecheck ==
+exit:0
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+== npm run test ==
+exit:0
+[2m Test Files [22m [1m[32m36 passed[39m[22m[90m (36)[39m
+[2m      Tests [22m [1m[32m357 passed[39m[22m[90m (357)[39m
+[2m    Isolate [22m [33m36 workers spawned[39m[2m · ~614ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~6.75s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+== npm run build ==
+exit:0
+dist/assets/index-DWlRpKQ2.css          7.78 kB │ gzip:  2.28 kB
+dist/assets/index-BiH8zT7z.js         299.16 kB │ gzip: 97.17 kB
+✓ built in 3.04s
+== npm run verify:fixtures ==
+exit:0
+verify:fixtures OK (all checks passed)
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionPriceTolerancePct 0.1
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionVolumeTolerancePct 0.5
+verify:fixtures OK (all checks passed)
+== npm run test:e2e ==
+exit:0
+  18 passed (45.5s)
+  ✓  18 tests/privacy/storage.spec.ts:56:1 › privacy: no storage/telemetry literals in src or dist (312ms)
+
+  18 passed (45.5s)
+== verify:privacy ==
+exit:0
+PASS no 'document.cookie' in src/, index.html, dist/ (27 files scanned)
+PASS no 'caches' in src/, index.html, dist/ (27 files scanned)
+verify-privacy OK (no storage/telemetry literals)

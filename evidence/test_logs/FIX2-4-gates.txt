@@ -1,0 +1,24 @@
+=== typecheck ===
+
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+exit=0
+=== test ===
+[2m Test Files [22m [1m[32m30 passed[39m[22m[90m (30)[39m
+[2m      Tests [22m [1m[32m262 passed[39m[22m[90m (262)[39m
+=== build ===
+dist/assets/index-wh-xoTDz.js         298.76 kB │ gzip: 97.05 kB
+✓ built in 2.47s
+=== verify:fixtures ===
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionVolumeTolerancePct 0.5
+verify:fixtures OK (all checks passed)
+=== test:e2e ===
+  ✓  13 tests/privacy/network.spec.ts:19:1 › privacy: full audit + exports make zero external requests (987ms)
+  ✓  14 tests/privacy/network.spec.ts:71:1 › privacy: exported HTML opened via file:// makes zero network requests (1.8s)
+  ✓  15 tests/privacy/perf.spec.ts:99:1 › perf: 50,000 daily rows audit within 5s (3.8s)
+  ✓  16 tests/privacy/perf.spec.ts:113:1 › perf: 250,000 intraday rows audit within 8s (16.5s)
+  ✓  17 tests/privacy/storage.spec.ts:17:1 › privacy: audit leaves browser storage empty (827ms)
+  ✓  18 tests/privacy/storage.spec.ts:56:1 › privacy: no storage/telemetry literals in src or dist (231ms)
+
+  18 passed (46.0s)

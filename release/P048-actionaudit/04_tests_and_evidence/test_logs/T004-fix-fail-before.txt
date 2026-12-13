@@ -1,0 +1,168 @@
+# T004-fix fail-before 2026-12-13T01:06:34Z — actions defaultSymbol unsupported, negative volume passes validation, stray split fields on cash rows unwarned
+$ npm run test -- tests/unit/csv-parse.test.ts tests/unit/validate.test.ts
+
+> actionaudit@0.1.0 test
+> vitest run tests/unit/csv-parse.test.ts tests/unit/validate.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-t001[39m
+
+ [31m❯[39m tests/unit/csv-parse.test.ts [2m([22m[2m21 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 594[2mms[22m[39m
+   [32m✓[39m prices parsing [2m(12)[22m
+     [32m✓[39m parses a flat UTF-8 CSV with physical line numbers[32m 8[2mms[22m[39m
+     [32m✓[39m handles CRLF, quoted commas and embedded newlines with correct line tracking[32m 2[2mms[22m[39m
+     [32m✓[39m supports explicit column mapping and header aliases[32m 2[2mms[22m[39m
+     [32m✓[39m uses defaultSymbol when the symbol column is absent, and errors without one[32m 1[2mms[22m[39m
+     [32m✓[39m rejects a missing required column[32m 1[2mms[22m[39m
+     [32m✓[39m rejects multi-layer headers[32m 1[2mms[22m[39m
+     [32m✓[39m rejects ambiguous wide multi-ticker structure[32m 2[2mms[22m[39m
+     [32m✓[39m warns on unknown columns without interpreting them[32m 1[2mms[22m[39m
+     [32m✓[39m rejects silent-coercion candidates: grouped numbers, decimal volume, bad dates[32m 5[2mms[22m[39m
+     [32m✓[39m rejects ragged rows and empty files[32m 1[2mms[22m[39m
+     [32m✓[39m rejects non-UTF-8 bytes and oversized files[32m 50[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects more than 100,000 price rows[33m 480[2mms[22m[39m
+   [31m❯[39m actions parsing [2m(4)[22m
+     [32m✓[39m parses splits and cash distributions[32m 1[2mms[22m[39m
+[31m     [31m×[31m uses defaultSymbol when the symbol column is absent, and errors without one[39m[32m 27[2mms[22m[39m
+     [32m✓[39m rejects an empty symbol cell even when a default symbol is supplied[32m 1[2mms[22m[39m
+     [32m✓[39m rejects unknown action types instead of guessing[32m 1[2mms[22m[39m
+   [32m✓[39m intraday parsing [2m(4)[22m
+     [32m✓[39m parses labelled bars with offsets[32m 1[2mms[22m[39m
+     [32m✓[39m rejects timestamps without a UTC offset[32m 1[2mms[22m[39m
+     [32m✓[39m rejects missing or invalid session labels without guessing[32m 1[2mms[22m[39m
+     [32m✓[39m rejects an intraday file without session_date/timestamp/session columns[32m 0[2mms[22m[39m
+   [32m✓[39m fixture integration [2m(1)[22m
+     [32m✓[39m parses the AA-01 and AA-07 fixtures with full traceability[32m 2[2mms[22m[39m
+ [31m❯[39m tests/unit/validate.test.ts [2m([22m[2m14 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[33m 1475[2mms[22m[39m
+   [31m❯[39m validatePriceRows [2m(7)[22m
+     [32m✓[39m accepts clean rows[32m 8[2mms[22m[39m
+     [32m✓[39m rejects duplicate symbol+date, keeping the first occurrence[32m 1[2mms[22m[39m
+     [32m✓[39m rejects non-positive prices[32m 1[2mms[22m[39m
+     [32m✓[39m rejects illegal OHLC relations[32m 1[2mms[22m[39m
+[31m     [31m×[31m rejects negative volume on directly constructed rows[39m[32m 41[2mms[22m[39m
+     [32m✓[39m rejects currency conflicts within a symbol[32m 2[2mms[22m[39m
+     [32m✓[39m rejects more than 20 symbols[32m 1[2mms[22m[39m
+   [32m✓[39m validateActions [2m(3)[22m
+     [32m✓[39m accepts a valid 2:1 split and a valid reverse split[32m 1[2mms[22m[39m
+     [32m✓[39m rejects invalid split ratios[32m 7[2mms[22m[39m
+     [32m✓[39m requires positive cash amounts for cash distributions[32m 1[2mms[22m[39m
+   [31m❯[39m validateActions stray fields [2m(1)[22m
+[31m     [31m×[31m warns on stray split fields on cash rows and keeps the row[39m[32m 4[2mms[22m[39m
+   [31m❯[39m validateIntradayRows [2m(3)[22m
+     [32m✓[39m accepts clean bars and rejects illegal OHLC[32m 7[2mms[22m[39m
+[31m     [31m×[31m rejects negative volume on directly constructed bars[39m[32m 5[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects more than 250,000 intraday rows[33m 1387[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 4 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/unit/csv-parse.test.ts[2m > [22mactions parsing[2m > [22muses defaultSymbol when the symbol column is absent, and errors without one
+[31m[1mAssertionError[22m: expected [] to have a length of 1 but got +0[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m tests/unit/csv-parse.test.ts:[2m159:30[22m[39m
+    [90m157|[39m     const text = `ex_date,action_type,cash_amount,currency,split_num,s…
+    [90m158|[39m     const withDefault = parseActionsCsv(text, 'a.csv', { defaultSymbol…
+    [90m159|[39m     [34mexpect[39m(withDefault[33m.[39mrows)[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m   |[39m                              [31m^[39m
+    [90m160|[39m     [34mexpect[39m(withDefault[33m.[39mrows[[34m0[39m][33m?.[39msymbol)[33m.[39m[34mtoBe[39m([32m'SYNTH'[39m)[33m;[39m
+    [90m161|[39m     [35mconst[39m noSymbol [33m=[39m [34mparseActionsCsv[39m(text[33m,[39m [32m'a.csv'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/validate.test.ts[2m > [22mvalidatePriceRows[2m > [22mrejects negative volume on directly constructed rows
+[31m[1mAssertionError[22m: expected [ { symbol: 'SYNTH', …(10) } ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   {[39m
+[31m+     "adjClose": "98",[39m
+[31m+     "close": "100",[39m
+[31m+     "currency": "USD",[39m
+[31m+     "date": "2026-03-09",[39m
+[31m+     "high": "101",[39m
+[31m+     "low": "98.5",[39m
+[31m+     "open": "99.5",[39m
+[31m+     "sourceFile": "prices.csv",[39m
+[31m+     "sourceRow": 2,[39m
+[31m+     "symbol": "SYNTH",[39m
+[31m+     "volume": -5n,[39m
+[31m+   },[39m
+[31m+ ][39m
+
+[36m [2m❯[22m tests/unit/validate.test.ts:[2m89:25[22m[39m
+    [90m 87|[39m   [34mit[39m([32m'rejects negative volume on directly constructed rows'[39m[33m,[39m () [33m=>[39m {
+    [90m 88|[39m     [35mconst[39m result [33m=[39m [34mvalidatePriceRows[39m([[34mprice[39m({ volume[33m:[39m [33m-[39m[34m5n[39m })])[33m;[39m
+    [90m 89|[39m     [34mexpect[39m(result[33m.[39mrows)[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                         [31m^[39m
+    [90m 90|[39m     [34mexpect[39m([34mcodes[39m(result))[33m.[39m[34mtoContain[39m([32m'INVALID_VOLUME'[39m)[33m;[39m
+    [90m 91|[39m     [34mexpect[39m(result[33m.[39missues[[34m0[39m][33m?.[39mfield)[33m.[39m[34mtoBe[39m([32m'volume'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/validate.test.ts[2m > [22mvalidateActions stray fields[2m > [22mwarns on stray split fields on cash rows and keeps the row
+[31m[1mAssertionError[22m: expected [] to have a length of 2 but got +0[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 2[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m tests/unit/validate.test.ts:[2m160:22[22m[39m
+    [90m158|[39m     [34mexpect[39m(result[33m.[39mrows)[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m159|[39m     const warnings = result.issues.filter((i) => i.code === 'UNEXPECTE…
+    [90m160|[39m     [34mexpect[39m(warnings)[33m.[39m[34mtoHaveLength[39m([34m2[39m)[33m;[39m
+    [90m   |[39m                      [31m^[39m
+    [90m161|[39m     [34mexpect[39m(warnings[33m.[39m[34mevery[39m((i) [33m=>[39m i[33m.[39mseverity [33m===[39m [32m'WARNING'[39m))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m162|[39m     expect(warnings.map((i) => i.field).sort()).toEqual(['split_den', …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/validate.test.ts[2m > [22mvalidateIntradayRows[2m > [22mrejects negative volume on directly constructed bars
+[31m[1mAssertionError[22m: expected [ { symbol: 'SYNTH', …(10) } ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   {[39m
+[31m+     "close": "101",[39m
+[31m+     "high": "102",[39m
+[31m+     "low": "99",[39m
+[31m+     "open": "100",[39m
+[31m+     "session": "regular",[39m
+[31m+     "sessionDate": "2026-03-10",[39m
+[31m+     "sourceFile": "intraday.csv",[39m
+[31m+     "sourceRow": 2,[39m
+[31m+     "symbol": "SYNTH",[39m
+[31m+     "timestamp": "2026-03-10T09:30:00-04:00",[39m
+[31m+     "volume": -1n,[39m
+[31m+   },[39m
+[31m+ ][39m
+
+[36m [2m❯[22m tests/unit/validate.test.ts:[2m184:25[22m[39m
+    [90m182|[39m   [34mit[39m([32m'rejects negative volume on directly constructed bars'[39m[33m,[39m () [33m=>[39m {
+    [90m183|[39m     [35mconst[39m result [33m=[39m [34mvalidateIntradayRows[39m([[34mbar[39m({ volume[33m:[39m [33m-[39m[34m1n[39m })])[33m;[39m
+    [90m184|[39m     [34mexpect[39m(result[33m.[39mrows)[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                         [31m^[39m
+    [90m185|[39m     [34mexpect[39m([34mcodes[39m(result))[33m.[39m[34mtoContain[39m([32m'INVALID_VOLUME'[39m)[33m;[39m
+    [90m186|[39m     [34mexpect[39m(result[33m.[39missues[[34m0[39m][33m?.[39mfield)[33m.[39m[34mtoBe[39m([32m'volume'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m31 passed[39m[22m[90m (35)[39m
+[2m   Start at [22m 01:06:34
+[2m   Duration [22m 2.23s[2m (tests 78%, transform 18%, import 2%, worker 1%)[22m
+
+exit=1

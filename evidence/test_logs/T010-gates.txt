@@ -1,0 +1,74 @@
+P048-T010 gates — 2026-12-13T02:29:41Z
+
+== npm run typecheck ==
+
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+typecheck_exit=0
+
+== npm run test ==
+[2m Test Files [22m [1m[32m13 passed[39m[22m[90m (13)[39m
+[2m      Tests [22m [1m[32m170 passed[39m[22m[90m (170)[39m
+[2m   Start at [22m 02:30:01
+[2m   Duration [22m 12.56s[2m (tests 86%, import 9%, transform 3%, worker 2%)[22m
+
+[2m    Isolate [22m [33m13 workers spawned[39m[2m · ~895ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~2.98s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+test_exit=0
+
+== npm run build ==
+✓ 43 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                         0.40 kB │ gzip:  0.26 kB
+dist/assets/audit.worker-B6L3krG2.js  100.64 kB
+dist/assets/index-CV3Ylscd.css          7.13 kB │ gzip:  2.14 kB
+dist/assets/index-Chrrmi9Q.js         304.89 kB │ gzip: 99.36 kB
+✓ built in 5.39s
+build_exit=0
+
+== node scripts/t010-screenshots.mjs ==
+saved T010-01-import.png
+saved T010-02-profile.png
+saved T010-03-results.png
+saved T010-04-finding-detail.png
+saved T010-05-timeline.png
+console errors: 0
+screenshots_exit=0
+
+== Screenshot visual verification (builder personally opened all 5 PNGs) ==
+T010-01-import.png: import stage clean; three file slots (prices REQUIRED tag),
+  Load demo data button, default-symbol input, Continue disabled until ready. PASS.
+T010-02-profile.png: four semantics selects show UNADJUSTED / UNADJUSTED /
+  TOTAL_RETURN_ADJUSTED / INCLUDES_CAPITAL_GAINS; tolerances 8 / 45 / 0.1 / 0.5;
+  UNKNOWN-consequence note readable; no overlap. PASS.
+T010-03-results.png: four status cards (1 CONSISTENT, 0/0/0), input manifest
+  (demo-aa05-prices.csv 4 rows 264 B sha 7a50440526fe..., actions 2 rows),
+  declared-profile echo, limitations list, timeline and findings below. PASS.
+T010-04-finding-detail.png: F-0001 DISTRIBUTION CONSISTENT detail element shot —
+  hypothesis (multiplier 0.958), supporting evidence (DIST.ACTION_RECORD,
+  DIST.ADJ_FACTOR, DIST.MULTIPLIER_MATCH x2 with file:row refs), counter-evidence
+  (DIST.MULTIPLIER_MISMATCH 0.988 / 0.928), alternatives, missing evidence. PASS.
+T010-05-timeline.png: x axis shows real calendar dates 2026-06-11 / 2026-06-12 /
+  2026-06-16 (no epoch/sequence numbers); y ticks 95.55 / 97.90 / 100.25 with
+  Price title clear of the top tick; Close flat at 100, Adj Close dashed stepping
+  95.8 -> 100 at the ex-date; green F-0001 marker (line + dot + label) sits
+  exactly on 2026-06-15; volume bars at 1,000,000; legend readable; no overlaps.
+  PASS. (Two defects from the first capture were fixed and re-shot: the Price
+  axis title overlapped the 100.25 tick, and the last x label was clipped.)
+Console errors during the whole scripted main path: 0.
+
+== Screenshot script hang post-mortem ==
+First run hung ~36 min after all 5 screenshots were written: the preview was
+spawned via npx, and killing the npx wrapper left the vite grandchild alive
+holding port 4173 and the stdio pipes, so the node script never exited.
+Fix: spawn node_modules/.bin/vite directly in a detached process group with
+--strictPort, kill the whole group in finally, explicit process.exit, a 150 s
+watchdog, and timeouts on every wait. Re-run completes in ~9 s, exit 0, and
+leaves no preview process behind. T010-03/T010-04 were initially byte-identical
+because the default selection already was the DISTRIBUTION finding and a
+fullPage shot ignores scroll; 04 is now an element screenshot of the detail
+panel, with script assertions that the row is marked selected and the detail
+rendered supporting/counter evidence.

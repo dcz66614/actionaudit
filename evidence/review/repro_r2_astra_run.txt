@@ -1,0 +1,195 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-r2[39m
+
+ [31m❯[39m evidence/review/repro-r2-astra.test.ts [2m([22m[2m9 tests[22m[2m | [22m[31m9 failed[39m[2m)[22m[32m 95[2mms[22m[39m
+   [31m❯[39m N-01 dropped cash row in a shared observation interval [2m(1)[22m
+[31m     [31m×[31m both interval members downgrade when one member amount is missing[39m[32m 30[2mms[22m[39m
+   [31m❯[39m N-02A calendar-invalid session_date in a dropped row [2m(1)[22m
+[31m     [31m×[31m a 2026-02-30 intraday row downgrades the valid session day[39m[32m 11[2mms[22m[39m
+   [31m❯[39m N-02B empty symbol cell with defaultSymbol set [2m(1)[22m
+[31m     [31m×[31m the dropped row is not silently attributed to the default symbol only[39m[32m 4[2mms[22m[39m
+   [31m❯[39m N-03 synthetic group evidence refs [2m(1)[22m
+[31m     [31m×[31m report shape stays valid when every cash row of a date was dropped[39m[32m 4[2mms[22m[39m
+   [31m❯[39m N-06 non-numeric integer input classification [2m(2)[22m
+[31m     [31m×[31m volume "N/A" is input insufficiency, not a confirmed formula violation[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m split_num "unknown" is input insufficiency, not a confirmed formula violation[39m[32m 29[2mms[22m[39m
+   [31m❯[39m N-07 theoretical cumulative chain with a missing amount [2m(1)[22m
+[31m     [31m×[31m theoretical cumulative stays undefined after a missing-amount interval[39m[32m 4[2mms[22m[39m
+   [31m❯[39m N-08 alternative candidate separation condition [2m(1)[22m
+[31m     [31m×[31m recorded 21:10 with observed 1.9 confirms per the ruling literal text[39m[32m 5[2mms[22m[39m
+   [31m❯[39m N-11 malformed trailing quote error attribution [2m(1)[22m
+[31m     [31m×[31m valid row after a malformed-quote row survives with a row-level error[39m[32m 2[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 9 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r2-astra.test.ts[2m > [22mN-01 dropped cash row in a shared observation interval[2m > [22mboth interval members downgrade when one member amount is missing
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m evidence/review/repro-r2-astra.test.ts:[2m73:59[22m[39m
+    [90m 71|[39m     [90m// so no member may be CONSISTENT.[39m
+    [90m 72|[39m     [34mexpect[39m(dists[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m 73|[39m     [34mexpect[39m(dists[33m.[39m[34mevery[39m((f) [33m=>[39m f[33m.[39mstatus [33m!==[39m [32m'CONSISTENT'[39m))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                                                           [31m^[39m
+    [90m 74|[39m   })[33m;[39m
+    [90m 75|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r2-astra.test.ts[2m > [22mN-02A calendar-invalid session_date in a dropped row[2m > [22ma 2026-02-30 intraday row downgrades the valid session day
+[31m[1mAssertionError[22m: expected 'CONSISTENT' not to be 'CONSISTENT' // Object.is equality[39m
+[36m [2m❯[22m evidence/review/repro-r2-astra.test.ts:[2m97:33[22m[39m
+    [90m 95|[39m     // Spec-correct (§6.4/§6.5): the unattributable dropped row cannot…
+    [90m 96|[39m     [90m// ruled out for the valid day.[39m
+    [90m 97|[39m     [34mexpect[39m(session[33m?.[39mstatus)[33m.[39mnot[33m.[39m[34mtoBe[39m([32m'CONSISTENT'[39m)[33m;[39m
+    [90m   |[39m                                 [31m^[39m
+    [90m 98|[39m   })[33m;[39m
+    [90m 99|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r2-astra.test.ts[2m > [22mN-02B empty symbol cell with defaultSymbol set[2m > [22mthe dropped row is not silently attributed to the default symbol only
+[31m[1mAssertionError[22m: expected 'CONSISTENT' not to be 'CONSISTENT' // Object.is equality[39m
+[36m [2m❯[22m evidence/review/repro-r2-astra.test.ts:[2m121:33[22m[39m
+    [90m119|[39m     // Spec-correct: the symbol column is mapped, so an empty symbol c…
+    [90m120|[39m     [90m// is unattributable; BBB cannot be verified CONSISTENT.[39m
+    [90m121|[39m     [34mexpect[39m(session[33m?.[39mstatus)[33m.[39mnot[33m.[39m[34mtoBe[39m([32m'CONSISTENT'[39m)[33m;[39m
+    [90m   |[39m                                 [31m^[39m
+    [90m122|[39m   })[33m;[39m
+    [90m123|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r2-astra.test.ts[2m > [22mN-03 synthetic group evidence refs[2m > [22mreport shape stays valid when every cash row of a date was dropped
+[31m[1mAssertionError[22m: expected [ Array(1) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "findings[0].supportingEvidence[0].rowRefs must be a non-empty array",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m evidence/review/repro-r2-astra.test.ts:[2m140:46[22m[39m
+    [90m138|[39m       }[33m,[39m
+    [90m139|[39m     ])[33m;[39m
+    [90m140|[39m     [34mexpect[39m([34mvalidateAuditReportShape[39m(report))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                                              [31m^[39m
+    [90m141|[39m     const dist = report.findings.find((f) => f.category === 'DISTRIBUT…
+    [90m142|[39m     [34mexpect[39m(dist)[33m.[39m[34mtoBeDefined[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r2-astra.test.ts[2m > [22mN-06 non-numeric integer input classification[2m > [22mvolume "N/A" is input insufficiency, not a confirmed formula violation
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m evidence/review/repro-r2-astra.test.ts:[2m159:77[22m[39m
+    [90m157|[39m     const validation = report.findings.filter((f) => f.category === 'V…
+    [90m158|[39m     [34mexpect[39m(validation[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m159|[39m     expect(validation.every((f) => f.status !== 'CONFIRMED_INCONSISTEN…
+    [90m   |[39m                                                                             [31m^[39m
+    [90m160|[39m   })[33m;[39m
+    [90m161|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r2-astra.test.ts[2m > [22mN-06 non-numeric integer input classification[2m > [22msplit_num "unknown" is input insufficiency, not a confirmed formula violation
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m evidence/review/repro-r2-astra.test.ts:[2m175:77[22m[39m
+    [90m173|[39m     const validation = report.findings.filter((f) => f.category === 'V…
+    [90m174|[39m     [34mexpect[39m(validation[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m175|[39m     expect(validation.every((f) => f.status !== 'CONFIRMED_INCONSISTEN…
+    [90m   |[39m                                                                             [31m^[39m
+    [90m176|[39m   })[33m;[39m
+    [90m177|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r2-astra.test.ts[2m > [22mN-07 theoretical cumulative chain with a missing amount[2m > [22mtheoretical cumulative stays undefined after a missing-amount interval
+[31m[1mAssertionError[22m: expected 0.9506 to be undefined[39m
+
+[32m- Expected:[39m
+undefined
+
+[31m+ Received:[39m
+Decimal {
+  "constructor": [Function Decimal],
+  "d": [
+    9506000,
+  ],
+  "e": -1,
+  "s": 1,
+}
+
+[36m [2m❯[22m evidence/review/repro-r2-astra.test.ts:[2m204:52[22m[39m
+    [90m202|[39m     [90m// theoretical chain; it must not continue as if the amount were 0.[39m
+    [90m203|[39m     const total = third?.interpretations.find((i) => i.kind === 'TOTAL…
+    [90m204|[39m     [34mexpect[39m(total[33m?.[39mcumulativeTheoreticalMultiplier)[33m.[39m[34mtoBeUndefined[39m()[33m;[39m
+    [90m   |[39m                                                    [31m^[39m
+    [90m205|[39m   })[33m;[39m
+    [90m206|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r2-astra.test.ts[2m > [22mN-08 alternative candidate separation condition[2m > [22mrecorded 21:10 with observed 1.9 confirms per the ruling literal text
+[31m[1mAssertionError[22m: expected 'SUSPECTED_ANOMALY' to be 'CONFIRMED_INCONSISTENCY' // Object.is equality[39m
+
+Expected: [32m"[7mCONFIRMED_INCONSISTENC[27mY"[39m
+Received: [31m"[7mSUSPECTED_ANOMAL[27mY"[39m
+
+[36m [2m❯[22m evidence/review/repro-r2-astra.test.ts:[2m223:30[22m[39m
+    [90m221|[39m     [90m// frozen candidate 2.0 within tolerance -> CONFIRMED. (Coordinator[39m
+    [90m222|[39m     [90m// adjudicates whether the extra separation condition is intended.)[39m
+    [90m223|[39m     [34mexpect[39m(check[33m.[39mconclusion)[33m.[39m[34mtoBe[39m([32m'CONFIRMED_INCONSISTENCY'[39m)[33m;[39m
+    [90m   |[39m                              [31m^[39m
+    [90m224|[39m   })[33m;[39m
+    [90m225|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r2-astra.test.ts[2m > [22mN-11 malformed trailing quote error attribution[2m > [22mvalid row after a malformed-quote row survives with a row-level error
+[31m[1mAssertionError[22m: expected [] to deeply equal [ 'BBB' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "BBB",[39m
+[32m- ][39m
+[31m+ [][39m
+
+[36m [2m❯[22m evidence/review/repro-r2-astra.test.ts:[2m234:46[22m[39m
+    [90m232|[39m       [32m'BBB,2026-03-02,cash_dividend,3'[39m[33m,[39m
+    [90m233|[39m     ][33m.[39m[34mjoin[39m([32m'\n'[39m)[33m,[39m [32m'actions.csv'[39m)[33m;[39m
+    [90m234|[39m     [34mexpect[39m(parsed[33m.[39mrows[33m.[39m[34mmap[39m((r) [33m=>[39m r[33m.[39msymbol))[33m.[39m[34mtoEqual[39m([[32m'BBB'[39m])[33m;[39m
+    [90m   |[39m                                              [31m^[39m
+    [90m235|[39m     expect(parsed.issues.some((i) => i.code === 'INVALID_CSV' && i.row…
+    [90m236|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m9 failed[39m[22m[90m (9)[39m
+[2m   Start at [22m 04:20:59
+[2m   Duration [22m 712ms[2m (transform 57%, tests 26%, import 13%, worker 4%)[22m
+

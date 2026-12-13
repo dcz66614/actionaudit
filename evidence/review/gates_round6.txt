@@ -1,0 +1,18 @@
+
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+typecheck EXIT=0
+[2m Test Files [22m [1m[32m39 passed[39m[22m[90m (39)[39m
+[2m      Tests [22m [1m[32m394 passed[39m[22m[90m (394)[39m
+[2m   Start at [22m 06:19:40
+[2m   Duration [22m 26.19s[2m (tests 73%, transform 13%, import 11%, worker 2%)[22m
+
+[2m    Isolate [22m [33m39 workers spawned[39m[2m · ~782ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~9.38s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+build EXIT=0
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionPriceTolerancePct 0.1
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionVolumeTolerancePct 0.5
+verify:fixtures OK (all checks passed)
+verify EXIT=0

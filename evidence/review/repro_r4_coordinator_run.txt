@@ -1,0 +1,68 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-r4[39m
+
+ [31m❯[39m evidence/review/repro-r4-coordinator.test.ts [2m([22m[2m28 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 449[2mms[22m[39m
+   [32m✓[39m R4 matrix: per-field reliability scoping (split checks) [2m(7)[22m
+     [32m✓[39m Q0 control: clean fixture splits are CONSISTENT[32m 37[2mms[22m[39m
+     [32m✓[39m Q1 symbol malformed + date reliable: date-bounded cross-symbol downgrade, disjoint window untouched[32m 20[2mms[22m[39m
+     [32m✓[39m Q2 symbol reliable + date calendar-invalid: symbol-bounded downgrade only[32m 27[2mms[22m[39m
+     [32m✓[39m Q3 ragged missing trailing fields: all attribution unreliable, every window downgrades[32m 7[2mms[22m[39m
+     [32m✓[39m Q4 ragged extra trailing field: all attribution unreliable[32m 7[2mms[22m[39m
+     [32m✓[39m Q5 reliable symbol+date outside full window: no over-downgrade, certain wording inside[32m 18[2mms[22m[39m
+     [32m✓[39m Q6 action_type malformed as sole error: split and distribution both downgrade[32m 5[2mms[22m[39m
+   [32m✓[39m R4 matrix: distribution interval scoping [2m(3)[22m
+     [32m✓[39m Q7 dropped cash, symbol unreliable + reliable date outside interval: no downgrade[32m 2[2mms[22m[39m
+     [32m✓[39m Q8 dropped cash, symbol unreliable + reliable date inside interval: downgrade with may-fall wording[32m 1[2mms[22m[39m
+     [32m✓[39m Q9 dropped cash, symbol reliable + date unreliable: only that symbol downgrades[32m 2[2mms[22m[39m
+   [32m✓[39m R4 new surface: tokenizer swallow propagation [2m(4)[22m
+     [32m✓[39m Q10 unterminated first data record swallows the tail; rowCount reconciles[32m 2[2mms[22m[39m
+     [32m✓[39m Q11 unterminated at tail with no swallowed lines: precise attribution, other symbol untouched[32m 11[2mms[22m[39m
+     [32m✓[39m Q12 swallowed lines with CRLF inside the quote keep physical line numbers[32m 1[2mms[22m[39m
+     [32m✓[39m Q13 deviation-1 combination: pre-quote fields reliable, swallowed tail still conservative[32m 35[2mms[22m[39m
+   [32m✓[39m R4 new surface: dropped daily bars reach session checks [2m(3)[22m
+     [32m✓[39m Q14 duplicate valid dailies: INDETERMINATE in both file orders, citing the dropped row[32m 3[2mms[22m[39m
+     [32m✓[39m Q15 first daily invalid (OHLC), second valid: session INDETERMINATE, validation CONFIRMED[32m 2[2mms[22m[39m
+     [32m✓[39m Q16 parse-dropped daily (bad volume) also reaches session, scoped by reliable date[32m 1[2mms[22m[39m
+   [32m✓[39m R4 new surface: file-level unavailability [2m(3)[22m
+     [32m✓[39m Q17 actions over row limit: hypothesis states unavailability, never asserts absence[32m 14[2mms[22m[39m
+     [32m✓[39m Q18 prices invalid UTF-8: report stays valid, checks INDETERMINATE with file-level evidence[32m 3[2mms[22m[39m
+     [32m✓[39m Q19 intraday header error: no session checks synthesized, file fact carried by validation + limitations[32m 1[2mms[22m[39m
+   [32m✓[39m R4 new surface: signed integers [2m(3)[22m
+     [32m✓[39m Q20 volume=-0 and volume=+5 parse as valid values[32m 1[2mms[22m[39m
+     [32m✓[39m Q21 split_num=-2 is a deterministic domain violation (CONFIRMED)[32m 1[2mms[22m[39m
+     [32m✓[39m Q22 30-digit volume parses exactly; 5.0 stays INVALID_NUMBER[32m 1[2mms[22m[39m
+   [31m❯[39m R4 additional probes: file-unavailable split events and rowCount reconciliation [2m(4)[22m
+     [32m✓[39m Q24 split event check with prices unavailable: INDETERMINATE with file-level evidence, shape valid[32m 1[2mms[22m[39m
+[31m     [31m×[31m Q25 manifest rowCount reconciles with parsed + dropped records (usable and rejected files)[39m[32m 218[2mms[22m[39m
+     [32m✓[39m Q26 dropped split-typed action, symbol unreliable + date reliable: distribution and split both downgrade[32m 16[2mms[22m[39m
+     [32m✓[39m Q27 dropped intraday row, date reliable + symbol unreliable: cross-symbol same-date downgrade only[32m 7[2mms[22m[39m
+   [32m✓[39m R4 regression: downgrade direction preserved under M-09 cumulative break [2m(1)[22m
+     [32m✓[39m Q23 CONFIRMED distribution downgrades to SUSPECTED (not INDETERMINATE) with dropped price in interval[32m 2[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r4-coordinator.test.ts[2m > [22mR4 additional probes: file-unavailable split events and rowCount reconciliation[2m > [22mQ25 manifest rowCount reconciles with parsed + dropped records (usable and rejected files)
+[31m[1mAssertionError[22m: expected undefined to be 'TOO_MANY_ROWS' // Object.is equality[39m
+
+[32m- Expected:[39m
+"TOO_MANY_ROWS"
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m evidence/review/repro-r4-coordinator.test.ts:[2m527:38[22m[39m
+    [90m525|[39m     for (let i = 0; i < 50001; i += 1) many.push('X,2026-03-09,100,100…
+    [90m526|[39m     [35mconst[39m rejected [33m=[39m [34mparsePricesCsv[39m(many[33m.[39m[34mjoin[39m([32m'\n'[39m)[33m,[39m [32m'prices.csv'[39m)[33m;[39m
+    [90m527|[39m     [34mexpect[39m(rejected[33m.[39munavailableCode)[33m.[39m[34mtoBe[39m([32m'TOO_MANY_ROWS'[39m)[33m;[39m
+    [90m   |[39m                                      [31m^[39m
+    [90m528|[39m     expect(rejected.dataRowCount).toBe(rejected.rows.length + rejected…
+    [90m529|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m27 passed[39m[22m[90m (28)[39m
+[2m   Start at [22m 05:15:19
+[2m   Duration [22m 1.26s[2m (tests 55%, transform 37%, import 7%, worker 1%)[22m
+

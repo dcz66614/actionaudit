@@ -1,0 +1,137 @@
+# T003-fix fail-before 2026-12-13T01:05:42Z — oracle aggregates intraday bars in file order, not timestamp order
+$ npm run test -- tests/unit/oracle-parity.test.ts
+
+> actionaudit@0.1.0 test
+> vitest run tests/unit/oracle-parity.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-t001[39m
+
+ [31m❯[39m tests/unit/oracle-parity.test.ts [2m([22m[2m14 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 927[2mms[22m[39m
+   [31m❯[39m independent Python oracle parity (T003) [2m(14)[22m
+     [32m✓[39m ships exactly the eight frozen fixtures with hand-written expectations[32m 6[2mms[22m[39m
+     [32m✓[39m AA-01: oracle output equals the hand-derived expected values[32m 68[2mms[22m[39m
+     [32m✓[39m AA-02: oracle output equals the hand-derived expected values[32m 59[2mms[22m[39m
+     [32m✓[39m AA-03: oracle output equals the hand-derived expected values[32m 60[2mms[22m[39m
+     [32m✓[39m AA-04: oracle output equals the hand-derived expected values[32m 61[2mms[22m[39m
+     [32m✓[39m AA-05: oracle output equals the hand-derived expected values[32m 54[2mms[22m[39m
+     [32m✓[39m AA-06: oracle output equals the hand-derived expected values[32m 54[2mms[22m[39m
+     [32m✓[39m AA-07: oracle output equals the hand-derived expected values[32m 57[2mms[22m[39m
+     [32m✓[39m AA-08: oracle output equals the hand-derived expected values[32m 66[2mms[22m[39m
+     [32m✓[39m is deterministic: repeated oracle runs are byte-identical[32m 113[2mms[22m[39m
+[31m     [31m×[31m aggregates AA-07 sessions by timestamp order when intraday rows are shuffled[39m[32m 76[2mms[22m[39m
+[31m     [31m×[31m orders bars by actual instant across differing UTC offsets[39m[32m 63[2mms[22m[39m
+     [32m✓[39m keeps file order for bars sharing the same instant[32m 131[2mms[22m[39m
+     [32m✓[39m never confirms a split without an action record (AA-03 guard)[32m 54[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/unit/oracle-parity.test.ts[2m > [22mindependent Python oracle parity (T003)[2m > [22maggregates AA-07 sessions by timestamp order when intraday rows are shuffled
+[31m[1mAssertionError[22m: expected [ { symbol: 'SYNTH', …(8) } ] to deeply equal [ { symbol: 'SYNTH', …(8) } ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,28 +1,28 @@[39m
+[2m  [[22m
+[2m    {[22m
+[2m      "allMatchesDaily": false,[22m
+[2m      "allSessions": {[22m
+[32m-       "close": "104",[39m
+[31m+       "close": "98.5",[39m
+[2m        "high": "105",[22m
+[2m        "low": "97",[22m
+[32m-       "open": "98",[39m
+[31m+       "open": "102",[39m
+[2m        "volume": "180000",[22m
+[2m      },[22m
+[2m      "daily": {[22m
+[2m        "close": "102",[22m
+[2m        "high": "103",[22m
+[2m        "low": "99",[22m
+[2m        "open": "100",[22m
+[2m        "volume": "150000",[22m
+[2m      },[22m
+[32m-     "regularMatchesDaily": true,[39m
+[31m+     "regularMatchesDaily": false,[39m
+[2m      "regularOnly": {[22m
+[32m-       "close": "102",[39m
+[31m+       "close": "101",[39m
+[2m        "high": "103",[22m
+[2m        "low": "99",[22m
+[32m-       "open": "100",[39m
+[31m+       "open": "101",[39m
+[2m        "volume": "150000",[22m
+[2m      },[22m
+[2m      "sessionDate": "2026-03-10",[22m
+[2m      "sessionVerifiable": true,[22m
+[2m      "symbol": "SYNTH",[22m
+
+[36m [2m❯[22m tests/unit/oracle-parity.test.ts:[2m81:52[22m[39m
+    [90m 79|[39m     // aggregation would take the post bar's open and the pre bar's cl…
+    [90m 80|[39m     const shuffled = [header, ...lines.slice(1).reverse()].join('\n') …
+    [90m 81|[39m     expect(runOracleOnIntraday(shuffled).sessions).toEqual(aa07Expecte…
+    [90m   |[39m                                                    [31m^[39m
+    [90m 82|[39m   })[33m;[39m
+    [90m 83|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/oracle-parity.test.ts[2m > [22mindependent Python oracle parity (T003)[2m > [22morders bars by actual instant across differing UTC offsets
+[31m[1mAssertionError[22m: expected [ { symbol: 'SYNTH', …(8) } ] to deeply equal [ { symbol: 'SYNTH', …(8) } ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,28 +1,28 @@[39m
+[2m  [[22m
+[2m    {[22m
+[2m      "allMatchesDaily": false,[22m
+[2m      "allSessions": {[22m
+[32m-       "close": "104",[39m
+[31m+       "close": "98.5",[39m
+[2m        "high": "105",[22m
+[2m        "low": "97",[22m
+[32m-       "open": "98",[39m
+[31m+       "open": "102",[39m
+[2m        "volume": "180000",[22m
+[2m      },[22m
+[2m      "daily": {[22m
+[2m        "close": "102",[22m
+[2m        "high": "103",[22m
+[2m        "low": "99",[22m
+[2m        "open": "100",[22m
+[2m        "volume": "150000",[22m
+[2m      },[22m
+[32m-     "regularMatchesDaily": true,[39m
+[31m+     "regularMatchesDaily": false,[39m
+[2m      "regularOnly": {[22m
+[32m-       "close": "102",[39m
+[31m+       "close": "101",[39m
+[2m        "high": "103",[22m
+[2m        "low": "99",[22m
+[32m-       "open": "100",[39m
+[31m+       "open": "101",[39m
+[2m        "volume": "150000",[22m
+[2m      },[22m
+[2m      "sessionDate": "2026-03-10",[22m
+[2m      "sessionVerifiable": true,[22m
+[2m      "symbol": "SYNTH",[22m
+
+[36m [2m❯[22m tests/unit/oracle-parity.test.ts:[2m97:52[22m[39m
+    [90m 95|[39m     )[33m;[39m
+    [90m 96|[39m     [35mconst[39m shuffled [33m=[39m [header[33m,[39m [33m...[39mrows[33m.[39m[34mreverse[39m()][33m.[39m[34mjoin[39m([32m'\n'[39m) [33m+[39m [32m'\n'[39m[33m;[39m
+    [90m 97|[39m     expect(runOracleOnIntraday(shuffled).sessions).toEqual(aa07Expecte…
+    [90m   |[39m                                                    [31m^[39m
+    [90m 98|[39m   })[33m;[39m
+    [90m 99|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m12 passed[39m[22m[90m (14)[39m
+[2m   Start at [22m 01:05:43
+[2m   Duration [22m 1.33s[2m (tests 91%, transform 6%, import 2%, worker 1%)[22m
+
+exit=1

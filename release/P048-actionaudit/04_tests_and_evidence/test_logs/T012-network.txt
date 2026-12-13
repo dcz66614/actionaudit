@@ -1,0 +1,9 @@
+T012 network request log (full audit: AA-07 import -> profile -> run -> JSON/HTML/CSV export)
+total requests recorded: 4
+external requests: 0
+route-guard aborted external: 0
+
+GET http://127.0.0.1:4173/
+GET http://127.0.0.1:4173/assets/index-wh-xoTDz.js
+GET http://127.0.0.1:4173/assets/index-DWlRpKQ2.css
+GET http://127.0.0.1:4173/assets/audit.worker-Bv3qqVce.js

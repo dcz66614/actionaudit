@@ -1,0 +1,14 @@
+P048 T014 freeze gates (2026-12-13, coordinator-run on source commit 3bbd34e + freeze packaging tree)
+Environment: Linux x64 VM (restarted mid-run; gates re-run in full after restart), Node v24.22.1, npm 10.9.4, Python 3.12.3, Chromium 160.0.8195.19 (Playwright 1.66.0)
+npm_config_cache=~/workspace/tmp-cache/npm TMPDIR=~/workspace/tmp-cache/tmp PLAYWRIGHT_BROWSERS_PATH=~/workspace/tmp-cache/playwright
+
+npm run typecheck -> exit 0
+npm run test -> exit 0, 62 files / 749 tests passed
+npm run build -> exit 0
+npm run verify:fixtures -> exit 0 (AA-01..AA-08 oracle field-for-field, spec literals)
+npm run test:e2e -> exit 0, 18 passed
+  perf 50,000 daily: attempts 1534/1928/1701 ms, min 1534 ms (limit 5000) PASS
+  perf 250,000 intraday: attempts 3626/3628/5592 ms, min 3626 ms (limit 8000) PASS
+npm run package:release -> deterministic double-run, byte-identical (hashes in FREEZE.md)
+npm run verify:release -> exit 0, all checks PASS (see FREEZE.md)
+Clean-copy verification: see evidence/release/clean-copy/ (outside ZIP) and FREEZE.md.

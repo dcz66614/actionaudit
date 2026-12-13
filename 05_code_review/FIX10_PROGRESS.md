@@ -1,0 +1,5 @@
+# P048 T013 fix-10 进度
+
+- 基线（2026-12-13 08:45 GMT）：repro-r10 9 failed / 6 passed（与 R10 报告一致）。X-02 失败点在前提断言 `observedRatio toBeUndefined`：实测比值为 0（pre/post，pre 中位数 0 时分子为零、比值已定义），披露实际已存在、结论为 SUSPECTED_ANOMALY，与协调员期望（比值未定义、结论 INDETERMINATE）不一致。处理：零 pre 中位数时价格比值按不可计算处理（与零 post 中位数、零 pre 量中位数对称），披露标志改按中位数已计算呈现判定——满足 repro 原断言与协调员期望结论，理由记入 FIX10_REPORT。
+- fix10-1（E-01/E-02）：Codex gpt-6.2-sol 单次 exit 0（95,531 tokens，无额度失败、无 flag）。repro 9f/6p → 6f/9p（E-01a/E-01b/E-02 转绿，C1–C6 保持）。施工员亲自复跑：typecheck 0、unit 564/564（51 files，含 10 项 fix10 回归）、build 0、verify:fixtures 0、privacy 0、e2e 18/18（日志 evidence/test_logs/FIX10-1-gates.txt）。e2e 噪声（截图/T012 日志）已恢复父提交版本，不入提交。
+- fix10-2（E-03–E-07 + repro 迁移）：Codex gpt-6.2-sol 单次 exit 0（86,872 tokens，无额度失败、无 flag）。repro 迁移前 15/15 全绿，逐字节迁入 tests/unit（施工员 cmp 核对一致）。断言改写 5 处（E-04 冲突句，强度增强）。施工员复核后三处对齐小改（possible 间隙集口径与记录路径一致、SINGLE_DAY_RATIO 补间隙 rowRefs、合并假设间隙说明双分句），亲自复跑：typecheck 0、unit 594/594（52 files）、build 0、verify:fixtures 0、privacy 0、e2e 18/18（日志 evidence/test_logs/FIX10-2-gates.txt）。e2e 噪声已恢复父提交版本。FIX10_REPORT.md 已落盘。

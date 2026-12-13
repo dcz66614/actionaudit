@@ -1,0 +1,16 @@
+{
+  "id": "AA-03",
+  "title": "Real price shock that looks like a 2:1 split, no action record",
+  "config": {
+    "priceBasis": "UNADJUSTED",
+    "volumeBasis": "UNADJUSTED",
+    "adjCloseSemantics": "TOTAL_RETURN_ADJUSTED",
+    "dividendsFieldSemantics": "ORDINARY_ONLY",
+    "priceTolerancePct": 8,
+    "volumeSupportTolerancePct": 45,
+    "sessionPriceTolerancePct": 0.1,
+    "sessionVolumeTolerancePct": 0.5
+  },
+  "expectedStatus": "SUSPECTED_ANOMALY",
+  "derivation": "Close ratio across 2026-03-06 -> 2026-03-09 is 100/50 = 2, matching candidate ratio 2. But volume median ratio is 1050000/1000000 = 1.05 (only +5%, far from the x2 a split implies) and there is no split action record. Price ratio alone can never confirm a split -> at most SUSPECTED_ANOMALY, with real price shock as an alternative explanation."
+}

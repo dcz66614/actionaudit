@@ -1,0 +1,20 @@
+{
+  "fixture": "AA-03",
+  "splits": [],
+  "cumulativePriceFactor": "1",
+  "cumulativeVolumeFactor": "1",
+  "cumulativeBySymbol": {},
+  "splitWindow": null,
+  "splitWindows": [],
+  "jump": {
+    "fromDate": "2026-03-06",
+    "toDate": "2026-03-09",
+    "priceRatio": "2",
+    "windowPriceRatio": "2",
+    "candidateRatio": "2",
+    "volumeRatio": "1.05",
+    "hasSplitRecord": false
+  },
+  "distributions": [],
+  "sessions": []
+}

@@ -1,0 +1,206 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-r6[39m
+
+ [31m❯[39m evidence/review/repro-r6-astra.test.ts [2m([22m[2m11 tests[22m[2m | [22m[31m10 failed[39m[2m)[22m[32m 139[2mms[22m[39m
+   [31m❯[39m J-01 reliably other-dated cash row described as attribution unknown [2m(2)[22m
+[31m     [31m×[31m A: mistyped 03-10 + certain cash 03-11 — 03-10 text must not call the 03-11 row unprovable[39m[32m 34[2mms[22m[39m
+[31m     [31m×[31m B: certain cash both days — neither finding may say the other-date row may involve its date[39m[32m 9[2mms[22m[39m
+   [31m❯[39m J-02 joint-interval evidence renders unknown amounts as D=0 [2m(2)[22m
+[31m     [31m×[31m both groups amount-unknown: INTERVAL_JOINT must not present D=0 / multiplier=1 as observed[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m one group usable, one unknown: only the usable group may show a numeric D[39m[32m 8[2mms[22m[39m
+   [31m❯[39m J-03 field-semantics contradiction evidence misattributed / from missing amounts [2m(3)[22m
+[31m     [31m×[31m A: a positive group must not carry a negative-derivation contradiction[39m[32m 10[2mms[22m[39m
+[31m     [31m×[31m B: a dropped cash amount must not prove a semantics contradiction[39m[32m 4[2mms[22m[39m
+     [32m✓[39m B control: the same input with a usable cash amount of 4 derives positive and states no contradiction[32m 29[2mms[22m[39m
+   [31m❯[39m J-04 split unknown tier treats reliably off-date rows as event-date candidates [2m(3)[22m
+[31m     [31m×[31m A1: symbol-unreliable split row reliably dated 03-09 must not be implied to be a 03-10 candidate[39m[32m 10[2mms[22m[39m
+[31m     [31m×[31m A2: type-unreliable row reliably dated 03-09 must not support event-date undeterminability[39m[32m 10[2mms[22m[39m
+[31m     [31m×[31m B: event-date unattributable row — missing evidence must distinguish usable from existing[39m[32m 11[2mms[22m[39m
+   [31m❯[39m J-05 mixed-type citation wording labels the whole cited set unknown-type [2m(1)[22m
+[31m     [31m×[31m the unknown-type clause must be scoped to the type-unknown row only[39m[32m 2[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 10 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r6-astra.test.ts[2m > [22mJ-01 reliably other-dated cash row described as attribution unknown[2m > [22mA: mistyped 03-10 + certain cash 03-11 — 03-10 text must not call the 03-11 row unprovable
+[31m[1mAssertionError[22m: expected 'No usable cash distribution record is…' not to contain 'their symbol or date cannot be proven'[39m
+
+Expected: [32m"their symbol or date cannot be proven"[39m
+Received: [31m"No usable cash distribution record is available for 2026-03-10; dropped cash-type record(s) with unreliable attribution exist, but their symbol or date cannot be proven, and the dropped action row(s) cited have unknown type and may involve a cash distribution, so whether a cash distribution record exists cannot be determined for 2026-03-10 and any amount is unknown."[39m
+
+[36m [2m❯[22m evidence/review/repro-r6-astra.test.ts:[2m89:36[22m[39m
+    [90m 87|[39m     [35mconst[39m record [33m=[39m march10[33m.[39msupportingEvidence
+    [90m 88|[39m       [33m.[39m[34mfind[39m((e) [33m=>[39m e[33m.[39mformulaId [33m===[39m [32m'DIST.ACTION_RECORD'[39m)[33m![39m[33m;[39m
+    [90m 89|[39m     expect(record.explanation).not.toContain('their symbol or date can…
+    [90m   |[39m                                    [31m^[39m
+    [90m 90|[39m     [34mexpect[39m(record[33m.[39mexplanation)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'unreliable attribution'[39m)[33m;[39m
+    [90m 91|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r6-astra.test.ts[2m > [22mJ-01 reliably other-dated cash row described as attribution unknown[2m > [22mB: certain cash both days — neither finding may say the other-date row may involve its date
+[31m[1mAssertionError[22m: expected 'Every cash distribution record for 20…' not to contain 'may also involve 2026-03-10'[39m
+
+Expected: [32m"may also involve 2026-03-10"[39m
+Received: [31m"Every cash distribution record for 2026-03-10 was dropped during parsing or validation; the references cite the dropped records, whose amounts are unknown. Additional dropped cash-type record(s) with attribution unknown may also involve 2026-03-10; whether they belong to this symbol and date cannot be proven. All amounts are unknown."[39m
+
+[36m [2m❯[22m evidence/review/repro-r6-astra.test.ts:[2m109:38[22m[39m
+    [90m107|[39m         [33m.[39m[34mfind[39m((e) [33m=>[39m e[33m.[39mformulaId [33m===[39m [32m'DIST.ACTION_RECORD'[39m)[33m![39m[33m;[39m
+    [90m108|[39m       expect(record.explanation).toContain(`Every cash distribution re…
+    [90m109|[39m       expect(record.explanation).not.toContain(`may also involve ${dat…
+    [90m   |[39m                                      [31m^[39m
+    [90m110|[39m       [34mexpect[39m(record[33m.[39mexplanation)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'attribution unknown'[39m)[33m;[39m
+    [90m111|[39m       [35mvoid[39m other[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r6-astra.test.ts[2m > [22mJ-02 joint-interval evidence renders unknown amounts as D=0[2m > [22mboth groups amount-unknown: INTERVAL_JOINT must not present D=0 / multiplier=1 as observed
+[31m[1mAssertionError[22m: expected '2026-03-10: D=0, multiplier=1; 2026-0…' not to contain 'D=0'[39m
+
+Expected: [32m"D=0"[39m
+Received: [31m"2026-03-10: D=0, multiplier=1; 2026-03-11: D=0, multiplier=1"[39m
+
+[36m [2m❯[22m evidence/review/repro-r6-astra.test.ts:[2m133:34[22m[39m
+    [90m131|[39m       [33m.[39m[34mfind[39m((e) [33m=>[39m e[33m.[39mformulaId [33m===[39m [32m'DIST.INTERVAL_JOINT'[39m)[33m;[39m
+    [90m132|[39m     [35mif[39m (joint [33m!==[39m undefined) {
+    [90m133|[39m       [34mexpect[39m(joint[33m.[39mobserved)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'D=0'[39m)[33m;[39m
+    [90m   |[39m                                  [31m^[39m
+    [90m134|[39m       [34mexpect[39m(joint[33m.[39mobserved)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'multiplier=1'[39m)[33m;[39m
+    [90m135|[39m       [90m// The dropped rows that make the amounts unknown must be cited.[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r6-astra.test.ts[2m > [22mJ-02 joint-interval evidence renders unknown amounts as D=0[2m > [22mone group usable, one unknown: only the usable group may show a numeric D
+[31m[1mAssertionError[22m: expected '2026-03-10: D=2, multiplier=0.98; 202…' not to contain '2026-03-11: D=0'[39m
+
+Expected: [32m"2026-03-1[7m1: D=0[27m"[39m
+Received: [31m"2026-03-1[7m0: D=2, multiplier=0.98; 2026-03-11: D=0, multiplier=1[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r6-astra.test.ts:[2m156:34[22m[39m
+    [90m154|[39m     [35mif[39m (joint [33m!==[39m undefined) {
+    [90m155|[39m       [34mexpect[39m(joint[33m.[39mobserved)[33m.[39m[34mtoContain[39m([32m'2026-03-10: D=2'[39m)[33m;[39m
+    [90m156|[39m       [34mexpect[39m(joint[33m.[39mobserved)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'2026-03-11: D=0'[39m)[33m;[39m
+    [90m   |[39m                                  [31m^[39m
+    [90m157|[39m     }
+    [90m158|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r6-astra.test.ts[2m > [22mJ-03 field-semantics contradiction evidence misattributed / from missing amounts[2m > [22mA: a positive group must not carry a negative-derivation contradiction
+[31m[1mAssertionError[22m: expected 'cashDividend=2, capitalGain=0, derive…' not to contain 'derivedOrdinary=2'[39m
+
+Expected: [32m"derivedOrdinary=2"[39m
+Received: [31m"[7mcashDividend=2, capitalGain=0, [27mderivedOrdinary=2"[39m
+
+[36m [2m❯[22m evidence/review/repro-r6-astra.test.ts:[2m182:42[22m[39m
+    [90m180|[39m       [90m// 2026-03-11 group that actually derives negative, with[39m
+    [90m181|[39m       [90m// that group's numbers.[39m
+    [90m182|[39m       expect(contradiction.observed).not.toContain('derivedOrdinary=2'…
+    [90m   |[39m                                          [31m^[39m
+    [90m183|[39m       expect(contradiction.rowRefs.some((r) => r.file === 'actions:act…
+    [90m184|[39m     }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r6-astra.test.ts[2m > [22mJ-03 field-semantics contradiction evidence misattributed / from missing amounts[2m > [22mB: a dropped cash amount must not prove a semantics contradiction
+[31m[1mAssertionError[22m: expected { …(4) } to be undefined[39m
+
+[32m- Expected:[39m
+undefined
+
+[31m+ Received:[39m
+{
+  "explanation": "The Dividends field is declared to include capital gains, yet the cash_dividend total is smaller than the capital-gain total: subtracting would make the ordinary amount negative, so the records contradict the declared semantics.",
+  "formulaId": "DIST.FIELD_SEMANTICS_CONTRADICTION",
+  "observed": "cashDividend=0, capitalGain=3, derivedOrdinary=-3",
+  "rowRefs": [
+    {
+      "file": "actions:actions.csv",
+      "row": 3,
+    },
+  ],
+}
+
+[36m [2m❯[22m evidence/review/repro-r6-astra.test.ts:[2m211:27[22m[39m
+    [90m209|[39m     [90m// The cash total is unknown (its only record was dropped);[39m
+    [90m210|[39m     [90m// 0 - 3 = -3 must not be presented as a proven contradiction.[39m
+    [90m211|[39m     [34mexpect[39m(contradiction)[33m.[39m[34mtoBeUndefined[39m()[33m;[39m
+    [90m   |[39m                           [31m^[39m
+    [90m212|[39m   })[33m;[39m
+    [90m213|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r6-astra.test.ts[2m > [22mJ-04 split unknown tier treats reliably off-date rows as event-date candidates[2m > [22mA1: symbol-unreliable split row reliably dated 03-09 must not be implied to be a 03-10 candidate
+[31m[1mAssertionError[22m: expected '{"id":"F-0001","category":"SPLIT","co…' to contain '2026-03-09'[39m
+
+Expected: [32m"2026-03-09"[39m
+Received: [31m"{"id":"F-0001","category":"SPLIT","code":"SPLIT_LIKE_JUMP_NO_RECORD","status":"SUSPECTED_ANOMALY","severity":"MEDIUM","symbol":"X","eventDate":"2026-03-10","hypothesis":"X close moved by a split-like ratio of 2 on 2026-03-10 (candidate 2:1, window-median volume ratio 2) with no usable split action record; whether one exists cannot be determined (dropped rows with unknown attribution may include one).","supportingEvidence":[{"formulaId":"SPLIT.HYPOTHESIS.PRICE_RATIO","observed":"2","expected":"2","rowRefs":[{"file":"prices:prices.csv","row":2},{"file":"prices:prices.csv","row":3},{"file":"prices:prices.csv","row":4},{"file":"prices:prices.csv","row":5},{"file":"prices:prices.csv","row":6},{"file":"prices:prices.csv","row":7},{"file":"prices:prices.csv","row":8},{"file":"prices:prices.csv","row":9},{"file":"prices:prices.csv","row":10},{"file":"prices:prices.csv","row":11}],"explanation":"The window-median price ratio is within tolerance of the candidate split ratio; a price ratio alone can never confirm a split."},{"formulaId":"SPLIT.HYPOTHESIS.VOLUME_RATIO","observed":"2","expected":"2","rowRefs":[{"file":"prices:prices.csv","row":2},{"file":"prices:prices.csv","row":3},{"file":"prices:prices.csv","row":4},{"file":"prices:prices.csv","row":5},{"file":"prices:prices.csv","row":6},{"file":"prices:prices.csv","row":7},{"file":"prices:prices.csv","row":8},{"file":"prices:prices.csv","row":9},{"file":"prices:prices.csv","row":10},{"file":"prices:prices.csv","row":11}],"explanation":"The window-median volume ratio weakly corroborates the candidate split ratio; volume corroboration alone cannot confirm a split."}],"counterEvidence":[{"formulaId":"SPLIT.HYPOTHESIS.RECORD_EXISTENCE_UNKNOWN","observed":"split record existence undetermined (dropped action rows: MISSING_SYMBOL at actions:actions.csv:2)","rowRefs":[{"file":"actions:actions.csv","row":2}],"explanation":"Whether a corporate action record declares a split at this date cannot be determined: dropped action row(s) whose attribution is unknown may include a split record for this symbol, so the jump cannot be confirmed as a split."},{"formulaId":"SPLIT.DROPPED_ROWS","observed":"MISSING_SYMBOL at actions:actions.csv:2","rowRefs":[{"file":"actions:actions.csv","row":2}],"explanation":"1 dropped row(s) may fall in the judged window (attribution unknown), so the window medians were computed from incomplete input."}],"alternatives":["A genuine market price shock can move the price by a split-like ratio.","A currency or unit change in the source data can mimic a split ratio.","A provider basis change (adjusted vs unadjusted history) can mimic a split ratio."],"missingEvidence":["Whether a usable corporate action record exists for the suspected split cannot be determined (dropped action rows with unknown attribution: MISSING_SYMBOL at actions:actions.csv:2).","1 dropped row(s) may fall in the judged window (attribution unknown) and were dropped before the audit (MISSING_SYMBOL); the window input is incomplete."]}"[39m
+
+[36m [2m❯[22m evidence/review/repro-r6-astra.test.ts:[2m248:18[22m[39m
+    [90m246|[39m     [90m// event-date existence is undeterminable because of this row.[39m
+    [90m247|[39m     [35mconst[39m text [33m=[39m [33mJSON[39m[33m.[39m[34mstringify[39m(finding)[33m;[39m
+    [90m248|[39m     [34mexpect[39m(text)[33m.[39m[34mtoContain[39m([32m'2026-03-09'[39m)[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m249|[39m     expect(text).not.toContain('may include a split record for this sy…
+    [90m250|[39m     expect(finding.hypothesis).not.toContain('whether one exists canno…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r6-astra.test.ts[2m > [22mJ-04 split unknown tier treats reliably off-date rows as event-date candidates[2m > [22mA2: type-unreliable row reliably dated 03-09 must not support event-date undeterminability
+[31m[1mAssertionError[22m: expected '{"id":"F-0001","category":"SPLIT","co…' to contain '2026-03-09'[39m
+
+Expected: [32m"2026-03-09"[39m
+Received: [31m"{"id":"F-0001","category":"SPLIT","code":"SPLIT_LIKE_JUMP_NO_RECORD","status":"SUSPECTED_ANOMALY","severity":"MEDIUM","symbol":"X","eventDate":"2026-03-10","hypothesis":"X close moved by a split-like ratio of 2 on 2026-03-10 (candidate 2:1, window-median volume ratio 2) with no usable split action record; whether one exists cannot be determined (dropped rows with unknown attribution may include one).","supportingEvidence":[{"formulaId":"SPLIT.HYPOTHESIS.PRICE_RATIO","observed":"2","expected":"2","rowRefs":[{"file":"prices:prices.csv","row":2},{"file":"prices:prices.csv","row":3},{"file":"prices:prices.csv","row":4},{"file":"prices:prices.csv","row":5},{"file":"prices:prices.csv","row":6},{"file":"prices:prices.csv","row":7},{"file":"prices:prices.csv","row":8},{"file":"prices:prices.csv","row":9},{"file":"prices:prices.csv","row":10},{"file":"prices:prices.csv","row":11}],"explanation":"The window-median price ratio is within tolerance of the candidate split ratio; a price ratio alone can never confirm a split."},{"formulaId":"SPLIT.HYPOTHESIS.VOLUME_RATIO","observed":"2","expected":"2","rowRefs":[{"file":"prices:prices.csv","row":2},{"file":"prices:prices.csv","row":3},{"file":"prices:prices.csv","row":4},{"file":"prices:prices.csv","row":5},{"file":"prices:prices.csv","row":6},{"file":"prices:prices.csv","row":7},{"file":"prices:prices.csv","row":8},{"file":"prices:prices.csv","row":9},{"file":"prices:prices.csv","row":10},{"file":"prices:prices.csv","row":11}],"explanation":"The window-median volume ratio weakly corroborates the candidate split ratio; volume corroboration alone cannot confirm a split."}],"counterEvidence":[{"formulaId":"SPLIT.HYPOTHESIS.RECORD_EXISTENCE_UNKNOWN","observed":"split record existence undetermined (dropped action rows: UNKNOWN_ACTION_TYPE at actions:actions.csv:2)","rowRefs":[{"file":"actions:actions.csv","row":2}],"explanation":"Whether a corporate action record declares a split at this date cannot be determined: dropped action row(s) whose attribution is unknown may include a split record for this symbol, so the jump cannot be confirmed as a split."},{"formulaId":"SPLIT.DROPPED_ROWS","observed":"UNKNOWN_ACTION_TYPE at actions:actions.csv:2","rowRefs":[{"file":"actions:actions.csv","row":2}],"explanation":"1 dropped row(s) fall in the judged window, so the window medians were computed from incomplete input."}],"alternatives":["A genuine market price shock can move the price by a split-like ratio.","A currency or unit change in the source data can mimic a split ratio.","A provider basis change (adjusted vs unadjusted history) can mimic a split ratio."],"missingEvidence":["Whether a usable corporate action record exists for the suspected split cannot be determined (dropped action rows with unknown attribution: UNKNOWN_ACTION_TYPE at actions:actions.csv:2).","1 dropped row(s) fall in the judged window and were dropped before the audit (UNKNOWN_ACTION_TYPE); the window input is incomplete."]}"[39m
+
+[36m [2m❯[22m evidence/review/repro-r6-astra.test.ts:[2m263:18[22m[39m
+    [90m261|[39m     [35mconst[39m finding [33m=[39m [34mbyCategory[39m(report[33m,[39m [32m'SPLIT'[39m[33m,[39m [32m'X'[39m)[[34m0[39m][33m![39m[33m;[39m
+    [90m262|[39m     [35mconst[39m text [33m=[39m [33mJSON[39m[33m.[39m[34mstringify[39m(finding)[33m;[39m
+    [90m263|[39m     [34mexpect[39m(text)[33m.[39m[34mtoContain[39m([32m'2026-03-09'[39m)[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m264|[39m     expect(text).not.toContain('may include a split record for this sy…
+    [90m265|[39m     expect(finding.hypothesis).not.toContain('whether one exists canno…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r6-astra.test.ts[2m > [22mJ-04 split unknown tier treats reliably off-date rows as event-date candidates[2m > [22mB: event-date unattributable row — missing evidence must distinguish usable from existing
+[31m[1mAssertionError[22m: expected 'Whether a usable corporate action rec…' not to contain 'Whether a usable corporate action rec…'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Whether a usable corporate action record exists[39m
+[31m+ Whether a usable corporate action record exists[7m for the suspected split cannot be determined (dropped action rows with unknown attribution: MISSING_SYMBOL at actions:actions.csv:2).[27m[39m
+[31m+ 1 dropped row(s) may fall in the judged window (attribution unknown) and were dropped before the audit (MISSING_SYMBOL); the window input is incomplete.[39m
+
+[36m [2m❯[22m evidence/review/repro-r6-astra.test.ts:[2m280:25[22m[39m
+    [90m278|[39m     [90m// No usable record is a known fact; only the dropped row's[39m
+    [90m279|[39m     [90m// original existence is undeterminable.[39m
+    [90m280|[39m     expect(missing).not.toContain('Whether a usable corporate action r…
+    [90m   |[39m                         [31m^[39m
+    [90m281|[39m     [34mexpect[39m(missing)[33m.[39m[34mtoContain[39m([32m'cannot be determined'[39m)[33m;[39m
+    [90m282|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r6-astra.test.ts[2m > [22mJ-05 mixed-type citation wording labels the whole cited set unknown-type[2m > [22mthe unknown-type clause must be scoped to the type-unknown row only
+[31m[1mAssertionError[22m: expected 'No usable cash distribution record is…' not to contain 'the dropped action row(s) cited have …'[39m
+
+Expected: [32m"the dropped action row(s) cited have unknown type"[39m
+Received: [31m"No usable cash distribution record is available for 2026-03-10; dropped cash-type record(s) with unreliable attribution exist, but their symbol or date cannot be proven, and the dropped action row(s) cited have unknown type and may involve a cash distribution, so whether a cash distribution record exists cannot be determined for 2026-03-10 and any amount is unknown."[39m
+
+[36m [2m❯[22m evidence/review/repro-r6-astra.test.ts:[2m307:36[22m[39m
+    [90m305|[39m     [90m// describe the cited rows collectively as unknown-type[39m
+    [90m306|[39m     [90m// without scoping to row 2.[39m
+    [90m307|[39m     expect(record.explanation).not.toContain('the dropped action row(s…
+    [90m   |[39m                                    [31m^[39m
+    [90m308|[39m   })[33m;[39m
+    [90m309|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m10 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 06:26:12
+[2m   Duration [22m 662ms[2m (transform 43%, tests 40%, import 14%, worker 4%)[22m
+

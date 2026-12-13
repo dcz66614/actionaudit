@@ -1,0 +1,73 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-r6[39m
+
+ [31m❯[39m evidence/review/repro-r6-coordinator.test.ts [2m([22m[2m16 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 297[2mms[22m[39m
+   [32m✓[39m R6-Q1 merged two-day jump with dropped split record at the second leg [2m(1)[22m
+     [32m✓[39m a split record dated at leg 2 must not be dismissed as unrelated to the combined jump[32m 33[2mms[22m[39m
+   [31m❯[39m R6-Q2 joint interval: other-date certain cash row wording [2m(2)[22m
+[31m     [31m×[31m a reliably other-dated cash row must not be described as unprovable attribution[39m[32m 19[2mms[22m[39m
+[31m     [31m×[31m certain branch: an other-date certain cash row must not be said to possibly involve this date[39m[32m 5[2mms[22m[39m
+   [32m✓[39m R6-Q3 off-date split row with unreliable symbol [2m(1)[22m
+     [32m✓[39m symbol-unreliable off-date split row forces unknown, never absent or off-date certainty[32m 20[2mms[22m[39m
+   [32m✓[39m R6-Q4 off-date split row for another symbol [2m(1)[22m
+     [32m✓[39m a reliably other-symbol split row does not touch the absent tier[32m 19[2mms[22m[39m
+   [32m✓[39m R6-Q5 ragged split row at the event date [2m(1)[22m
+     [32m✓[39m a ragged split-typed row at the event date proves neither existence nor absence[32m 27[2mms[22m[39m
+   [32m✓[39m R6-Q6 off-date split record at window boundaries [2m(2)[22m
+     [32m✓[39m records dated at the first pre-window date and last post-window date are off-date evidence[32m 26[2mms[22m[39m
+     [32m✓[39m a record dated one day before the full pre-window is outside and silent[32m 10[2mms[22m[39m
+   [32m✓[39m R6-Q7 session wording with cross-file row-number collision [2m(1)[22m
+     [32m✓[39m prices row 6 and intraday row 6 stay distinguishable in session evidence[32m 14[2mms[22m[39m
+   [32m✓[39m R6-Q8 usable cash record plus attribution-unreliable dropped cash row [2m(1)[22m
+     [32m✓[39m amounts are labelled usable-only and the dropped row is not asserted as a record for the date[32m 4[2mms[22m[39m
+   [32m✓[39m R6-Q9 usable split record plus same-date dropped split record [2m(1)[22m
+     [32m✓[39m the recorded check is downgraded and cites the dropped row with its identity[32m 15[2mms[22m[39m
+   [32m✓[39m R6-Q10 header structure rejection and the row limit [2m(2)[22m
+     [32m✓[39m under the limit: a missing required column reports the structure code and the full count[32m 2[2mms[22m[39m
+     [32m✓[39m past the limit: the limit rejection fires first; its cap must be disclosed[32m 46[2mms[22m[39m
+   [32m✓[39m R6-Q11 normal-file rowCount reconciliation [2m(1)[22m
+     [32m✓[39m parsed + dropped equals the manifest rowCount, blank lines excluded[32m 0[2mms[22m[39m
+   [32m✓[39m R6-Q12 determinism with fix-5 evidence text [2m(2)[22m
+     [32m✓[39m two runs over the same rich input serialize byte-identically[32m 50[2mms[22m[39m
+     [32m✓[39m core runAudit with an injected clock is byte-identical across runs[32m 1[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r6-coordinator.test.ts[2m > [22mR6-Q2 joint interval: other-date certain cash row wording[2m > [22ma reliably other-dated cash row must not be described as unprovable attribution
+[31m[1mAssertionError[22m: expected 'No usable cash distribution record is…' not to contain 'their symbol or date cannot be proven'[39m
+
+Expected: [32m"their symbol or date cannot be proven"[39m
+Received: [31m"No usable cash distribution record is available for 2026-03-10; dropped cash-type record(s) with unreliable attribution exist, but their symbol or date cannot be proven, and the dropped action row(s) cited have unknown type and may involve a cash distribution, so whether a cash distribution record exists cannot be determined for 2026-03-10 and any amount is unknown."[39m
+
+[36m [2m❯[22m evidence/review/repro-r6-coordinator.test.ts:[2m147:36[22m[39m
+    [90m145|[39m     [90m// explanation must not claim its symbol or date cannot be[39m
+    [90m146|[39m     [90m// proven, nor that it may involve 2026-03-10.[39m
+    [90m147|[39m     expect(record.explanation).not.toContain('their symbol or date can…
+    [90m   |[39m                                    [31m^[39m
+    [90m148|[39m     expect(record.explanation).not.toContain('may also involve 2026-03…
+    [90m149|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r6-coordinator.test.ts[2m > [22mR6-Q2 joint interval: other-date certain cash row wording[2m > [22mcertain branch: an other-date certain cash row must not be said to possibly involve this date
+[31m[1mAssertionError[22m: expected 'Every cash distribution record for 20…' not to contain 'may also involve 2026-03-10'[39m
+
+Expected: [32m"may also involve 2026-03-10"[39m
+Received: [31m"Every cash distribution record for 2026-03-10 was dropped during parsing or validation; the references cite the dropped records, whose amounts are unknown. Additional dropped cash-type record(s) with attribution unknown may also involve 2026-03-10; whether they belong to this symbol and date cannot be proven. All amounts are unknown."[39m
+
+[36m [2m❯[22m evidence/review/repro-r6-coordinator.test.ts:[2m172:36[22m[39m
+    [90m170|[39m     [90m// cannot "also involve" 2026-03-10, and its belonging is not[39m
+    [90m171|[39m     [90m// unknown.[39m
+    [90m172|[39m     expect(record.explanation).not.toContain('may also involve 2026-03…
+    [90m   |[39m                                    [31m^[39m
+    [90m173|[39m     [34mexpect[39m(record[33m.[39mexplanation)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'attribution unknown'[39m)[33m;[39m
+    [90m174|[39m     [35mconst[39m missing [33m=[39m march10[33m.[39mmissingEvidence[33m.[39m[34mjoin[39m([32m'\n'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m14 passed[39m[22m[90m (16)[39m
+[2m   Start at [22m 06:26:19
+[2m   Duration [22m 710ms[2m (tests 73%, import 14%, transform 12%, worker 2%)[22m
+

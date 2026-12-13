@@ -1,0 +1,107 @@
+P048-T007 semantic fix: fail-before run (tests updated, implementation not yet changed)
+Command: npx vitest run tests/unit/distribution-audit.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-t005[39m
+
+ [31m❯[39m tests/unit/distribution-audit.test.ts [2m([22m[2m19 tests[22m[2m | [22m[31m4 failed[39m[2m)[22m[32m 154[2mms[22m[39m
+   [31m❯[39m distribution checks against fixtures and oracle (T007) [2m(12)[22m
+     [32m✓[39m AA-04: ordinary dividend matches the oracle and is CONSISTENT[32m 15[2mms[22m[39m
+     [32m✓[39m AA-05: capital-gain ambiguity stays INDETERMINATE under UNKNOWN semantics[32m 2[2mms[22m[39m
+[31m     [31m×[31m AA-05 data is CONSISTENT under ORDINARY_ONLY: the field semantics do not narrow the total-return expectation[39m[32m 10[2mms[22m[39m
+[31m     [31m×[31m flags an unadjusted capital gain under both field-semantics declarations[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m flags a double-counted capital gain under ORDINARY_ONLY as well[39m[32m 2[2mms[22m[39m
+     [32m✓[39m treats a zero capital gain as ordinary equals total under INCLUDES_CAPITAL_GAINS[32m 2[2mms[22m[39m
+[31m     [31m×[31m stays CONSISTENT when a tiny capital gain puts TOTAL and DOUBLE_COUNT both within tolerance[39m[32m 2[2mms[22m[39m
+     [32m✓[39m AA-05 data is CONSISTENT under INCLUDES_CAPITAL_GAINS counted once[32m 2[2mms[22m[39m
+     [32m✓[39m flags a double-counted capital gain under INCLUDES_CAPITAL_GAINS[32m 1[2mms[22m[39m
+     [32m✓[39m AA-06: unknown distribution downgrades even when the counted interpretation matches[32m 1[2mms[22m[39m
+     [32m✓[39m unknown semantics downgrade 100%: never CONSISTENT, never CONFIRMED[32m 3[2mms[22m[39m
+     [32m✓[39m confirms inconsistency when the observed multiplier violates the declared semantics[32m 1[2mms[22m[39m
+   [32m✓[39m distribution downgrades and grouping (T007) [2m(7)[22m
+     [32m✓[39m is INDETERMINATE when adjClose is missing[32m 1[2mms[22m[39m
+     [32m✓[39m is INDETERMINATE when the previous close is missing[32m 0[2mms[22m[39m
+     [32m✓[39m is INDETERMINATE on a currency conflict[32m 1[2mms[22m[39m
+     [32m✓[39m does not equate return of capital with an ordinary dividend[32m 1[2mms[22m[39m
+     [32m✓[39m merges same-day distributions into one check[32m 1[2mms[22m[39m
+     [32m✓[39m accumulates multipliers across ex-dates in line with the oracle[32m 101[2mms[22m[39m
+     [32m✓[39m is deterministic across repeated runs[32m 2[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 4 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/unit/distribution-audit.test.ts[2m > [22mdistribution checks against fixtures and oracle (T007)[2m > [22mAA-05 data is CONSISTENT under ORDINARY_ONLY: the field semantics do not narrow the total-return expectation
+[31m[1mAssertionError[22m: expected 'CONFIRMED_INCONSISTENCY' to be 'CONSISTENT' // Object.is equality[39m
+
+Expected: [32m"CONSISTEN[7mT[27m"[39m
+Received: [31m"[7mCONFIRMED_IN[27mCONSISTEN[7mCY[27m"[39m
+
+[36m [2m❯[22m tests/unit/distribution-audit.test.ts:[2m108:30[22m[39m
+    [90m106|[39m     // counts the total distribution once, and AA-05 observed matches …
+    [90m107|[39m     [34mexpect[39m([34minterpretation[39m(check[33m,[39m [32m'TOTAL'[39m)[33m.[39mmatches)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m108|[39m     [34mexpect[39m(check[33m.[39mconclusion)[33m.[39m[34mtoBe[39m([32m'CONSISTENT'[39m)[33m;[39m
+    [90m   |[39m                              [31m^[39m
+    [90m109|[39m     [34mexpect[39m(check[33m.[39mcode)[33m.[39m[34mtoBeUndefined[39m()[33m;[39m
+    [90m110|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/distribution-audit.test.ts[2m > [22mdistribution checks against fixtures and oracle (T007)[2m > [22mflags an unadjusted capital gain under both field-semantics declarations
+[31m[1mAssertionError[22m: expected 'CONSISTENT' to be 'CONFIRMED_INCONSISTENCY' // Object.is equality[39m
+
+Expected: [32m"[7mCONFIRMED_IN[27mCONSISTEN[7mCY[27m"[39m
+Received: [31m"CONSISTEN[7mT[27m"[39m
+
+[36m [2m❯[22m tests/unit/distribution-audit.test.ts:[2m128:32[22m[39m
+    [90m126|[39m       expect(interpretation(check, 'ORDINARY_ONLY').matches).toBe(true…
+    [90m127|[39m       [34mexpect[39m([34minterpretation[39m(check[33m,[39m [32m'TOTAL'[39m)[33m.[39mmatches)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+    [90m128|[39m       [34mexpect[39m(check[33m.[39mconclusion)[33m.[39m[34mtoBe[39m([32m'CONFIRMED_INCONSISTENCY'[39m)[33m;[39m
+    [90m   |[39m                                [31m^[39m
+    [90m129|[39m       [34mexpect[39m(check[33m.[39mcode)[33m.[39m[34mtoBe[39m([32m'CAPITAL_GAIN_NOT_ADJUSTED'[39m)[33m;[39m
+    [90m130|[39m       [35mconst[39m entry [33m=[39m check[33m.[39mcounterEvidence[33m.[39m[34mfind[39m(
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/distribution-audit.test.ts[2m > [22mdistribution checks against fixtures and oracle (T007)[2m > [22mflags a double-counted capital gain under ORDINARY_ONLY as well
+[31m[1mAssertionError[22m: expected undefined to be 'CAPITAL_GAIN_DOUBLE_COUNT' // Object.is equality[39m
+
+[32m- Expected:[39m
+"CAPITAL_GAIN_DOUBLE_COUNT"
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m tests/unit/distribution-audit.test.ts:[2m155:24[22m[39m
+    [90m153|[39m     [34mexpect[39m([34minterpretation[39m(check[33m,[39m [32m'TOTAL'[39m)[33m.[39mmatches)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+    [90m154|[39m     [34mexpect[39m(check[33m.[39mconclusion)[33m.[39m[34mtoBe[39m([32m'CONFIRMED_INCONSISTENCY'[39m)[33m;[39m
+    [90m155|[39m     [34mexpect[39m(check[33m.[39mcode)[33m.[39m[34mtoBe[39m([32m'CAPITAL_GAIN_DOUBLE_COUNT'[39m)[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m156|[39m   })[33m;[39m
+    [90m157|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/distribution-audit.test.ts[2m > [22mdistribution checks against fixtures and oracle (T007)[2m > [22mstays CONSISTENT when a tiny capital gain puts TOTAL and DOUBLE_COUNT both within tolerance
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/unit/distribution-audit.test.ts:[2m187:54[22m[39m
+    [90m185|[39m       [90m// are both within 0.1% of the observation, so the total-return[39m
+    [90m186|[39m       [90m// expectation is supported and no double-count verdict may fire.[39m
+    [90m187|[39m       [34mexpect[39m([34minterpretation[39m(check[33m,[39m [32m'TOTAL'[39m)[33m.[39mmatches)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                                                      [31m^[39m
+    [90m188|[39m       [34mexpect[39m([34minterpretation[39m(check[33m,[39m [32m'DOUBLE_COUNT'[39m)[33m.[39mmatches)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m189|[39m       expect(interpretation(check, 'ORDINARY_ONLY').matches).toBe(fals…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m15 passed[39m[22m[90m (19)[39m
+[2m   Start at [22m 01:34:29
+[2m   Duration [22m 722ms[2m (tests 43%, transform 41%, import 14%, worker 2%)[22m
+
+exit=1

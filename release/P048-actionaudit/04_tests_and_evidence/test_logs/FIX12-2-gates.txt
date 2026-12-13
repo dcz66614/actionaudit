@@ -1,0 +1,71 @@
+=== fix12-2 gates 2026-12-13T10:05:21Z ===
+--- repro-r12 coordinator (evidence config) ---
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m26 passed[39m[22m[90m (26)[39m
+[2m   Start at [22m 10:05:23
+[2m   Duration [22m 722ms[2m (tests 50%, transform 36%, import 12%, worker 2%)[22m
+
+--- r12 astra (evidence config) ---
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m15 passed[39m[22m[90m (15)[39m
+[2m   Start at [22m 10:05:24
+[2m   Duration [22m 715ms[2m (tests 60%, transform 26%, import 12%, worker 1%)[22m
+
+--- typecheck ---
+
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+typecheck exit:0
+--- test ---
+[2m Test Files [22m [1m[32m58 passed[39m[22m[90m (58)[39m
+[2m      Tests [22m [1m[32m684 passed[39m[22m[90m (684)[39m
+[2m   Start at [22m 10:05:40
+[2m   Duration [22m 29.67s[2m (tests 82%, import 14%, transform 3%, worker 1%)[22m
+
+[2m    Isolate [22m [33m58 workers spawned[39m[2m · ~570ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~10.46s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+--- build ---
+
+> actionaudit@0.1.0 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 42 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                         0.40 kB │ gzip:  0.27 kB
+dist/assets/audit.worker-Cs6o6fP-.js  134.94 kB
+dist/assets/index-DWlRpKQ2.css          7.78 kB │ gzip:  2.28 kB
+dist/assets/index-CIc8N-pV.js         299.16 kB │ gzip: 97.17 kB
+✓ built in 2.95s
+build exit:0
+--- verify:fixtures ---
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionPriceTolerancePct 0.1
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionVolumeTolerancePct 0.5
+verify:fixtures OK (all checks passed)
+--- verify-privacy ---
+PASS no 'localStorage' in src/, index.html, dist/ (27 files scanned)
+PASS no 'sessionStorage' in src/, index.html, dist/ (27 files scanned)
+PASS no 'indexedDB' in src/, index.html, dist/ (27 files scanned)
+PASS no 'sendBeacon' in src/, index.html, dist/ (27 files scanned)
+PASS no 'analytics' in src/, index.html, dist/ (27 files scanned)
+PASS no 'fetch(' in src/, index.html, dist/ (27 files scanned)
+PASS no 'XMLHttpRequest' in src/, index.html, dist/ (27 files scanned)
+PASS no 'WebSocket' in src/, index.html, dist/ (27 files scanned)
+PASS no 'EventSource' in src/, index.html, dist/ (27 files scanned)
+PASS no 'document.cookie' in src/, index.html, dist/ (27 files scanned)
+PASS no 'caches' in src/, index.html, dist/ (27 files scanned)
+verify-privacy OK (no storage/telemetry literals)
+privacy exit:0
+--- test:e2e ---
+  ✓  15 tests/privacy/perf.spec.ts:99:1 › perf: 50,000 daily rows audit within 5s (3.8s)
+  ✓  16 tests/privacy/perf.spec.ts:113:1 › perf: 250,000 intraday rows audit within 8s (17.4s)
+  ✓  17 tests/privacy/storage.spec.ts:17:1 › privacy: audit leaves browser storage empty (2.0s)
+  ✓  18 tests/privacy/storage.spec.ts:56:1 › privacy: no storage/telemetry literals in src or dist (316ms)
+
+  18 passed (50.0s)

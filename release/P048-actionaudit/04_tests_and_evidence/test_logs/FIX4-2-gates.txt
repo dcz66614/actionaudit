@@ -1,0 +1,37 @@
+== repro K-02/K-03/K-05/K-06 (red baseline: 5 failed) ==
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (2)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[2m | [22m[33m35 skipped[39m[90m (40)[39m
+[2m   Start at [22m 05:25:52
+[2m   Duration [22m 647ms[2m (import 51%, transform 29%, tests 15%, worker 4%)[22m
+
+repro exit:0
+== npm run typecheck ==
+exit:0
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+== npm run test ==
+exit:0
+[2m Test Files [22m [1m[32m34 passed[39m[22m[90m (34)[39m
+[2m      Tests [22m [1m[32m312 passed[39m[22m[90m (312)[39m
+[2m    Isolate [22m [33m34 workers spawned[39m[2m · ~589ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~6.08s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+== npm run build ==
+exit:0
+dist/assets/index-DWlRpKQ2.css          7.78 kB │ gzip:  2.28 kB
+dist/assets/index-Dq_H20_4.js         299.16 kB │ gzip: 97.17 kB
+✓ built in 2.51s
+== npm run verify:fixtures ==
+exit:0
+verify:fixtures OK (all checks passed)
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionPriceTolerancePct 0.1
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionVolumeTolerancePct 0.5
+verify:fixtures OK (all checks passed)
+== npm run test:e2e ==
+exit:0
+  18 passed (56.2s)
+  ✓  18 tests/privacy/storage.spec.ts:56:1 › privacy: no storage/telemetry literals in src or dist (223ms)
+
+  18 passed (56.2s)

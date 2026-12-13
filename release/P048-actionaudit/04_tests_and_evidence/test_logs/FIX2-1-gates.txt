@@ -1,0 +1,24 @@
+=== typecheck ===
+
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+exit=0
+=== test ===
+[2m   Start at [22m 04:29:35
+[2m   Duration [22m 15.80s[2m (tests 86%, import 9%, transform 4%, worker 1%)[22m
+
+[2m    Isolate [22m [33m27 workers spawned[39m[2m · ~626ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~5.00s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+=== build ===
+dist/assets/audit.worker-DQMwysX0.js  101.51 kB
+dist/assets/index-DWlRpKQ2.css          7.78 kB │ gzip:  2.28 kB
+dist/assets/index-CXQV2rRQ.js         298.34 kB │ gzip: 96.91 kB
+✓ built in 2.35s
+=== verify:fixtures ===
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionPriceTolerancePct 0.1
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionVolumeTolerancePct 0.5
+verify:fixtures OK (all checks passed)
+[2m Test Files [22m [1m[32m27 passed[39m[22m[90m (27)[39m
+[2m      Tests [22m [1m[32m239 passed[39m[22m[90m (239)[39m

@@ -1,0 +1,41 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-r8[39m
+
+ [31m❯[39m evidence/review/repro-r8-coordinator.test.ts [2m([22m[2m8 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 94[2mms[22m[39m
+   [31m❯[39m R8 coordinator probes [2m(8)[22m
+     [32m✓[39m C1 missing-amount cash row: presented totals carry an incompleteness qualifier[32m 33[2mms[22m[39m
+[31m     [31m×[31m C2 unstated cash currency vs stated EUR capital gain and USD price: no proven contradiction[39m[32m 18[2mms[22m[39m
+     [32m✓[39m C3 internally comparable EUR group vs USD price: contradiction is provable, joint D unknown[32m 8[2mms[22m[39m
+     [32m✓[39m C4 ROC-only incompleteness in a joint group keeps numeric D and names other amounts unknown[32m 8[2mms[22m[39m
+     [32m✓[39m C5 dropped price row older than the median window does not make medians incomplete[32m 10[2mms[22m[39m
+     [32m✓[39m C6 dropped price row inside the median window does make medians incomplete (control)[32m 5[2mms[22m[39m
+     [32m✓[39m C7 off-date unknown variant with a usable event-date cash record still proves no event-date split record[32m 4[2mms[22m[39m
+     [32m✓[39m C8 unknown-type dropped row makes every category unknown but keeps per-category naming complete[32m 4[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r8-coordinator.test.ts[2m > [22mR8 coordinator probes[2m > [22mC2 unstated cash currency vs stated EUR capital gain and USD price: no proven contradiction
+[31m[1mAssertionError[22m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m evidence/review/repro-r8-coordinator.test.ts:[2m106:75[22m[39m
+    [90m104|[39m     [90m// capital gain from it proves no negative ordinary amount.[39m
+    [90m105|[39m     [34mexpect[39m(finding[33m.[39mcounterEvidence
+    [90m106|[39m       .some((e) => e.formulaId === 'DIST.FIELD_SEMANTICS_CONTRADICTION…
+    [90m   |[39m                                                                           [31m^[39m
+    [90m107|[39m     [34mexpect[39m([34mallText[39m(finding))[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'derivedOrdinary=-1'[39m)[33m;[39m
+    [90m108|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m7 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 07:31:32
+[2m   Duration [22m 991ms[2m (transform 76%, tests 15%, import 8%, worker 1%)[22m
+

@@ -1,0 +1,3 @@
+Source commit: 3bbd34e061fc5401250481e321f3555555864ab0 P048-T014 A-01: merge-note adjacent wording by anchor row distance; repro-r14 migrated (749 unit + 18 e2e green)
+Branch: p048-t014
+The freeze commit is recorded in 06_release/FREEZE.md outside the source ZIP.

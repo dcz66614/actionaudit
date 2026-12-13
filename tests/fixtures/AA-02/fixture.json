@@ -1,0 +1,16 @@
+{
+  "id": "AA-02",
+  "title": "2:1 split, history already split-adjusted",
+  "config": {
+    "priceBasis": "SPLIT_ADJUSTED",
+    "volumeBasis": "SPLIT_ADJUSTED",
+    "adjCloseSemantics": "TOTAL_RETURN_ADJUSTED",
+    "dividendsFieldSemantics": "ORDINARY_ONLY",
+    "priceTolerancePct": 8,
+    "volumeSupportTolerancePct": 45,
+    "sessionPriceTolerancePct": 0.1,
+    "sessionVolumeTolerancePct": 0.5
+  },
+  "expectedStatus": "CONSISTENT",
+  "derivation": "Raw pre-split close 100 adjusted by 1/r = 0.5 gives 50, which is what the file shows before and after the ex-date. Price ratio 50/50 = 1 and volume ratio 1 under the declared SPLIT_ADJUSTED basis. expectedPostCloseUnadjusted = 50/2 = 25 shows what the unadjusted expectation would wrongly demand. -> CONSISTENT under declared basis."
+}

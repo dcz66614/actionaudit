@@ -1,0 +1,16 @@
+{
+  "id": "AA-08",
+  "title": "Unknown session label blocks verification",
+  "config": {
+    "priceBasis": "UNADJUSTED",
+    "volumeBasis": "UNADJUSTED",
+    "adjCloseSemantics": "TOTAL_RETURN_ADJUSTED",
+    "dividendsFieldSemantics": "ORDINARY_ONLY",
+    "priceTolerancePct": 8,
+    "volumeSupportTolerancePct": 45,
+    "sessionPriceTolerancePct": 0.1,
+    "sessionVolumeTolerancePct": 0.5
+  },
+  "expectedStatus": "INDETERMINATE",
+  "derivation": "Labelled regular bars aggregate to open 100, high 103, low 99, close 102, volume 150000, numerically equal to the daily row. But one bar is labelled unknown and its high (104) exceeds the daily high: if that bar were regular-session, the daily high would be wrong. With an unknown label present the regular-session reconstruction cannot be verified -> INDETERMINATE, sessionVerifiable=false. Labels are never guessed."
+}

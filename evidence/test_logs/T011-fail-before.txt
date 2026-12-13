@@ -1,0 +1,152 @@
+T011 fail-before: export-render tests before implementation
+date: 2026-12-13T02:32:41Z
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-t011[39m
+
+ [31m❯[39m tests/unit/export-render.test.ts [2m([22m[2m10 tests[22m[2m | [22m[31m10 failed[39m[2m)[22m[32m 46[2mms[22m[39m
+   [31m❯[39m escapeHtml (T011) [2m(1)[22m
+[31m     [31m×[31m escapes script tags and all five special characters[39m[32m 7[2mms[22m[39m
+   [31m❯[39m csvField (T011) [2m(2)[22m
+[31m     [31m×[31m prefixes formula-injection lead characters with a single quote[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m quotes fields containing commas, quotes, or newlines and doubles inner quotes[39m[32m 1[2mms[22m[39m
+   [31m❯[39m renderReportHtml (T011) [2m(3)[22m
+[31m     [31m×[31m renders the AA-05 report completely, offline, with hashes and row refs[39m[32m 20[2mms[22m[39m
+[31m     [31m×[31m escapes malicious strings everywhere in the HTML output[39m[32m 3[2mms[22m[39m
+[31m     [31m×[31m is deterministic: the same report renders byte-identically twice[39m[32m 3[2mms[22m[39m
+   [31m❯[39m renderFindingsCsv (T011) [2m(2)[22m
+[31m     [31m×[31m renders the AA-05 findings with the exact header and traceable evidence[39m[32m 3[2mms[22m[39m
+[31m     [31m×[31m neutralizes formula injection and round-trips quoted fields[39m[32m 1[2mms[22m[39m
+   [31m❯[39m exportFileName (T011) [2m(1)[22m
+[31m     [31m×[31m derives dated download names from the report createdAt date[39m[32m 1[2mms[22m[39m
+   [31m❯[39m export samples (T011 evidence) [2m(1)[22m
+[31m     [31m×[31m writes the AA-05 JSON/HTML/CSV samples to evidence/export_samples[39m[32m 4[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 10 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/unit/export-render.test.ts[2m > [22mescapeHtml (T011)[2m > [22mescapes script tags and all five special characters
+[31m[1mTypeError[22m: escapeHtml is not a function[39m
+[36m [2m❯[22m tests/unit/export-render.test.ts:[2m131:12[22m[39m
+    [90m129|[39m [34mdescribe[39m([32m'escapeHtml (T011)'[39m[33m,[39m () [33m=>[39m {
+    [90m130|[39m   [34mit[39m([32m'escapes script tags and all five special characters'[39m[33m,[39m () [33m=>[39m {
+    [90m131|[39m     [34mexpect[39m([34mescapeHtml[39m([32m'<script>alert(1)</script>'[39m))[33m.[39m[34mtoBe[39m(
+    [90m   |[39m            [31m^[39m
+    [90m132|[39m       [32m'&lt;script&gt;alert(1)&lt;/script&gt;'[39m[33m,[39m
+    [90m133|[39m     )[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/export-render.test.ts[2m > [22mcsvField (T011)[2m > [22mprefixes formula-injection lead characters with a single quote
+[31m[1mTypeError[22m: csvField is not a function[39m
+[36m [2m❯[22m tests/unit/export-render.test.ts:[2m141:12[22m[39m
+    [90m139|[39m [34mdescribe[39m([32m'csvField (T011)'[39m[33m,[39m () [33m=>[39m {
+    [90m140|[39m   it('prefixes formula-injection lead characters with a single quote',…
+    [90m141|[39m     [34mexpect[39m([34mcsvField[39m([32m'=cmd'[39m))[33m.[39m[34mtoBe[39m([32m"'=cmd"[39m)[33m;[39m
+    [90m   |[39m            [31m^[39m
+    [90m142|[39m     [34mexpect[39m([34mcsvField[39m([32m'+1+1'[39m))[33m.[39m[34mtoBe[39m([32m"'+1+1"[39m)[33m;[39m
+    [90m143|[39m     [34mexpect[39m([34mcsvField[39m([32m'-2+3'[39m))[33m.[39m[34mtoBe[39m([32m"'-2+3"[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/export-render.test.ts[2m > [22mcsvField (T011)[2m > [22mquotes fields containing commas, quotes, or newlines and doubles inner quotes
+[31m[1mTypeError[22m: csvField is not a function[39m
+[36m [2m❯[22m tests/unit/export-render.test.ts:[2m150:12[22m[39m
+    [90m148|[39m
+    [90m149|[39m   it('quotes fields containing commas, quotes, or newlines and doubles…
+    [90m150|[39m     [34mexpect[39m([34mcsvField[39m([32m'plain'[39m))[33m.[39m[34mtoBe[39m([32m'plain'[39m)[33m;[39m
+    [90m   |[39m            [31m^[39m
+    [90m151|[39m     [34mexpect[39m([34mcsvField[39m([32m'a,b'[39m))[33m.[39m[34mtoBe[39m([32m'"a,b"'[39m)[33m;[39m
+    [90m152|[39m     [34mexpect[39m([34mcsvField[39m([32m'a"b'[39m))[33m.[39m[34mtoBe[39m([32m'"a""b"'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/export-render.test.ts[2m > [22mrenderReportHtml (T011)[2m > [22mrenders the AA-05 report completely, offline, with hashes and row refs
+[31m[1mTypeError[22m: renderReportHtml is not a function[39m
+[36m [2m❯[22m tests/unit/export-render.test.ts:[2m162:18[22m[39m
+    [90m160|[39m   it('renders the AA-05 report completely, offline, with hashes and ro…
+    [90m161|[39m     [35mconst[39m report [33m=[39m [35mawait[39m [34maa05Report[39m()[33m;[39m
+    [90m162|[39m     [35mconst[39m html [33m=[39m [34mrenderReportHtml[39m(report)[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m163|[39m
+    [90m164|[39m     [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([33mREPORT_SCHEMA_VERSION[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/export-render.test.ts[2m > [22mrenderReportHtml (T011)[2m > [22mescapes malicious strings everywhere in the HTML output
+[31m[1mTypeError[22m: renderReportHtml is not a function[39m
+[36m [2m❯[22m tests/unit/export-render.test.ts:[2m215:18[22m[39m
+    [90m213|[39m
+    [90m214|[39m   [34mit[39m([32m'escapes malicious strings everywhere in the HTML output'[39m[33m,[39m () [33m=>[39m {
+    [90m215|[39m     [35mconst[39m html [33m=[39m [34mrenderReportHtml[39m([34mmaliciousReport[39m())[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m216|[39m     [34mexpect[39m(html)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'<img'[39m)[33m;[39m
+    [90m217|[39m     [34mexpect[39m(html)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'<script'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/export-render.test.ts[2m > [22mrenderReportHtml (T011)[2m > [22mis deterministic: the same report renders byte-identically twice
+[31m[1mTypeError[22m: renderReportHtml is not a function[39m
+[36m [2m❯[22m tests/unit/export-render.test.ts:[2m227:12[22m[39m
+    [90m225|[39m   it('is deterministic: the same report renders byte-identically twice…
+    [90m226|[39m     [35mconst[39m report [33m=[39m [35mawait[39m [34maa05Report[39m()[33m;[39m
+    [90m227|[39m     [34mexpect[39m([34mrenderReportHtml[39m(report))[33m.[39m[34mtoBe[39m([34mrenderReportHtml[39m(report))[33m;[39m
+    [90m   |[39m            [31m^[39m
+    [90m228|[39m   })[33m;[39m
+    [90m229|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/export-render.test.ts[2m > [22mrenderFindingsCsv (T011)[2m > [22mrenders the AA-05 findings with the exact header and traceable evidence
+[31m[1mTypeError[22m: renderFindingsCsv is not a function[39m
+[36m [2m❯[22m tests/unit/export-render.test.ts:[2m234:17[22m[39m
+    [90m232|[39m   it('renders the AA-05 findings with the exact header and traceable e…
+    [90m233|[39m     [35mconst[39m report [33m=[39m [35mawait[39m [34maa05Report[39m()[33m;[39m
+    [90m234|[39m     [35mconst[39m csv [33m=[39m [34mrenderFindingsCsv[39m(report)[33m;[39m
+    [90m   |[39m                 [31m^[39m
+    [90m235|[39m
+    [90m236|[39m     [34mexpect[39m(csv[33m.[39m[34mendsWith[39m([32m'\r\n'[39m))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/export-render.test.ts[2m > [22mrenderFindingsCsv (T011)[2m > [22mneutralizes formula injection and round-trips quoted fields
+[31m[1mTypeError[22m: renderFindingsCsv is not a function[39m
+[36m [2m❯[22m tests/unit/export-render.test.ts:[2m265:17[22m[39m
+    [90m263|[39m
+    [90m264|[39m   it('neutralizes formula injection and round-trips quoted fields', ()…
+    [90m265|[39m     [35mconst[39m csv [33m=[39m [34mrenderFindingsCsv[39m([34mmaliciousReport[39m())[33m;[39m
+    [90m   |[39m                 [31m^[39m
+    [90m266|[39m     const parsed = Papa.parse<Record<string, string>>(csv, { header: t…
+    [90m267|[39m     [34mexpect[39m(parsed[33m.[39merrors)[33m.[39m[34mtoEqual[39m([])[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/export-render.test.ts[2m > [22mexportFileName (T011)[2m > [22mderives dated download names from the report createdAt date
+[31m[1mTypeError[22m: exportFileName is not a function[39m
+[36m [2m❯[22m tests/unit/export-render.test.ts:[2m291:12[22m[39m
+    [90m289|[39m   it('derives dated download names from the report createdAt date', ()…
+    [90m290|[39m     [35mconst[39m report [33m=[39m [34mmaliciousReport[39m()[33m;[39m
+    [90m291|[39m     expect(exportFileName(report, 'json')).toBe('actionaudit-report-20…
+    [90m   |[39m            [31m^[39m
+    [90m292|[39m     expect(exportFileName(report, 'html')).toBe('actionaudit-report-20…
+    [90m293|[39m     expect(exportFileName(report, 'csv')).toBe('actionaudit-findings-2…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/export-render.test.ts[2m > [22mexport samples (T011 evidence)[2m > [22mwrites the AA-05 JSON/HTML/CSV samples to evidence/export_samples
+[31m[1mTypeError[22m: renderReportHtml is not a function[39m
+[36m [2m❯[22m tests/unit/export-render.test.ts:[2m305:45[22m[39m
+    [90m303|[39m     [34mmkdirSync[39m(dir[33m,[39m { recursive[33m:[39m [35mtrue[39m })[33m;[39m
+    [90m304|[39m     [34mwriteFileSync[39m([34mjoin[39m(dir[33m,[39m [32m'report.json'[39m)[33m,[39m [34mserializeReport[39m(report))[33m;[39m
+    [90m305|[39m     [34mwriteFileSync[39m([34mjoin[39m(dir[33m,[39m [32m'report.html'[39m)[33m,[39m [34mrenderReportHtml[39m(report))[33m;[39m
+    [90m   |[39m                                             [31m^[39m
+    [90m306|[39m     writeFileSync(join(dir, 'findings.csv'), renderFindingsCsv(report)…
+    [90m307|[39m     [34mexpect[39m([34mexistsSync[39m([34mjoin[39m(dir[33m,[39m [32m'report.json'[39m)))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m10 failed[39m[22m[90m (10)[39m
+[2m   Start at [22m 02:32:42
+[2m   Duration [22m 1.33s[2m (transform 78%, import 14%, tests 5%, worker 3%)[22m
+
+exit: 1

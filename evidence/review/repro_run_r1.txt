@@ -1,0 +1,637 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-t013[39m
+
+[90mstdout[2m | evidence/review/repro-r04-r08-r10-r17-sessions.test.ts[2m > [22m[2mR-04 missing session label row is dropped before session check[2m > [22m[2msession is not consistent when a same-day bar has no label
+[22m[39mR-04 SESSION CONSISTENT 
+R-04 VALIDATION CONFIRMED_INCONSISTENCY SESSION_LABEL_MISSING
+
+[90mstdout[2m | evidence/review/repro-r04-r08-r10-r17-sessions.test.ts[2m > [22m[2mR-08 UNKNOWN price/volume bases still yield session CONSISTENT[2m > [22m[2mdefault UNKNOWN config keeps the session conclusion conditional
+[22m[39mR-08 session=CONSISTENT
+
+[90mstdout[2m | evidence/review/repro-r04-r08-r10-r17-sessions.test.ts[2m > [22m[2mR-10 sub-millisecond timestamps lose ordering precision[2m > [22m[2mearlier sub-ms bar provides the open
+[22m[39mR-10 Date.parse .0001=1773144000000 .0002=1773144000000
+R-10 conclusion=CONFIRMED_INCONSISTENCY open=110 close=100
+
+[90mstdout[2m | evidence/review/repro-r11-r12-r14-traceability.test.ts[2m > [22m[2mR-11 identical file names make RowRefs ambiguous[2m > [22m[2mevery row ref resolves to exactly one manifest hash
+[22m[39mR-11 manifest=["prices:same.csv:f542c359","actions:same.csv:a59aafb6"]
+R-11 refs=["SPLIT.ACTION_RECORD same.csv:2","SPLIT.PRICE_FACTOR same.csv:2","SPLIT.PRICE_FACTOR same.csv:3","SPLIT.VOLUME_FACTOR same.csv:2","SPLIT.VOLUME_FACTOR same.csv:3","SPLIT.COUNTER_EVIDENCE_SCAN same.csv:2"]
+
+[90mstdout[2m | evidence/review/repro-r04-r08-r10-r17-sessions.test.ts[2m > [22m[2mR-17 session evidence text contradicts the comparison result[2m > [22m[2mall-aggregate evidence does not claim regular differs when both match
+[22m[39mR-17 conclusion=CONSISTENT regularMatches=true allMatches=true text=The all-session aggregation matches the daily bar, while the regular-only aggregation differs.
+
+ [31m❯[39m evidence/review/repro-r04-r08-r10-r17-sessions.test.ts [2m([22m[2m4 tests[22m[2m | [22m[31m4 failed[39m[2m)[22m[32m 99[2mms[22m[39m
+   [31m❯[39m R-04 missing session label row is dropped before session check [2m(1)[22m
+[31m     [31m×[31m session is not consistent when a same-day bar has no label[39m[32m 24[2mms[22m[39m
+   [31m❯[39m R-08 UNKNOWN price/volume bases still yield session CONSISTENT [2m(1)[22m
+[31m     [31m×[31m default UNKNOWN config keeps the session conclusion conditional[39m[32m 5[2mms[22m[39m
+   [31m❯[39m R-10 sub-millisecond timestamps lose ordering precision [2m(1)[22m
+[31m     [31m×[31m earlier sub-ms bar provides the open[39m[32m 59[2mms[22m[39m
+   [31m❯[39m R-17 session evidence text contradicts the comparison result [2m(1)[22m
+[31m     [31m×[31m all-aggregate evidence does not claim regular differs when both match[39m[32m 7[2mms[22m[39m
+[90mstdout[2m | evidence/review/repro-r11-r12-r14-traceability.test.ts[2m > [22m[2mR-12 session finding omits daily and unknown-bar row refs[2m > [22m[2mindeterminate session evidence cites the daily row and the unknown bar
+[22m[39mR-12 status=INDETERMINATE refs=["intraday.csv:2","intraday.csv:2"]
+
+[90mstdout[2m | evidence/review/repro-r11-r12-r14-traceability.test.ts[2m > [22m[2mR-14 input-insufficiency errors become confirmed inconsistencies[2m > [22m[2ma missing session label alone does not confirm an inconsistency
+[22m[39mR-14 summary={"CONFIRMED_INCONSISTENCY":1,"SUSPECTED_ANOMALY":0,"CONSISTENT":1,"INDETERMINATE":0}
+R-14 SESSION_LABEL_MISSING CONFIRMED_INCONSISTENCY
+
+[90mstdout[2m | evidence/review/repro-r02-r03-r05-r06-distributions.test.ts[2m > [22m[2mR-02 split and cash distribution on the same ex-date[2m > [22m[2mcombined split+dividend factor 0.49 is not a confirmed inconsistency
+[22m[39mR-02 SPLIT CONSISTENT 
+R-02 DISTRIBUTION CONFIRMED_INCONSISTENCY 
+
+[90mstdout[2m | evidence/review/repro-r11-r12-r14-traceability.test.ts[2m > [22m[2mR-14 input-insufficiency errors become confirmed inconsistencies[2m > [22m[2man oversized-file error is indeterminate, not a formula violation
+[22m[39mR-14 FILE_TOO_LARGE status=CONFIRMED_INCONSISTENCY
+
+ [31m❯[39m evidence/review/repro-r11-r12-r14-traceability.test.ts [2m([22m[2m4 tests[22m[2m | [22m[31m4 failed[39m[2m)[22m[32m 206[2mms[22m[39m
+   [31m❯[39m R-11 identical file names make RowRefs ambiguous [2m(1)[22m
+[31m     [31m×[31m every row ref resolves to exactly one manifest hash[39m[32m 110[2mms[22m[39m
+   [31m❯[39m R-12 session finding omits daily and unknown-bar row refs [2m(1)[22m
+[31m     [31m×[31m indeterminate session evidence cites the daily row and the unknown bar[39m[32m 13[2mms[22m[39m
+   [31m❯[39m R-14 input-insufficiency errors become confirmed inconsistencies [2m(2)[22m
+[31m     [31m×[31m a missing session label alone does not confirm an inconsistency[39m[32m 69[2mms[22m[39m
+[31m     [31m×[31m an oversized-file error is indeterminate, not a formula violation[39m[32m 9[2mms[22m[39m
+[90mstdout[2m | evidence/review/repro-r02-r03-r05-r06-distributions.test.ts[2m > [22m[2mR-03 two ex-dates reuse one observation interval[2m > [22m[2mtwo weekend distributions of 2 are not both consistent on one 0.98 move
+[22m[39mR-03 exDate=2026-03-07 mObserved=0.98 cumulative=0.98 conclusion=CONSISTENT
+R-03 exDate=2026-03-08 mObserved=0.98 cumulative=0.9604 conclusion=CONSISTENT
+
+[90mstdout[2m | evidence/review/repro-r02-r03-r05-r06-distributions.test.ts[2m > [22m[2mR-05 same-day distribution with a missing amount[2m > [22m[2mdistribution stays indeterminate when a same-day amount is missing
+[22m[39mR-05 DISTRIBUTION CONSISTENT 
+R-05 VALIDATION CONFIRMED_INCONSISTENCY MISSING_ACTION_FIELD
+
+[90mstdout[2m | evidence/review/repro-r02-r03-r05-r06-distributions.test.ts[2m > [22m[2mR-06 INCLUDES_CAPITAL_GAINS source field counted once[2m > [22m[2mcorrect total-once factor 0.958 is consistent
+[22m[39mR-06a mObserved=0.958 conclusion=CONFIRMED_INCONSISTENCY code=CAPITAL_GAIN_NOT_ADJUSTED
+
+[90mstdout[2m | evidence/review/repro-r02-r03-r05-r06-distributions.test.ts[2m > [22m[2mR-06 INCLUDES_CAPITAL_GAINS source field counted once[2m > [22m[2mdouble-counted factor 0.928 is a confirmed double count
+[22m[39mR-06b mObserved=0.928 conclusion=CONSISTENT code=
+
+[90mstdout[2m | evidence/review/repro-r02-r03-r05-r06-distributions.test.ts[2m > [22m[2mR-09 UNKNOWN price basis still yields distribution CONSISTENT[2m > [22m[2munknown price basis keeps the distribution conclusion conditional
+[22m[39mR-09 conclusion=CONSISTENT
+
+[90mstdout[2m | evidence/review/repro-r02-r03-r05-r06-distributions.test.ts[2m > [22m[2mR-16 cumulative theoretical chain restarts after a gap[2m > [22m[2ma broken cumulative chain stays uncomputable
+[22m[39mR-16 cumulativeObserved=undefined cumulativeTheoretical=0.98
+
+ [31m❯[39m evidence/review/repro-r02-r03-r05-r06-distributions.test.ts [2m([22m[2m7 tests[22m[2m | [22m[31m7 failed[39m[2m)[22m[32m 273[2mms[22m[39m
+   [31m❯[39m R-02 split and cash distribution on the same ex-date [2m(1)[22m
+[31m     [31m×[31m combined split+dividend factor 0.49 is not a confirmed inconsistency[39m[32m 174[2mms[22m[39m
+   [31m❯[39m R-03 two ex-dates reuse one observation interval [2m(1)[22m
+[31m     [31m×[31m two weekend distributions of 2 are not both consistent on one 0.98 move[39m[32m 6[2mms[22m[39m
+   [31m❯[39m R-05 same-day distribution with a missing amount [2m(1)[22m
+[31m     [31m×[31m distribution stays indeterminate when a same-day amount is missing[39m[32m 7[2mms[22m[39m
+   [31m❯[39m R-06 INCLUDES_CAPITAL_GAINS source field counted once [2m(2)[22m
+[31m     [31m×[31m correct total-once factor 0.958 is consistent[39m[32m 3[2mms[22m[39m
+[31m     [31m×[31m double-counted factor 0.928 is a confirmed double count[39m[32m 5[2mms[22m[39m
+   [31m❯[39m R-09 UNKNOWN price basis still yields distribution CONSISTENT [2m(1)[22m
+[31m     [31m×[31m unknown price basis keeps the distribution conclusion conditional[39m[32m 61[2mms[22m[39m
+   [31m❯[39m R-16 cumulative theoretical chain restarts after a gap [2m(1)[22m
+[31m     [31m×[31m a broken cumulative chain stays uncomputable[39m[32m 7[2mms[22m[39m
+[90mstdout[2m | evidence/review/repro-r01-r13-r15-splits.test.ts[2m > [22m[2mR-01 adjacent splits contaminate median windows[2m > [22m[2mtwo correct consecutive 2:1 splits produce no confirmed inconsistency
+[22m[39mR-01 2026-03-11 CONFIRMED_INCONSISTENCY SPLIT_FACTOR_MISMATCH :: X declares a 2:1 split effective 2026-03-11; the window-median close ratio is 2.666666666666666666666666667 (single-day ratio 2).
+R-01 2026-03-12 CONFIRMED_INCONSISTENCY SPLIT_FACTOR_MISMATCH :: X declares a 2:1 split effective 2026-03-12; the window-median close ratio is 3 (single-day ratio 2).
+
+[90mstdout[2m | evidence/review/repro-r01-r13-r15-splits.test.ts[2m > [22m[2mR-15 non-trading-day split exDate is replaced in the finding[2m > [22m[2mfinding eventDate keeps the declared exDate 2026-03-07
+[22m[39mR-15 eventDate=2026-03-09 :: X declares a 2:1 split effective 2026-03-09; the window-median close ratio is 2 (single-day ratio 2).
+
+[90mstdout[2m | evidence/review/repro-r01-r13-r15-splits.test.ts[2m > [22m[2mR-13 UNKNOWN bases drop price row references from split evidence[2m > [22m[2mobserved ratio evidence cites the price rows it was computed from
+[22m[39mR-13 status=INDETERMINATE refs=["actions.csv:2","actions.csv:2"] :: X declares a 2:1 split effective 2026-03-09; the window-median close ratio is 2 (single-day ratio 2).
+
+ [31m❯[39m evidence/review/repro-r01-r13-r15-splits.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[33m 428[2mms[22m[39m
+   [31m❯[39m R-01 adjacent splits contaminate median windows [2m(1)[22m
+[31m     [31m×[31m two correct consecutive 2:1 splits produce no confirmed inconsistency[39m[33m 352[2mms[22m[39m
+   [31m❯[39m R-15 non-trading-day split exDate is replaced in the finding [2m(1)[22m
+[31m     [31m×[31m finding eventDate keeps the declared exDate 2026-03-07[39m[32m 55[2mms[22m[39m
+   [31m❯[39m R-13 UNKNOWN bases drop price row references from split evidence [2m(1)[22m
+[31m     [31m×[31m observed ratio evidence cites the price rows it was computed from[39m[32m 17[2mms[22m[39m
+[90mstdout[2m | evidence/review/repro-r22-r23-r24-input.test.ts[2m > [22m[2mR-22 unmapped optional field is still auto-matched[2m > [22m[2ma field the user unmapped contributes no values
+[22m[39mR-22 rows=2 adjClose=98 issues=[]
+
+[90mstdout[2m | evidence/review/repro-r22-r23-r24-input.test.ts[2m > [22m[2mR-23 header preview disagrees with the real parser[2m > [22m[2mpreview keeps a quoted comma header as one column
+[22m[39mR-23 preview=["symbol","date","open","high","low","Closing","Price","volume"] parserHeader=["symbol","date","open","high","low","Closing, Price","volume"]
+
+[90mstdout[2m | evidence/review/repro-r22-r23-r24-input.test.ts[2m > [22m[2mR-24 invalid first row occupies the dedupe key[2m > [22m[2mthe valid second row for the same symbol+date survives validation
+[22m[39mR-24 parsed=2 valid=0 issues=["NON_POSITIVE_PRICE@2","NON_POSITIVE_PRICE@2","NON_POSITIVE_PRICE@2","NON_POSITIVE_PRICE@2","NON_POSITIVE_PRICE@2","DUPLICATE_SYMBOL_DATE@3"]
+
+ [31m❯[39m evidence/review/repro-r22-r23-r24-input.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[32m 91[2mms[22m[39m
+   [31m❯[39m R-22 unmapped optional field is still auto-matched [2m(1)[22m
+[31m     [31m×[31m a field the user unmapped contributes no values[39m[32m 28[2mms[22m[39m
+   [31m❯[39m R-23 header preview disagrees with the real parser [2m(1)[22m
+[31m     [31m×[31m preview keeps a quoted comma header as one column[39m[32m 11[2mms[22m[39m
+   [31m❯[39m R-24 invalid first row occupies the dedupe key [2m(1)[22m
+[31m     [31m×[31m the valid second row for the same symbol+date survives validation[39m[32m 7[2mms[22m[39m
+[90mstdout[2m | evidence/review/repro-decimal-exponent.test.ts[2m > [22m[2mextreme decimal exponent handling[2m > [22m[2mbounds serialized evidence strings for extreme exponents
+[22m[39mrows=2 issues=[]
+serialized length=1000000
+
+ [31m❯[39m evidence/review/repro-decimal-exponent.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 824[2mms[22m[39m
+   [31m❯[39m extreme decimal exponent handling [2m(1)[22m
+[31m     [31m×[31m bounds serialized evidence strings for extreme exponents[39m[33m 818[2mms[22m[39m
+[90mstdout[2m | evidence/review/repro-csv-quote-scan.test.ts[2m > [22m[2mphysical line scan vs parser agreement[2m > [22m[2mparses rows whose unquoted symbol contains a quote character
+[22m[39mrows=0 issues=["PARSE_STRUCTURE_MISMATCH"]
+
+ [31m❯[39m evidence/review/repro-csv-quote-scan.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 146[2mms[22m[39m
+   [31m❯[39m physical line scan vs parser agreement [2m(1)[22m
+[31m     [31m×[31m parses rows whose unquoted symbol contains a quote character[39m[32m 119[2mms[22m[39m
+[90mstdout[2m | evidence/review/repro-split-rally.test.ts[2m > [22m[2mrecorded split with post-window rally[2m > [22m[2mcontrol: flat post-split prices are CONSISTENT
+[22m[39mcontrol conclusion=CONSISTENT
+
+[90mstdout[2m | evidence/review/repro-split-rally.test.ts[2m > [22m[2mrecorded split with post-window rally[2m > [22m[2mrally inside the post window is not a confirmed inconsistency
+[22m[39mrally conclusion=CONFIRMED_INCONSISTENCY priceRatio=1.818181818181818181818181818 volumeSupported=true
+
+ [31m❯[39m evidence/review/repro-split-rally.test.ts [2m([22m[2m2 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 101[2mms[22m[39m
+   [31m❯[39m recorded split with post-window rally [2m(2)[22m
+     [32m✓[39m control: flat post-split prices are CONSISTENT[32m 15[2mms[22m[39m
+[31m     [31m×[31m rally inside the post window is not a confirmed inconsistency[39m[32m 77[2mms[22m[39m
+[90mstdout[2m | evidence/review/repro-distribution-weekend.test.ts[2m > [22m[2mdistribution weekend overlap[2m > [22m[2mdoes not confirm inconsistency when the factor reflects both weekend distributions
+[22m[39mexDate=2026-03-07 mObserved=0.95 conclusion=CONFIRMED_INCONSISTENCY
+
+ [31m❯[39m evidence/review/repro-distribution-weekend.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 37[2mms[22m[39m
+   [31m❯[39m distribution weekend overlap [2m(1)[22m
+[31m     [31m×[31m does not confirm inconsistency when the factor reflects both weekend distributions[39m[32m 32[2mms[22m[39m
+[90mstdout[2m | evidence/review/repro-export-guard.test.ts[2m > [22m[2mcsv formula-lead guard[2m > [22m[2mguards a leading newline before a formula lead
+[22m[39mnewline lead -> "\"\n=2+5\""
+
+[90mstdout[2m | evidence/review/repro-export-guard.test.ts[2m > [22m[2mcsv formula-lead guard[2m > [22m[2mguards leading vertical-tab / form-feed before a formula lead
+[22m[39mlead U+b -> "\u000b=2+5"
+
+ [31m❯[39m evidence/review/repro-export-guard.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 19[2mms[22m[39m
+   [31m❯[39m csv formula-lead guard [2m(3)[22m
+[31m     [31m×[31m guards a leading newline before a formula lead[39m[32m 12[2mms[22m[39m
+[31m     [31m×[31m guards leading vertical-tab / form-feed before a formula lead[39m[32m 2[2mms[22m[39m
+     [32m✓[39m control: known leads stay guarded[32m 1[2mms[22m[39m
+[90mstdout[2m | evidence/review/repro-hypothesis-duplicates.test.ts[2m > [22m[2msplit-like hypothesis anchoring[2m > [22m[2memits one hypothesis for one two-day split-like move
+[22m[39meventDate=2026-03-09 fromDate=2026-03-06 priceRatio=2 conclusion=SUSPECTED_ANOMALY
+
+[90mstdout[2m | evidence/review/repro-hypothesis-duplicates.test.ts[2m > [22m[2msplit-like hypothesis anchoring[2m > [22m[2memits one hypothesis for two consecutive halvings (100 -> 50 -> 25)
+[22m[39mhalvings eventDate=2026-03-09 candidate=4:1 priceRatio=4 conclusion=SUSPECTED_ANOMALY
+halvings eventDate=2026-03-10 candidate=4:1 priceRatio=4 conclusion=SUSPECTED_ANOMALY
+
+ [31m❯[39m evidence/review/repro-hypothesis-duplicates.test.ts [2m([22m[2m2 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 99[2mms[22m[39m
+   [31m❯[39m split-like hypothesis anchoring [2m(2)[22m
+     [32m✓[39m emits one hypothesis for one two-day split-like move[32m 37[2mms[22m[39m
+[31m     [31m×[31m emits one hypothesis for two consecutive halvings (100 -> 50 -> 25)[39m[32m 59[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 28 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-csv-quote-scan.test.ts[2m > [22mphysical line scan vs parser agreement[2m > [22mparses rows whose unquoted symbol contains a quote character
+[31m[1mAssertionError[22m: expected [ 'PARSE_STRUCTURE_MISMATCH' ] to not include 'PARSE_STRUCTURE_MISMATCH'[39m
+[36m [2m❯[22m evidence/review/repro-csv-quote-scan.test.ts:[2m21:50[22m[39m
+    [90m 19|[39m       `rows=${result.rows.length} issues=${JSON.stringify(result.issue…
+    [90m 20|[39m     )[33m;[39m
+    [90m 21|[39m     expect(result.issues.map((i) => i.code)).not.toContain('PARSE_STRU…
+    [90m   |[39m                                                  [31m^[39m
+    [90m 22|[39m     [34mexpect[39m(result[33m.[39mrows)[33m.[39m[34mtoHaveLength[39m([34m3[39m)[33m;[39m
+    [90m 23|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-decimal-exponent.test.ts[2m > [22mextreme decimal exponent handling[2m > [22mbounds serialized evidence strings for extreme exponents
+[31m[1mAssertionError[22m: expected 1000000 to be less than 1000[39m
+[36m [2m❯[22m evidence/review/repro-decimal-exponent.test.ts:[2m26:25[22m[39m
+    [90m 24|[39m     [35mconst[39m text [33m=[39m [34mdecimalToString[39m(adj[33m![39m)[33m;[39m
+    [90m 25|[39m     console[33m.[39m[34mlog[39m([32m`serialized length=[39m[36m${[39mtext[33m.[39mlength[36m}[39m[32m`[39m)[33m;[39m
+    [90m 26|[39m     [34mexpect[39m(text[33m.[39mlength)[33m.[39m[34mtoBeLessThan[39m([34m1000[39m)[33m;[39m
+    [90m   |[39m                         [31m^[39m
+    [90m 27|[39m   })[33m;[39m
+    [90m 28|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-distribution-weekend.test.ts[2m > [22mdistribution weekend overlap[2m > [22mdoes not confirm inconsistency when the factor reflects both weekend distributions
+[31m[1mAssertionError[22m: expected 'CONFIRMED_INCONSISTENCY' not to be 'CONFIRMED_INCONSISTENCY' // Object.is equality[39m
+[36m [2m❯[22m evidence/review/repro-distribution-weekend.test.ts:[2m49:36[22m[39m
+    [90m 47|[39m       // Spec-correct outcome: the combined multiplier matches, so nei…
+    [90m 48|[39m       // check may be CONFIRMED_INCONSISTENCY (Book §11 clean-negative…
+    [90m 49|[39m       [34mexpect[39m(check[33m.[39mconclusion)[33m.[39mnot[33m.[39m[34mtoBe[39m([32m'CONFIRMED_INCONSISTENCY'[39m)[33m;[39m
+    [90m   |[39m                                    [31m^[39m
+    [90m 50|[39m     }
+    [90m 51|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-export-guard.test.ts[2m > [22mcsv formula-lead guard[2m > [22mguards a leading newline before a formula lead
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m evidence/review/repro-export-guard.test.ts:[2m11:58[22m[39m
+    [90m  9|[39m     [35mconst[39m out [33m=[39m [34mcsvField[39m([32m'\n=2+5'[39m)[33m;[39m
+    [90m 10|[39m     console[33m.[39m[34mlog[39m([32m`newline lead -> [39m[36m${[39m[33mJSON[39m[33m.[39m[34mstringify[39m(out)[36m}[39m[32m`[39m)[33m;[39m
+    [90m 11|[39m     [34mexpect[39m(out[33m.[39m[34mstartsWith[39m([32m"\"'"[39m) [33m||[39m out[33m.[39m[34mstartsWith[39m([32m"'"[39m))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                                                          [31m^[39m
+    [90m 12|[39m   })[33m;[39m
+    [90m 13|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-export-guard.test.ts[2m > [22mcsv formula-lead guard[2m > [22mguards leading vertical-tab / form-feed before a formula lead
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m evidence/review/repro-export-guard.test.ts:[2m18:60[22m[39m
+    [90m 16|[39m       [35mconst[39m out [33m=[39m [34mcsvField[39m([32m`[39m[36m${[39mlead[36m}[39m[32m=2+5`[39m)[33m;[39m
+    [90m 17|[39m       console.log(`lead U+${lead.charCodeAt(0).toString(16)} -> ${JSON…
+    [90m 18|[39m       [34mexpect[39m(out[33m.[39m[34mstartsWith[39m([32m"'"[39m) [33m||[39m out[33m.[39m[34mstartsWith[39m([32m"\"'"[39m))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                                                            [31m^[39m
+    [90m 19|[39m     }
+    [90m 20|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-hypothesis-duplicates.test.ts[2m > [22msplit-like hypothesis anchoring[2m > [22memits one hypothesis for two consecutive halvings (100 -> 50 -> 25)
+[31m[1mAssertionError[22m: expected [ { symbol: 'SYN', …(16) }, …(1) ] to have a length of 1 but got 2[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 2[39m
+
+[36m [2m❯[22m evidence/review/repro-hypothesis-duplicates.test.ts:[2m65:24[22m[39m
+    [90m 63|[39m       )[33m;[39m
+    [90m 64|[39m     }
+    [90m 65|[39m     [34mexpect[39m(hypotheses)[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m 66|[39m   })[33m;[39m
+    [90m 67|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r01-r13-r15-splits.test.ts[2m > [22mR-01 adjacent splits contaminate median windows[2m > [22mtwo correct consecutive 2:1 splits produce no confirmed inconsistency
+[31m[1mAssertionError[22m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m evidence/review/repro-r01-r13-r15-splits.test.ts:[2m63:72[22m[39m
+    [90m 61|[39m     const splits = report.findings.filter((f) => f.category === 'SPLIT…
+    [90m 62|[39m     for (const f of splits) console.log(`R-01 ${f.eventDate} ${f.statu…
+    [90m 63|[39m     expect(splits.some((f) => f.status === 'CONFIRMED_INCONSISTENCY'))…
+    [90m   |[39m                                                                        [31m^[39m
+    [90m 64|[39m   })[33m;[39m
+    [90m 65|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r01-r13-r15-splits.test.ts[2m > [22mR-15 non-trading-day split exDate is replaced in the finding[2m > [22mfinding eventDate keeps the declared exDate 2026-03-07
+[31m[1mAssertionError[22m: expected '2026-03-09' to be '2026-03-07' // Object.is equality[39m
+
+Expected: [32m"2026-03-0[7m7[27m"[39m
+Received: [31m"2026-03-0[7m9[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r01-r13-r15-splits.test.ts:[2m85:34[22m[39m
+    [90m 83|[39m     for (const f of splits) console.log(`R-15 eventDate=${f.eventDate}…
+    [90m 84|[39m     [34mexpect[39m(splits)[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m 85|[39m     [34mexpect[39m(splits[[34m0[39m][33m?.[39meventDate)[33m.[39m[34mtoBe[39m([32m'2026-03-07'[39m)[33m;[39m
+    [90m   |[39m                                  [31m^[39m
+    [90m 86|[39m   })[33m;[39m
+    [90m 87|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r01-r13-r15-splits.test.ts[2m > [22mR-13 UNKNOWN bases drop price row references from split evidence[2m > [22mobserved ratio evidence cites the price rows it was computed from
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m evidence/review/repro-r01-r13-r15-splits.test.ts:[2m109:59[22m[39m
+    [90m107|[39m     console.log(`R-13 status=${split?.status} refs=${JSON.stringify(re…
+    [90m108|[39m     [34mexpect[39m(split[33m?.[39mstatus)[33m.[39m[34mtoBe[39m([32m'INDETERMINATE'[39m)[33m;[39m
+    [90m109|[39m     [34mexpect[39m(refs[33m.[39m[34msome[39m((r) [33m=>[39m r[33m.[39m[34mstartsWith[39m([32m'prices.csv:'[39m)))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                                                           [31m^[39m
+    [90m110|[39m   })[33m;[39m
+    [90m111|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r02-r03-r05-r06-distributions.test.ts[2m > [22mR-02 split and cash distribution on the same ex-date[2m > [22mcombined split+dividend factor 0.49 is not a confirmed inconsistency
+[31m[1mAssertionError[22m: expected 'CONFIRMED_INCONSISTENCY' not to be 'CONFIRMED_INCONSISTENCY' // Object.is equality[39m
+[36m [2m❯[22m evidence/review/repro-r02-r03-r05-r06-distributions.test.ts:[2m65:30[22m[39m
+    [90m 63|[39m     for (const f of report.findings) console.log(`R-02 ${f.category} $…
+    [90m 64|[39m     const dist = report.findings.find((f) => f.category === 'DISTRIBUT…
+    [90m 65|[39m     [34mexpect[39m(dist[33m?.[39mstatus)[33m.[39mnot[33m.[39m[34mtoBe[39m([32m'CONFIRMED_INCONSISTENCY'[39m)[33m;[39m
+    [90m   |[39m                              [31m^[39m
+    [90m 66|[39m   })[33m;[39m
+    [90m 67|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r02-r03-r05-r06-distributions.test.ts[2m > [22mR-03 two ex-dates reuse one observation interval[2m > [22mtwo weekend distributions of 2 are not both consistent on one 0.98 move
+[31m[1mAssertionError[22m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m evidence/review/repro-r02-r03-r05-r06-distributions.test.ts:[2m88:64[22m[39m
+    [90m 86|[39m     // One observed 0.98 interval cannot independently verify two sepa…
+    [90m 87|[39m     [90m// distributions of 2 (combined expectation 0.96).[39m
+    [90m 88|[39m     expect(checks.every((c) => c.conclusion === 'CONSISTENT')).toBe(fa…
+    [90m   |[39m                                                                [31m^[39m
+    [90m 89|[39m   })[33m;[39m
+    [90m 90|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r02-r03-r05-r06-distributions.test.ts[2m > [22mR-05 same-day distribution with a missing amount[2m > [22mdistribution stays indeterminate when a same-day amount is missing
+[31m[1mAssertionError[22m: expected 'CONSISTENT' to be 'INDETERMINATE' // Object.is equality[39m
+
+Expected: [32m"INDETERMINATE"[39m
+Received: [31m"CONSISTENT"[39m
+
+[36m [2m❯[22m evidence/review/repro-r02-r03-r05-r06-distributions.test.ts:[2m112:26[22m[39m
+    [90m110|[39m     for (const f of report.findings) console.log(`R-05 ${f.category} $…
+    [90m111|[39m     const dist = report.findings.find((f) => f.category === 'DISTRIBUT…
+    [90m112|[39m     [34mexpect[39m(dist[33m?.[39mstatus)[33m.[39m[34mtoBe[39m([32m'INDETERMINATE'[39m)[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m113|[39m   })[33m;[39m
+    [90m114|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r02-r03-r05-r06-distributions.test.ts[2m > [22mR-06 INCLUDES_CAPITAL_GAINS source field counted once[2m > [22mcorrect total-once factor 0.958 is consistent
+[31m[1mAssertionError[22m: expected 'CONFIRMED_INCONSISTENCY' to be 'CONSISTENT' // Object.is equality[39m
+
+Expected: [32m"CONSISTEN[7mT[27m"[39m
+Received: [31m"[7mCONFIRMED_IN[27mCONSISTEN[7mCY[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r02-r03-r05-r06-distributions.test.ts:[2m130:31[22m[39m
+    [90m128|[39m     const [check] = checkDistributionEvents(prices.rows, actions.rows,…
+    [90m129|[39m     console.log(`R-06a mObserved=${check?.mObserved?.toString()} concl…
+    [90m130|[39m     [34mexpect[39m(check[33m?.[39mconclusion)[33m.[39m[34mtoBe[39m([32m'CONSISTENT'[39m)[33m;[39m
+    [90m   |[39m                               [31m^[39m
+    [90m131|[39m   })[33m;[39m
+    [90m132|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r02-r03-r05-r06-distributions.test.ts[2m > [22mR-06 INCLUDES_CAPITAL_GAINS source field counted once[2m > [22mdouble-counted factor 0.928 is a confirmed double count
+[31m[1mAssertionError[22m: expected 'CONSISTENT' to be 'CONFIRMED_INCONSISTENCY' // Object.is equality[39m
+
+Expected: [32m"[7mCONFIRMED_IN[27mCONSISTEN[7mCY[27m"[39m
+Received: [31m"CONSISTEN[7mT[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r02-r03-r05-r06-distributions.test.ts:[2m140:31[22m[39m
+    [90m138|[39m     const [check] = checkDistributionEvents(prices.rows, actions.rows,…
+    [90m139|[39m     console.log(`R-06b mObserved=${check?.mObserved?.toString()} concl…
+    [90m140|[39m     [34mexpect[39m(check[33m?.[39mconclusion)[33m.[39m[34mtoBe[39m([32m'CONFIRMED_INCONSISTENCY'[39m)[33m;[39m
+    [90m   |[39m                               [31m^[39m
+    [90m141|[39m     [34mexpect[39m(check[33m?.[39mcode)[33m.[39m[34mtoBe[39m([32m'CAPITAL_GAIN_DOUBLE_COUNT'[39m)[33m;[39m
+    [90m142|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r02-r03-r05-r06-distributions.test.ts[2m > [22mR-09 UNKNOWN price basis still yields distribution CONSISTENT[2m > [22munknown price basis keeps the distribution conclusion conditional
+[31m[1mAssertionError[22m: expected 'CONSISTENT' not to be 'CONSISTENT' // Object.is equality[39m
+[36m [2m❯[22m evidence/review/repro-r02-r03-r05-r06-distributions.test.ts:[2m158:35[22m[39m
+    [90m156|[39m     })[33m;[39m
+    [90m157|[39m     console[33m.[39m[34mlog[39m([32m`R-09 conclusion=[39m[36m${[39mcheck[33m?.[39mconclusion[36m}[39m[32m`[39m)[33m;[39m
+    [90m158|[39m     [34mexpect[39m(check[33m?.[39mconclusion)[33m.[39mnot[33m.[39m[34mtoBe[39m([32m'CONSISTENT'[39m)[33m;[39m
+    [90m   |[39m                                   [31m^[39m
+    [90m159|[39m   })[33m;[39m
+    [90m160|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r02-r03-r05-r06-distributions.test.ts[2m > [22mR-16 cumulative theoretical chain restarts after a gap[2m > [22ma broken cumulative chain stays uncomputable
+[31m[1mAssertionError[22m: expected 0.98 to be undefined[39m
+
+[32m- Expected:[39m
+undefined
+
+[31m+ Received:[39m
+Decimal {
+  "constructor": [Function Decimal],
+  "d": [
+    9800000,
+  ],
+  "e": -1,
+  "s": 1,
+}
+
+[36m [2m❯[22m evidence/review/repro-r02-r03-r05-r06-distributions.test.ts:[2m179:52[22m[39m
+    [90m177|[39m       + `cumulativeTheoretical=${total?.cumulativeTheoreticalMultiplie…
+    [90m178|[39m     )[33m;[39m
+    [90m179|[39m     [34mexpect[39m(total[33m?.[39mcumulativeTheoreticalMultiplier)[33m.[39m[34mtoBeUndefined[39m()[33m;[39m
+    [90m   |[39m                                                    [31m^[39m
+    [90m180|[39m   })[33m;[39m
+    [90m181|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r04-r08-r10-r17-sessions.test.ts[2m > [22mR-04 missing session label row is dropped before session check[2m > [22msession is not consistent when a same-day bar has no label
+[31m[1mAssertionError[22m: expected 'CONSISTENT' not to be 'CONSISTENT' // Object.is equality[39m
+[36m [2m❯[22m evidence/review/repro-r04-r08-r10-r17-sessions.test.ts:[2m60:33[22m[39m
+    [90m 58|[39m     for (const f of report.findings) console.log(`R-04 ${f.category} $…
+    [90m 59|[39m     const session = report.findings.find((f) => f.category === 'SESSIO…
+    [90m 60|[39m     [34mexpect[39m(session[33m?.[39mstatus)[33m.[39mnot[33m.[39m[34mtoBe[39m([32m'CONSISTENT'[39m)[33m;[39m
+    [90m   |[39m                                 [31m^[39m
+    [90m 61|[39m   })[33m;[39m
+    [90m 62|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r04-r08-r10-r17-sessions.test.ts[2m > [22mR-08 UNKNOWN price/volume bases still yield session CONSISTENT[2m > [22mdefault UNKNOWN config keeps the session conclusion conditional
+[31m[1mAssertionError[22m: expected 'CONSISTENT' not to be 'CONSISTENT' // Object.is equality[39m
+[36m [2m❯[22m evidence/review/repro-r04-r08-r10-r17-sessions.test.ts:[2m77:33[22m[39m
+    [90m 75|[39m     const session = report.findings.find((f) => f.category === 'SESSIO…
+    [90m 76|[39m     console[33m.[39m[34mlog[39m([32m`R-08 session=[39m[36m${[39msession[33m?.[39mstatus[36m}[39m[32m`[39m)[33m;[39m
+    [90m 77|[39m     [34mexpect[39m(session[33m?.[39mstatus)[33m.[39mnot[33m.[39m[34mtoBe[39m([32m'CONSISTENT'[39m)[33m;[39m
+    [90m   |[39m                                 [31m^[39m
+    [90m 78|[39m   })[33m;[39m
+    [90m 79|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r04-r08-r10-r17-sessions.test.ts[2m > [22mR-10 sub-millisecond timestamps lose ordering precision[2m > [22mearlier sub-ms bar provides the open
+[31m[1mAssertionError[22m: expected 'CONFIRMED_INCONSISTENCY' to be 'CONSISTENT' // Object.is equality[39m
+
+Expected: [32m"CONSISTEN[7mT[27m"[39m
+Received: [31m"[7mCONFIRMED_IN[27mCONSISTEN[7mCY[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r04-r08-r10-r17-sessions.test.ts:[2m99:31[22m[39m
+    [90m 97|[39m       [33m+[39m [32m`close=[39m[36m${[39mcheck[33m?.[39mregularOnly[33m?.[39mclose[33m.[39m[34mtoString[39m()[36m}[39m[32m`[39m[33m,[39m
+    [90m 98|[39m     )[33m;[39m
+    [90m 99|[39m     [34mexpect[39m(check[33m?.[39mconclusion)[33m.[39m[34mtoBe[39m([32m'CONSISTENT'[39m)[33m;[39m
+    [90m   |[39m                               [31m^[39m
+    [90m100|[39m   })[33m;[39m
+    [90m101|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r04-r08-r10-r17-sessions.test.ts[2m > [22mR-17 session evidence text contradicts the comparison result[2m > [22mall-aggregate evidence does not claim regular differs when both match
+[31m[1mAssertionError[22m: expected 'The all-session aggregation matches t…' not to contain 'regular-only aggregation differs'[39m
+
+Expected: [32m"regular-only aggregation differs"[39m
+Received: [31m"[7mThe all-session aggregation matches the daily bar, while the [27mregular-only aggregation differs[7m.[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r04-r08-r10-r17-sessions.test.ts:[2m120:34[22m[39m
+    [90m118|[39m     )[33m;[39m
+    [90m119|[39m     [34mexpect[39m(check[33m?.[39mconclusion)[33m.[39m[34mtoBe[39m([32m'CONSISTENT'[39m)[33m;[39m
+    [90m120|[39m     expect(all?.explanation).not.toContain('regular-only aggregation d…
+    [90m   |[39m                                  [31m^[39m
+    [90m121|[39m   })[33m;[39m
+    [90m122|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r11-r12-r14-traceability.test.ts[2m > [22mR-11 identical file names make RowRefs ambiguous[2m > [22mevery row ref resolves to exactly one manifest hash
+[31m[1mAssertionError[22m: expected 1 to be 2 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 2[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m evidence/review/repro-r11-r12-r14-traceability.test.ts:[2m67:33[22m[39m
+    [90m 65|[39m     console[33m.[39m[34mlog[39m([32m`R-11 refs=[39m[36m${[39m[33mJSON[39m[33m.[39m[34mstringify[39m(refs)[36m}[39m[32m`[39m)[33m;[39m
+    [90m 66|[39m     [35mconst[39m names [33m=[39m report[33m.[39minputManifest[33m.[39m[34mmap[39m((m) [33m=>[39m m[33m.[39mfileName)[33m;[39m
+    [90m 67|[39m     [34mexpect[39m([35mnew[39m [33mSet[39m(names)[33m.[39msize)[33m.[39m[34mtoBe[39m(names[33m.[39mlength)[33m;[39m
+    [90m   |[39m                                 [31m^[39m
+    [90m 68|[39m   })[33m;[39m
+    [90m 69|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r11-r12-r14-traceability.test.ts[2m > [22mR-12 session finding omits daily and unknown-bar row refs[2m > [22mindeterminate session evidence cites the daily row and the unknown bar
+[31m[1mAssertionError[22m: expected [ 'intraday.csv:2', 'intraday.csv:2' ] to include 'prices.csv:2'[39m
+[36m [2m❯[22m evidence/review/repro-r11-r12-r14-traceability.test.ts:[2m91:18[22m[39m
+    [90m 89|[39m     console.log(`R-12 status=${session?.status} refs=${JSON.stringify(…
+    [90m 90|[39m     [34mexpect[39m(session[33m?.[39mstatus)[33m.[39m[34mtoBe[39m([32m'INDETERMINATE'[39m)[33m;[39m
+    [90m 91|[39m     [34mexpect[39m(refs)[33m.[39m[34mtoContain[39m([32m'prices.csv:2'[39m)[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m 92|[39m     [34mexpect[39m(refs)[33m.[39m[34mtoContain[39m([32m'intraday.csv:3'[39m)[33m;[39m
+    [90m 93|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r11-r12-r14-traceability.test.ts[2m > [22mR-14 input-insufficiency errors become confirmed inconsistencies[2m > [22ma missing session label alone does not confirm an inconsistency
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m evidence/review/repro-r11-r12-r14-traceability.test.ts:[2m114:77[22m[39m
+    [90m112|[39m     const validation = report.findings.filter((f) => f.category === 'V…
+    [90m113|[39m     for (const f of validation) console.log(`R-14 ${f.code} ${f.status…
+    [90m114|[39m     expect(validation.every((f) => f.status !== 'CONFIRMED_INCONSISTEN…
+    [90m   |[39m                                                                             [31m^[39m
+    [90m115|[39m   })[33m;[39m
+    [90m116|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r11-r12-r14-traceability.test.ts[2m > [22mR-14 input-insufficiency errors become confirmed inconsistencies[2m > [22man oversized-file error is indeterminate, not a formula violation
+[31m[1mAssertionError[22m: expected 'CONFIRMED_INCONSISTENCY' to be 'INDETERMINATE' // Object.is equality[39m
+
+Expected: [32m"INDETERMINATE"[39m
+Received: [31m"CONFIRMED_INCONSISTENCY"[39m
+
+[36m [2m❯[22m evidence/review/repro-r11-r12-r14-traceability.test.ts:[2m123:31[22m[39m
+    [90m121|[39m     )[33m;[39m
+    [90m122|[39m     console[33m.[39m[34mlog[39m([32m`R-14 FILE_TOO_LARGE status=[39m[36m${[39mdrafts[[34m0[39m][33m?.[39mstatus[36m}[39m[32m`[39m)[33m;[39m
+    [90m123|[39m     [34mexpect[39m(drafts[[34m0[39m][33m?.[39mstatus)[33m.[39m[34mtoBe[39m([32m'INDETERMINATE'[39m)[33m;[39m
+    [90m   |[39m                               [31m^[39m
+    [90m124|[39m   })[33m;[39m
+    [90m125|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r22-r23-r24-input.test.ts[2m > [22mR-22 unmapped optional field is still auto-matched[2m > [22ma field the user unmapped contributes no values
+[31m[1mAssertionError[22m: expected 98 to be undefined[39m
+
+[32m- Expected:[39m
+undefined
+
+[31m+ Received:[39m
+Decimal {
+  "constructor": [Function Decimal],
+  "d": [
+    98,
+  ],
+  "e": 1,
+  "s": 1,
+}
+
+[36m [2m❯[22m evidence/review/repro-r22-r23-r24-input.test.ts:[2m25:38[22m[39m
+    [90m 23|[39m       [33m+[39m [32m`issues=[39m[36m${[39m[33mJSON[39m[33m.[39m[34mstringify[39m(result[33m.[39missues[33m.[39m[34mmap[39m((i) [33m=>[39m i[33m.[39mcode))[36m}[39m[32m`[39m[33m,[39m
+    [90m 24|[39m     )[33m;[39m
+    [90m 25|[39m     [34mexpect[39m(result[33m.[39mrows[[34m0[39m][33m?.[39madjClose)[33m.[39m[34mtoBeUndefined[39m()[33m;[39m
+    [90m   |[39m                                      [31m^[39m
+    [90m 26|[39m   })[33m;[39m
+    [90m 27|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r22-r23-r24-input.test.ts[2m > [22mR-23 header preview disagrees with the real parser[2m > [22mpreview keeps a quoted comma header as one column
+[31m[1mAssertionError[22m: expected [ 'symbol', 'date', 'open', …(5) ] to include 'Closing, Price'[39m
+[36m [2m❯[22m evidence/review/repro-r22-r23-r24-input.test.ts:[2m38:21[22m[39m
+    [90m 36|[39m     const parsed = parsePricesCsv(text, 'prices.csv', { mapping: { clo…
+    [90m 37|[39m     console.log(`R-23 preview=${JSON.stringify(preview)} parserHeader=…
+    [90m 38|[39m     [34mexpect[39m(preview)[33m.[39m[34mtoContain[39m([32m'Closing, Price'[39m)[33m;[39m
+    [90m   |[39m                     [31m^[39m
+    [90m 39|[39m   })[33m;[39m
+    [90m 40|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r22-r23-r24-input.test.ts[2m > [22mR-24 invalid first row occupies the dedupe key[2m > [22mthe valid second row for the same symbol+date survives validation
+[31m[1mAssertionError[22m: expected [] to have a length of 1 but got +0[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m evidence/review/repro-r22-r23-r24-input.test.ts:[2m54:28[22m[39m
+    [90m 52|[39m       + `issues=${JSON.stringify(validated.issues.map((i) => `${i.code…
+    [90m 53|[39m     )[33m;[39m
+    [90m 54|[39m     [34mexpect[39m(validated[33m.[39mrows)[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m   |[39m                            [31m^[39m
+    [90m 55|[39m   })[33m;[39m
+    [90m 56|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/28]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-split-rally.test.ts[2m > [22mrecorded split with post-window rally[2m > [22mrally inside the post window is not a confirmed inconsistency
+[31m[1mAssertionError[22m: expected 'CONFIRMED_INCONSISTENCY' not to be 'CONFIRMED_INCONSISTENCY' // Object.is equality[39m
+[36m [2m❯[22m evidence/review/repro-split-rally.test.ts:[2m51:35[22m[39m
+    [90m 49|[39m     )[33m;[39m
+    [90m 50|[39m     [34mexpect[39m(check[33m?.[39mvolume[33m.[39msupported)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m 51|[39m     [34mexpect[39m(check[33m?.[39mconclusion)[33m.[39mnot[33m.[39m[34mtoBe[39m([32m'CONFIRMED_INCONSISTENCY'[39m)[33m;[39m
+    [90m   |[39m                                   [31m^[39m
+    [90m 52|[39m   })[33m;[39m
+    [90m 53|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/28]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m11 failed[39m[22m[90m (11)[39m
+[2m      Tests [22m [1m[31m28 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (31)[39m
+[2m   Start at [22m 02:58:46
+[2m   Duration [22m 5.47s[2m (tests 38%, transform 33%, import 23%, worker 5%)[22m
+
+[2m    Isolate [22m [33m11 workers spawned[39m[2m · ~806ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~2.15s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+

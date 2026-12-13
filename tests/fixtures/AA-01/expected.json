@@ -1,0 +1,48 @@
+{
+  "fixture": "AA-01",
+  "splits": [
+    {
+      "exDate": "2026-03-09",
+      "num": "2",
+      "den": "1",
+      "ratio": "2",
+      "priceFactor": "0.5",
+      "volumeFactor": "2"
+    }
+  ],
+  "cumulativePriceFactor": "0.5",
+  "cumulativeVolumeFactor": "2",
+  "cumulativeBySymbol": {
+    "SYNTH": {
+      "cumulativePriceFactor": "0.5",
+      "cumulativeVolumeFactor": "2"
+    }
+  },
+  "splitWindow": {
+    "exDate": "2026-03-09",
+    "preMedianClose": "100",
+    "postMedianClose": "50",
+    "priceRatio": "2",
+    "preMedianVolume": "1000000",
+    "postMedianVolume": "2000000",
+    "volumeRatio": "2",
+    "expectedPostCloseUnadjusted": "50",
+    "hasSplitRecord": true
+  },
+  "splitWindows": [
+    {
+      "exDate": "2026-03-09",
+      "preMedianClose": "100",
+      "postMedianClose": "50",
+      "priceRatio": "2",
+      "preMedianVolume": "1000000",
+      "postMedianVolume": "2000000",
+      "volumeRatio": "2",
+      "expectedPostCloseUnadjusted": "50",
+      "hasSplitRecord": true
+    }
+  ],
+  "jump": null,
+  "distributions": [],
+  "sessions": []
+}

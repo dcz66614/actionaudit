@@ -1,0 +1,190 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-r13[39m
+
+[90mstdout[2m | evidence/review/r13.test.ts[2m > [22m[2mmerged 1.2
+[22m[39mSUSPECTED_ANOMALY X close moved by a close ratio of 1.2 on 2026-03-10 and by a further split-like ratio of 3.333333333333333333333333333 on 2026-03-11, a combined window ratio of 4 (window 2026-03-05 to 2026-03-15; candidate 4:1, window-median volume ratio 1) with no split action record.
+
+[90mstdout[2m | evidence/review/r13.test.ts[2m > [22m[2mmerged 1.42
+[22m[39mSUSPECTED_ANOMALY X close moved by a split-like ratio of 1.42 on 2026-03-10 and by a further split-like ratio of 2.816901408450704225352112676 on 2026-03-11, a combined window ratio of 4 (window 2026-03-05 to 2026-03-15; candidate 4:1, window-median volume ratio 1) with no split action record.
+
+[90mstdout[2m | evidence/review/r13.test.ts[2m > [22m[2msingle 1.42
+[22m[39mSUSPECTED_ANOMALY X close moved by a split-like ratio of 1.42 on 2026-03-10, a window-median ratio of 1.917623696739520331783416762 (window 2026-03-05 to 2026-03-14; candidate 2:1, window-median volume ratio 1) with no split action record.
+
+[90mstdout[2m | evidence/review/r13.test.ts[2m > [22m[2mmerged 1.5
+[22m[39mSUSPECTED_ANOMALY X close moved by a split-like ratio of 1.5 on 2026-03-10 and by a further split-like ratio of 2.666666666666666666666666667 on 2026-03-11, a combined window ratio of 4 (window 2026-03-05 to 2026-03-15; candidate 4:1, window-median volume ratio 1) with no split action record.
+
+[90mstdout[2m | evidence/review/r13.test.ts[2m > [22m[2msingle 1.5
+[22m[39mSUSPECTED_ANOMALY X close moved by a split-like ratio of 1.5 on 2026-03-10, a window-median ratio of 2.025658834584000582892240242 (window 2026-03-05 to 2026-03-14; candidate 2:1, window-median volume ratio 1) with no split action record.
+
+[90mstdout[2m | evidence/review/r13.test.ts[2m > [22m[2mmerged 2.5
+[22m[39mSUSPECTED_ANOMALY X close moved by a split-like ratio of 2.5 on 2026-03-10 and by a further split-like ratio of 1.6 on 2026-03-11, a combined window ratio of 4 (window 2026-03-05 to 2026-03-15; candidate 4:1, window-median volume ratio 1) with no split action record.
+
+[90mstdout[2m | evidence/review/r13.test.ts[2m > [22m[2msingle 2.5
+[22m[39mSUSPECTED_ANOMALY X close moved by a split-like ratio of 2.5 on 2026-03-10, a window-median ratio of 2.981296501562499663396718491 (window 2026-03-05 to 2026-03-14; candidate 3:1, window-median volume ratio 1) with no split action record.
+
+[90mstdout[2m | evidence/review/r13.test.ts[2m > [22m[2mmerged 7.07
+[22m[39mSUSPECTED_ANOMALY X close moved by a split-like ratio of 7.07 on 2026-03-10 and by a further split-like ratio of 0.5657708628005657708628005658 on 2026-03-11, a combined window ratio of 4 (window 2026-03-05 to 2026-03-15; candidate 4:1, window-median volume ratio 1) with no split action record.
+
+[90mstdout[2m | evidence/review/r13.test.ts[2m > [22m[2msingle 7.07
+[22m[39mSUSPECTED_ANOMALY X close moved by a split-like ratio of 7.07 on 2026-03-10, a window-median ratio of 9.547605307005921651907575008 (window 2026-03-05 to 2026-03-14; candidate 10:1, window-median volume ratio 1) with no split action record.
+
+[90mstdout[2m | evidence/review/r13.test.ts[2m > [22m[2mmerged 0.65
+[22m[39mSUSPECTED_ANOMALY X close moved by a split-like ratio of 0.65 on 2026-03-10 and by a further split-like ratio of 6.153846153846153846153846154 on 2026-03-11, a combined window ratio of 4 (window 2026-03-05 to 2026-03-15; candidate 4:1, window-median volume ratio 1) with no split action record.
+
+[90mstdout[2m | evidence/review/r13.test.ts[2m > [22m[2msingle 0.65
+[22m[39mSUSPECTED_ANOMALY X close moved by a split-like ratio of 0.65 on 2026-03-10, a window-median ratio of 0.5074868239999998435149687462 (window 2026-03-05 to 2026-03-14; candidate 1:2, window-median volume ratio 1) with no split action record.
+
+[90mstdout[2m | evidence/review/r13.test.ts[2m > [22m[2mmerged 0.909
+[22m[39mSUSPECTED_ANOMALY X close moved by a close ratio of 0.909 on 2026-03-10 and by a further split-like ratio of 4.4004400440044004400440044 on 2026-03-11, a combined window ratio of 4 (window 2026-03-05 to 2026-03-15; candidate 4:1, window-median volume ratio 1) with no split action record.
+
+[90mstdout[2m | evidence/review/r13.test.ts[2m > [22m[2mmerged 2
+[22m[39mSUSPECTED_ANOMALY X close moved by a split-like ratio of 2 on 2026-03-10 and by a further split-like ratio of 2 on 2026-03-11, a combined window ratio of 4 (window 2026-03-05 to 2026-03-15; candidate 4:1, window-median volume ratio 1) with no split action record.
+
+[90mstdout[2m | evidence/review/r13.test.ts[2m > [22m[2msingle 2
+[22m[39mSUSPECTED_ANOMALY X close moved by a split-like ratio of 2 on 2026-03-10, a window-median ratio of 2 (window 2026-03-05 to 2026-03-14; candidate 2:1, window-median volume ratio 1) with no split action record.
+
+[90mstdout[2m | evidence/review/r13.test.ts[2m > [22m[2mmerged 1.84
+[22m[39mSUSPECTED_ANOMALY X close moved by a split-like ratio of 1.84 on 2026-03-10 and by a further split-like ratio of 2.173913043478260869565217391 on 2026-03-11, a combined window ratio of 4 (window 2026-03-05 to 2026-03-15; candidate 4:1, window-median volume ratio 1) with no split action record.
+
+[90mstdout[2m | evidence/review/r13.test.ts[2m > [22m[2msingle 1.84
+[22m[39mSUSPECTED_ANOMALY X close moved by a split-like ratio of 1.84 on 2026-03-10, a window-median ratio of 1.84 (window 2026-03-05 to 2026-03-14; candidate 2:1, window-median volume ratio 1) with no split action record.
+
+[90mstdout[2m | evidence/review/r13.test.ts[2m > [22m[2mmerged 2.16
+[22m[39mSUSPECTED_ANOMALY X close moved by a split-like ratio of 2.16 on 2026-03-10 and by a further split-like ratio of 1.851851851851851851851851852 on 2026-03-11, a combined window ratio of 4 (window 2026-03-05 to 2026-03-15; candidate 4:1, window-median volume ratio 1) with no split action record.
+
+[90mstdout[2m | evidence/review/r13.test.ts[2m > [22m[2msingle 2.16
+[22m[39mSUSPECTED_ANOMALY X close moved by a split-like ratio of 2.16 on 2026-03-10, a window-median ratio of 2.16 (window 2026-03-05 to 2026-03-14; candidate 2:1, window-median volume ratio 1) with no split action record.
+
+[90mstdout[2m | evidence/review/r13.test.ts[2m > [22m[2mvolume pre
+[22m[39m{ basis: [32m'UNADJUSTED'[39m, expectedRatio: 4 } [
+  [32m'A zero pre-split median volume prevents computing the volume ratio.'[39m
+] X close moved by a split-like ratio of 4 on 2026-03-10, a window-median ratio of 4 (window 2026-03-05 to 2026-03-12; candidate 4:1) with no split action record.
+
+[90mstdout[2m | evidence/review/r13.test.ts[2m > [22m[2mvolume post
+[22m[39m{
+  basis: [32m'UNADJUSTED'[39m,
+  expectedRatio: 4,
+  observedRatio: 0,
+  relativeResidual: 1,
+  supported: [33mfalse[39m
+} [ [32m'The window and basis declarations are complete.'[39m ] X close moved by a split-like ratio of 4 on 2026-03-10, a window-median ratio of 4 (window 2026-03-05 to 2026-03-12; candidate 4:1, window-median volume ratio 0) with no split action record.
+
+ [31m❯[39m evidence/review/r13.test.ts [2m([22m[2m33 tests[22m[2m | [22m[31m13 failed[39m[2m)[22m[33m 499[2mms[22m[39m
+   [32m✓[39m merged 1.2[32m 31[2mms[22m[39m
+   [32m✓[39m single 1.2[32m 13[2mms[22m[39m
+[31m   [31m×[31m merged 1.42[39m[32m 45[2mms[22m[39m
+[31m   [31m×[31m single 1.42[39m[32m 10[2mms[22m[39m
+[31m   [31m×[31m merged 1.5[39m[32m 12[2mms[22m[39m
+[31m   [31m×[31m single 1.5[39m[32m 8[2mms[22m[39m
+[31m   [31m×[31m merged 2.5[39m[32m 9[2mms[22m[39m
+[31m   [31m×[31m single 2.5[39m[32m 5[2mms[22m[39m
+[31m   [31m×[31m merged 7.07[39m[32m 38[2mms[22m[39m
+[31m   [31m×[31m single 7.07[39m[32m 7[2mms[22m[39m
+[31m   [31m×[31m merged 0.65[39m[32m 8[2mms[22m[39m
+[31m   [31m×[31m single 0.65[39m[32m 8[2mms[22m[39m
+   [32m✓[39m merged 0.909[32m 7[2mms[22m[39m
+   [32m✓[39m single 0.909[32m 2[2mms[22m[39m
+   [32m✓[39m merged 2[32m 6[2mms[22m[39m
+   [32m✓[39m single 2[32m 5[2mms[22m[39m
+   [32m✓[39m merged 1.84[32m 6[2mms[22m[39m
+   [32m✓[39m single 1.84[32m 13[2mms[22m[39m
+   [32m✓[39m merged 2.16[32m 34[2mms[22m[39m
+   [32m✓[39m single 2.16[32m 5[2mms[22m[39m
+   [32m✓[39m drop 8[32m 31[2mms[22m[39m
+   [32m✓[39m drop 9[32m 70[2mms[22m[39m
+   [32m✓[39m drop 10[32m 8[2mms[22m[39m
+   [32m✓[39m drop 11[32m 6[2mms[22m[39m
+   [32m✓[39m drop 0[32m 5[2mms[22m[39m
+   [32m✓[39m same date cannot bind record[32m 4[2mms[22m[39m
+   [32m✓[39m neighbors[32m 4[2mms[22m[39m
+   [32m✓[39m volume pre[32m 18[2mms[22m[39m
+   [32m✓[39m volume post[32m 44[2mms[22m[39m
+   [32m✓[39m stable mixed gap[32m 16[2mms[22m[39m
+[31m   [31m×[31m range true[39m[32m 10[2mms[22m[39m
+[31m   [31m×[31m range false[39m[32m 2[2mms[22m[39m
+[31m   [31m×[31m neutral merge explanation[39m[32m 7[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 13 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m evidence/review/r13.test.ts[2m > [22mmerged 1.42
+[41m[1m FAIL [22m[49m evidence/review/r13.test.ts[2m > [22msingle 1.42
+[41m[1m FAIL [22m[49m evidence/review/r13.test.ts[2m > [22mmerged 1.5
+[41m[1m FAIL [22m[49m evidence/review/r13.test.ts[2m > [22msingle 1.5
+[41m[1m FAIL [22m[49m evidence/review/r13.test.ts[2m > [22mmerged 2.5
+[41m[1m FAIL [22m[49m evidence/review/r13.test.ts[2m > [22msingle 2.5
+[41m[1m FAIL [22m[49m evidence/review/r13.test.ts[2m > [22mmerged 7.07
+[41m[1m FAIL [22m[49m evidence/review/r13.test.ts[2m > [22msingle 7.07
+[41m[1m FAIL [22m[49m evidence/review/r13.test.ts[2m > [22mmerged 0.65
+[41m[1m FAIL [22m[49m evidence/review/r13.test.ts[2m > [22msingle 0.65
+[31m[1mAssertionError[22m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m evidence/review/r13.test.ts:[2m88:64[22m[39m
+    [90m 86|[39m  expect(f.hypothesis).toContain('window '+day(5)+' to '+day(cs.length+…
+    [90m 87|[39m  [34mexpect[39m(f[33m.[39mhypothesis)[33m.[39m[34mtoContain[39m([32m'ratio of '[39m[33m+[39mx[33m+[39m[32m' on '[39m[33m+[39m[34mday[39m([34m10[39m))
+    [90m 88|[39m  expect(f.hypothesis.includes('split-like ratio of '+x+' on')).toBe([2…
+    [90m   |[39m                                                                [31m^[39m
+    [90m 89|[39m  })
+    [90m 90|[39m }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/r13.test.ts[2m > [22mrange true
+[31m[1mAssertionError[22m: expected 'X declares a 4:1 split ex-date 2026-0…' to contain 'window 2026-03-05 to 2026-03-14'[39m
+
+Expected: [32m"window 2026-03-05 to 2026-03-14"[39m
+Received: [31m"X declares a 4:1 split ex-date 2026-03-10; the window-median close ratio is 4 (single-day ratio 4)."[39m
+
+[36m [2m❯[22m evidence/review/r13.test.ts:[2m119:23[22m[39m
+    [90m117|[39m  expect(f.hypothesis).toContain('window-median close ratio is '+(ancho…
+    [90m118|[39m  expect([...f.supportingEvidence,...f.counterEvidence].some(e=>e.formu…
+    [90m119|[39m  [34mexpect[39m(f[33m.[39mhypothesis)[33m.[39m[34mtoContain[39m([32m'window 2026-03-05 to 2026-03-14'[39m)
+    [90m   |[39m                       [31m^[39m
+    [90m120|[39m })
+    [90m121|[39m [34mit[39m([32m'neutral merge explanation'[39m[33m,[39m()[33m=>[39m{
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/r13.test.ts[2m > [22mrange false
+[31m[1mAssertionError[22m: expected 'X declares a 4:1 split ex-date 2026-0…' to contain 'window 2026-03-05 to 2026-03-14'[39m
+
+Expected: [32m"window 2026-03-05 to 2026-03-14"[39m
+Received: [31m"X declares a 4:1 split ex-date 2026-03-10; the window-median close ratio is 1, expected post-split median close 25."[39m
+
+[36m [2m❯[22m evidence/review/r13.test.ts:[2m119:23[22m[39m
+    [90m117|[39m  expect(f.hypothesis).toContain('window-median close ratio is '+(ancho…
+    [90m118|[39m  expect([...f.supportingEvidence,...f.counterEvidence].some(e=>e.formu…
+    [90m119|[39m  [34mexpect[39m(f[33m.[39mhypothesis)[33m.[39m[34mtoContain[39m([32m'window 2026-03-05 to 2026-03-14'[39m)
+    [90m   |[39m                       [31m^[39m
+    [90m120|[39m })
+    [90m121|[39m [34mit[39m([32m'neutral merge explanation'[39m[33m,[39m()[33m=>[39m{
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/r13.test.ts[2m > [22mneutral merge explanation
+[31m[1mAssertionError[22m: expected 'Single-day close ratio into 2026-03-1…' not to contain 'adjacent split-like jumps'[39m
+
+Expected: [32m"adjacent split-like jumps"[39m
+Received: [31m"Single-day close ratio into 2026-03-10; adjacent split-like jumps within one window are reported as one hypothesis (combined window ratio above)."[39m
+
+[36m [2m❯[22m evidence/review/r13.test.ts:[2m125:28[22m[39m
+    [90m123|[39m  [34mexpect[39m(f[33m.[39mhypothesis)[33m.[39m[34mtoContain[39m([32m'close ratio of 1.2'[39m)
+    [90m124|[39m  const e=f.supportingEvidence.find(e=>e.formulaId.endsWith('SINGLE_DAY…
+    [90m125|[39m  [34mexpect[39m(e[33m.[39mexplanation)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'adjacent split-like jumps'[39m)
+    [90m   |[39m                            [31m^[39m
+    [90m126|[39m })
+    [90m127|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m13 failed[39m[22m[2m | [22m[1m[32m20 passed[39m[22m[90m (33)[39m
+[2m   Start at [22m 10:16:41
+[2m   Duration [22m 936ms[2m (tests 75%, transform 16%, import 7%, worker 1%)[22m
+

@@ -1,0 +1,47 @@
+== FIX3-3 gates 2026-12-13T05:05:57Z ==
+$ npm run typecheck
+exit=0
+
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+$ npm run test
+exit=0
+[2m   Start at [22m 05:06:11
+[2m   Duration [22m 16.09s[2m (tests 83%, import 11%, transform 4%, worker 2%)[22m
+
+[2m    Isolate [22m [33m33 workers spawned[39m[2m · ~571ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~5.71s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+$ npm run build
+exit=0
+computing gzip size...
+dist/index.html                         0.40 kB │ gzip:  0.27 kB
+dist/assets/audit.worker-CvfEOGSm.js  107.09 kB
+dist/assets/index-DWlRpKQ2.css          7.78 kB │ gzip:  2.28 kB
+dist/assets/index-pQ1rFtUh.js         299.05 kB │ gzip: 97.14 kB
+✓ built in 2.83s
+$ npm run verify:fixtures
+exit=0
+PASS types.ts LIMITS maxFileBytes 25 MiB
+PASS types.ts DEFAULT_AUDIT_CONFIG priceTolerancePct 8
+PASS types.ts DEFAULT_AUDIT_CONFIG volumeSupportTolerancePct 45
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionPriceTolerancePct 0.1
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionVolumeTolerancePct 0.5
+verify:fixtures OK (all checks passed)
+$ npm run test:e2e
+exit=0
+  ✓  15 tests/privacy/perf.spec.ts:99:1 › perf: 50,000 daily rows audit within 5s (4.6s)
+  ✓  16 tests/privacy/perf.spec.ts:113:1 › perf: 250,000 intraday rows audit within 8s (16.9s)
+  ✓  17 tests/privacy/storage.spec.ts:17:1 › privacy: audit leaves browser storage empty (1.2s)
+  ✓  18 tests/privacy/storage.spec.ts:56:1 › privacy: no storage/telemetry literals in src or dist (225ms)
+
+  18 passed (50.8s)
+$ node scripts/verify-privacy.mjs
+exit=0
+PASS no 'XMLHttpRequest' in src/, index.html, dist/ (27 files scanned)
+PASS no 'WebSocket' in src/, index.html, dist/ (27 files scanned)
+PASS no 'EventSource' in src/, index.html, dist/ (27 files scanned)
+PASS no 'document.cookie' in src/, index.html, dist/ (27 files scanned)
+PASS no 'caches' in src/, index.html, dist/ (27 files scanned)
+verify-privacy OK (no storage/telemetry literals)

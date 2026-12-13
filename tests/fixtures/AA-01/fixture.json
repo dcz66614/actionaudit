@@ -1,0 +1,16 @@
+{
+  "id": "AA-01",
+  "title": "Clean 2:1 split, unadjusted basis",
+  "config": {
+    "priceBasis": "UNADJUSTED",
+    "volumeBasis": "UNADJUSTED",
+    "adjCloseSemantics": "TOTAL_RETURN_ADJUSTED",
+    "dividendsFieldSemantics": "ORDINARY_ONLY",
+    "priceTolerancePct": 8,
+    "volumeSupportTolerancePct": 45,
+    "sessionPriceTolerancePct": 0.1,
+    "sessionVolumeTolerancePct": 0.5
+  },
+  "expectedStatus": "CONSISTENT",
+  "derivation": "r = 2/1 = 2. Price factor 1/r = 0.5; volume factor r = 2. Pre-median close 100 -> expected post close 100/2 = 50 (observed 50). Pre-median volume 1000000 -> expected 2000000 (observed 2000000). Price ratio 100/50 = 2, volume ratio 2000000/1000000 = 2. Explicit split record present, UNADJUSTED basis declared -> CONSISTENT."
+}

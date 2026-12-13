@@ -1,0 +1,42 @@
+{
+  "fixture": "AA-07",
+  "splits": [],
+  "cumulativePriceFactor": "1",
+  "cumulativeVolumeFactor": "1",
+  "cumulativeBySymbol": {},
+  "splitWindow": null,
+  "splitWindows": [],
+  "jump": null,
+  "distributions": [],
+  "sessions": [
+    {
+      "symbol": "SYNTH",
+      "sessionDate": "2026-03-10",
+      "regularOnly": {
+        "open": "100",
+        "high": "103",
+        "low": "99",
+        "close": "102",
+        "volume": "150000"
+      },
+      "allSessions": {
+        "open": "98",
+        "high": "105",
+        "low": "97",
+        "close": "104",
+        "volume": "180000"
+      },
+      "unknownBarCount": 0,
+      "sessionVerifiable": true,
+      "daily": {
+        "open": "100",
+        "high": "103",
+        "low": "99",
+        "close": "102",
+        "volume": "150000"
+      },
+      "regularMatchesDaily": true,
+      "allMatchesDaily": false
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-r14[39m
+
+ [31m❯[39m evidence/review/repro-r14-coordinator.test.ts [2m([22m[2m12 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 203[2mms[22m[39m
+   [32m✓[39m R14 B-01 boundary and config-follow [2m(4)[22m
+     [32m✓[39m R1: leg 1.83 (8.5% residual, just outside) is neutral; window ratio 2 still gates[32m 39[2mms[22m[39m
+     [32m✓[39m R2: leg 2.16 (exactly 8%) split-like; leg 2.17 (8.5%) neutral[32m 32[2mms[22m[39m
+     [32m✓[39m R3: tolerance 4% makes leg 1.9 (5% residual) neutral — criterion follows config downward[32m 11[2mms[22m[39m
+     [32m✓[39m R4: tolerance 31% — log-distance veto keeps leg 1.4 neutral (30% residual passes tolerance, closer to no-jump) while leg 2.857 qualifies[32m 10[2mms[22m[39m
+   [32m✓[39m R14 B-02 window range identity [2m(3)[22m
+     [32m✓[39m R5: record path window dates equal the actual median row set (6 pre rows, window 5)[32m 6[2mms[22m[39m
+     [32m✓[39m R6: check path with zero post median — ratio unavailable but window dates are the real row set[32m 1[2mms[22m[39m
+     [32m✓[39m R7: check path with no post rows — no window range, no undefined text[32m 1[2mms[22m[39m
+   [32m✓[39m R14 B-03 mixed cluster [2m(1)[22m
+     [32m✓[39m R8: mixed cluster — hypothesis text keeps per-leg labels; evidence sentence neutral[32m 11[2mms[22m[39m
+   [32m✓[39m R14 determinism and conservatism [2m(2)[22m
+     [32m✓[39m R9: double-run byte-identical on mixed-cluster + record + check shapes[32m 52[2mms[22m[39m
+     [32m✓[39m R10: no CONFIRMED conclusions across probe shapes[32m 8[2mms[22m[39m
+   [31m❯[39m R14 A-01 adjacent wording [2m(2)[22m
+[31m     [31m×[31m R11: anchors five rows apart with flat rows between — explanation must not call them adjacent jumps[39m[32m 20[2mms[22m[39m
+     [32m✓[39m R12 (control): consecutive-day anchors — adjacent wording is accurate[32m 7[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r14-coordinator.test.ts[2m > [22mR14 A-01 adjacent wording[2m > [22mR11: anchors five rows apart with flat rows between — explanation must not call them adjacent jumps
+[31m[1mAssertionError[22m: expected 'Single-day close ratio into 2026-03-1…' not to contain 'adjacent split-like jumps'[39m
+
+Expected: [32m"adjacent split-like jumps"[39m
+Received: [31m"Single-day close ratio into 2026-03-10; adjacent split-like jumps within one window are reported as one hypothesis (combined window ratio above)."[39m
+
+[36m [2m❯[22m evidence/review/repro-r14-coordinator.test.ts:[2m258:33[22m[39m
+    [90m256|[39m     [34mexpect[39m(legEvidence[33m.[39mlength)[33m.[39m[34mtoBe[39m([34m2[39m)[33m;[39m
+    [90m257|[39m     [35mfor[39m ([35mconst[39m e [35mof[39m legEvidence) {
+    [90m258|[39m       [34mexpect[39m(e[33m.[39mexplanation)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'adjacent split-like jumps'[39m)[33m;[39m
+    [90m   |[39m                                 [31m^[39m
+    [90m259|[39m     }
+    [90m260|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m11 passed[39m[22m[90m (12)[39m
+[2m   Start at [22m 10:31:53
+[2m   Duration [22m 721ms[2m (tests 54%, transform 31%, import 14%, worker 2%)[22m
+

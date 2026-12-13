@@ -1,0 +1,145 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/p048-establishment-r11[39m
+
+ [31m❯[39m evidence/review/repro-r11-coordinator.test.ts [2m([22m[2m19 tests[22m[2m | [22m[31m7 failed[39m[2m)[22m[32m 217[2mms[22m[39m
+   [31m❯[39m R11 coordinator probes: candidate defects (failure = defect reproduced) [2m(7)[22m
+[31m     [31m×[31m D-cand-1 ACTION_RECORD does not claim the first trading day is unprovable when a surviving row sits on the ex-date[39m[32m 36[2mms[22m[39m
+[31m     [31m×[31m D-cand-2 zero pre-median: hypothesis text and missingEvidence do not contradict on computability[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m D-cand-3 (Astra D-02) merged hypothesis does not date the combined ratio to the first leg[39m[32m 16[2mms[22m[39m
+[31m     [31m×[31m D-cand-4 (Astra D-03) pre-only expected median presentation discloses the basis assumption[39m[32m 11[2mms[22m[39m
+[31m     [31m×[31m D-cand-5 (Astra D-04) ordinary conflict reason does not name a zero-amount row[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m D-cand-6 (Astra D-05) recorded hypothesis does not call a gap-spanning ratio single-day[39m[32m 31[2mms[22m[39m
+[31m     [31m×[31m D-cand-7 (Astra D-06) mixed merged gap explanation mentions possible rows too[39m[32m 11[2mms[22m[39m
+   [32m✓[39m R11 coordinator probes: controls (must pass) [2m(12)[22m
+     [32m✓[39m C1 E-01 definite+possible gap mix: falls/fall and may-fall clauses with row identities[32m 9[2mms[22m[39m
+     [32m✓[39m C2 E-01 dropped price row before the ex-date does not trigger gap wording[32m 4[2mms[22m[39m
+     [32m✓[39m C3 E-02 three-event cluster: both outer findings name the middle unknown sibling[32m 6[2mms[22m[39m
+     [32m✓[39m C4 E-02 sibling unknown row dropped (bad amount): completeness fallback stays suppressed[32m 5[2mms[22m[39m
+     [32m✓[39m C5 E-03 joint all-undeclared with one presenting event discloses the assumption[32m 1[2mms[22m[39m
+     [32m✓[39m C6 E-03 joint with zero prevClose presents no D and needs no assumption disclosure[32m 1[2mms[22m[39m
+     [32m✓[39m C7 E-04 conflict naming covers endpoint price rows and amount rows; zero row not named[32m 1[2mms[22m[39m
+     [32m✓[39m C8 E-05 two undeclared rows listed singly after the declared subtotal[32m 0[2mms[22m[39m
+     [32m✓[39m C9 E-06 zero post-median symmetry and declared-currency zero pre-median[32m 1[2mms[22m[39m
+     [32m✓[39m C10 E-07 merged second-anchor gap reworded; no-gap anchor keeps single-day wording[32m 58[2mms[22m[39m
+     [32m✓[39m C11 determinism: gap scenario serializes byte-identically across two runs[32m 7[2mms[22m[39m
+     [32m✓[39m C12 E-06 all-undeclared zero pre-median carries the assumption disclosure[32m 1[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 7 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r11-coordinator.test.ts[2m > [22mR11 coordinator probes: candidate defects (failure = defect reproduced)[2m > [22mD-cand-1 ACTION_RECORD does not claim the first trading day is unprovable when a surviving row sits on the ex-date
+[31m[1mAssertionError[22m: expected 'The corporate action record declares …' not to contain 'cannot be proven'[39m
+
+Expected: [32m"cannot be proven"[39m
+Received: [31m"The corporate action record declares a stock_split ex-date 2026-03-10. The first surviving usable price row on or after the ex-date is 2026-03-10. Dropped price data with unknown attribution (prices:prices.csv:9) may fall between the ex-date and that row, so the first trading day in the supplied price data cannot be proven from the surviving rows."[39m
+
+[36m [2m❯[22m evidence/review/repro-r11-coordinator.test.ts:[2m98:36[22m[39m
+    [90m 96|[39m     [90m// A surviving price row exists on the ex-date itself, so the first[39m
+    [90m 97|[39m     [90m// trading day on/after the ex-date IS provable (= ex-date).[39m
+    [90m 98|[39m     [34mexpect[39m(record[33m.[39mexplanation)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'cannot be proven'[39m)[33m;[39m
+    [90m   |[39m                                    [31m^[39m
+    [90m 99|[39m   })[33m;[39m
+    [90m100|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r11-coordinator.test.ts[2m > [22mR11 coordinator probes: candidate defects (failure = defect reproduced)[2m > [22mD-cand-2 zero pre-median: hypothesis text and missingEvidence do not contradict on computability
+[31m[1mAssertionError[22m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m evidence/review/repro-r11-coordinator.test.ts:[2m120:47[22m[39m
+    [90m118|[39m     const presentsRatio = /window-median close ratio is/.test(finding.…
+    [90m119|[39m     const saysUncomputable = /prevents computing the price ratio/.test…
+    [90m120|[39m     [34mexpect[39m(presentsRatio [33m&&[39m saysUncomputable)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+    [90m   |[39m                                               [31m^[39m
+    [90m121|[39m   })[33m;[39m
+    [90m122|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r11-coordinator.test.ts[2m > [22mR11 coordinator probes: candidate defects (failure = defect reproduced)[2m > [22mD-cand-3 (Astra D-02) merged hypothesis does not date the combined ratio to the first leg
+[31m[1mAssertionError[22m: expected 'X close moved by a split-like ratio o…' not to contain 'ratio of 4 on 2026-03-11'[39m
+
+Expected: [32m"ratio of 4 on 2026-03-11"[39m
+Received: [31m"X close moved by a split-like ratio of 4 on 2026-03-11 (candidate 4:1, window-median volume ratio 4) with no split action record."[39m
+
+[36m [2m❯[22m evidence/review/repro-r11-coordinator.test.ts:[2m137:36[22m[39m
+    [90m135|[39m     // On 2026-03-11 the close moved 100 -> 50 (ratio 2); the ratio-4 …
+    [90m136|[39m     // completed on 2026-03-12. The hypothesis must not date ratio 4 t…
+    [90m137|[39m     expect(finding.hypothesis).not.toContain('ratio of 4 on 2026-03-11…
+    [90m   |[39m                                    [31m^[39m
+    [90m138|[39m   })[33m;[39m
+    [90m139|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r11-coordinator.test.ts[2m > [22mR11 coordinator probes: candidate defects (failure = defect reproduced)[2m > [22mD-cand-4 (Astra D-03) pre-only expected median presentation discloses the basis assumption
+[31m[1mAssertionError[22m: expected 'Session labels are taken as given in …' to contain 'assumes a common currency basis'[39m
+
+Expected: [32m"assumes a common currency basis"[39m
+Received: [31m"Session labels are taken as given in the input and are never inferred. Split windows use a 5-trading-day median heuristic; volume is weak corroboration only and can never confirm a split. Distribution multiplier matching uses a fixed 0.1% relative tolerance. Vendor basis declarations (price basis, volume basis, Adj Close semantics, and Dividends field semantics) are trusted as declared and are not independently verified. No external data is fetched; the audit uses only the supplied files. Raw input data is not modified; the report only describes the supplied rows."[39m
+
+[36m [2m❯[22m evidence/review/repro-r11-coordinator.test.ts:[2m151:42[22m[39m
+    [90m149|[39m     [35mconst[39m finding [33m=[39m [34msplitFinding[39m(report)[33m;[39m
+    [90m150|[39m     expect(finding.hypothesis).toContain('expected post-split median c…
+    [90m151|[39m     [34mexpect[39m(report[33m.[39mlimitations[33m.[39m[34mjoin[39m([32m' '[39m))[33m.[39m[34mtoContain[39m([33mASSUMPTION[39m)[33m;[39m
+    [90m   |[39m                                          [31m^[39m
+    [90m152|[39m   })[33m;[39m
+    [90m153|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r11-coordinator.test.ts[2m > [22mR11 coordinator probes: candidate defects (failure = defect reproduced)[2m > [22mD-cand-5 (Astra D-04) ordinary conflict reason does not name a zero-amount row
+[31m[1mAssertionError[22m: expected 'X distribution ex-date 2026-03-10: ob…' not to contain '(GBP)'[39m
+
+Expected: [32m"(GBP)"[39m
+Received: [31m"X distribution ex-date 2026-03-10: observed Adj Close multiplier 1 (ordinary not computable (conflicting currencies: actions:actions.csv:2 (EUR), actions:actions.csv:3 (USD), actions:actions.csv:4 (GBP)), capital gain 0)."[39m
+
+[36m [2m❯[22m evidence/review/repro-r11-coordinator.test.ts:[2m165:36[22m[39m
+    [90m163|[39m     [35mconst[39m finding [33m=[39m [34mdistFinding[39m(report)[33m;[39m
+    [90m164|[39m     [34mexpect[39m(finding[33m.[39mhypothesis)[33m.[39m[34mtoContain[39m([32m'conflicting currencies:'[39m)[33m;[39m
+    [90m165|[39m     [34mexpect[39m(finding[33m.[39mhypothesis)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'(GBP)'[39m)[33m;[39m
+    [90m   |[39m                                    [31m^[39m
+    [90m166|[39m   })[33m;[39m
+    [90m167|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r11-coordinator.test.ts[2m > [22mR11 coordinator probes: candidate defects (failure = defect reproduced)[2m > [22mD-cand-6 (Astra D-05) recorded hypothesis does not call a gap-spanning ratio single-day
+[31m[1mAssertionError[22m: expected 'X declares a 4:1 split ex-date 2026-0…' not to contain 'single-day ratio'[39m
+
+Expected: [32m"single-day ratio"[39m
+Received: [31m"[7mX declares a 4:1 split ex-date 2026-03-10, first observed in the surviving price rows on trading day 2026-03-11; dropped price data dated 2026-03-10 (prices:prices.csv:5) falls between the ex-date and that row; the window-median close ratio is 4 ([27msingle-day ratio[7m 4).[27m"[39m
+
+[36m [2m❯[22m evidence/review/repro-r11-coordinator.test.ts:[2m180:36[22m[39m
+    [90m178|[39m     [35mconst[39m finding [33m=[39m [34msplitFinding[39m(report)[33m;[39m
+    [90m179|[39m     expect(finding.hypothesis).toContain('first observed in the surviv…
+    [90m180|[39m     [34mexpect[39m(finding[33m.[39mhypothesis)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'single-day ratio'[39m)[33m;[39m
+    [90m   |[39m                                    [31m^[39m
+    [90m181|[39m   })[33m;[39m
+    [90m182|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m evidence/review/repro-r11-coordinator.test.ts[2m > [22mR11 coordinator probes: candidate defects (failure = defect reproduced)[2m > [22mD-cand-7 (Astra D-06) mixed merged gap explanation mentions possible rows too
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'explanation')[39m
+[36m [2m❯[22m evidence/review/repro-r11-coordinator.test.ts:[2m199:18[22m[39m
+    [90m197|[39m       (e) [33m=>[39m e[33m.[39mformulaId [33m===[39m [32m'SPLIT.HYPOTHESIS.SINGLE_DAY_RATIO'[39m[33m,[39m
+    [90m198|[39m     )[33m![39m[33m;[39m
+    [90m199|[39m     expect(ratio.explanation).toContain('spanning dropped price data d…
+    [90m   |[39m                  [31m^[39m
+    [90m200|[39m     [34mexpect[39m(ratio[33m.[39mexplanation)[33m.[39m[34mtoContain[39m([32m'may fall'[39m)[33m;[39m
+    [90m201|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m7 failed[39m[22m[2m | [22m[1m[32m12 passed[39m[22m[90m (19)[39m
+[2m   Start at [22m 09:18:15
+[2m   Duration [22m 1.94s[2m (transform 74%, tests 16%, import 7%, worker 4%)[22m
+

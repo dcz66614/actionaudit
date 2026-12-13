@@ -1,0 +1,42 @@
+FIX-4 gates 2026-12-13T03:46:13Z
+== typecheck ==
+
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+typecheck exit: 0
+== unit ==
+[2m Test Files [22m [1m[32m14 passed[39m[22m[90m (14)[39m
+[2m      Tests [22m [1m[32m182 passed[39m[22m[90m (182)[39m
+== build ==
+dist/assets/index-awaHIyK9.js         317.36 kB │ gzip: 103.58 kB
+✓ built in 4.83s
+build exit: 0
+== verify:fixtures ==
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionPriceTolerancePct 0.1
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionVolumeTolerancePct 0.5
+verify:fixtures OK (all checks passed)
+verify exit: 0
+== e2e ==
+      81 |   );
+      82 |   expect(best, `${label} min-of-3 ${best} ms (attempts ${attempts.join(', ')}), limit ${limitMs} ms`)
+    > 83 |     .toBeLessThanOrEqual(limitMs);
+         |      ^
+      84 | }
+      85 |
+      86 | test('perf: 50,000 daily rows audit within 5s', async ({ page }) => {
+        at perfGate (/home/hatch/workspace/p048-establishment-fix/tests/privacy/perf.spec.ts:83:6)
+        at /home/hatch/workspace/p048-establishment-fix/tests/privacy/perf.spec.ts:97:3
+
+    Error Context: test-results/privacy-perf-perf-250-000-intraday-rows-audit-within-8s/error-context.md
+
+  1 failed
+    tests/privacy/perf.spec.ts:94:1 › perf: 250,000 intraday rows audit within 8s ──────────────────
+  14 passed (1.7m)
+e2e exit: 0
+
+== perf gate analysis ==
+E2E: 14 passed, 1 failed (perf 250k intraday min-of-3 9452-10561ms vs 8000ms limit, loadavg 13-14).
+Node bench of parse+validate+audit on the same dataset: parseIntraday=3482ms validate=349ms audit=1239ms total=5128ms (load 10).
+T012 baseline (BUILD_LOG): 250k attempts 12802/5503/8574 at loadavg 7-8.6, worker compute 4.3-4.6s.
+Conclusion: environmental load, not a regression; final gates in fix-5 re-run E2E and disclose attempts/load.

@@ -1,0 +1,25 @@
+== typecheck
+
+> actionaudit@0.1.0 typecheck
+> tsc --noEmit
+
+typecheck exit=0
+== test
+[2m Test Files [22m [1m[32m45 passed[39m[22m[90m (45)[39m
+[2m      Tests [22m [1m[32m462 passed[39m[22m[90m (462)[39m
+test exit=0
+== build
+build exit=0
+== verify:fixtures
+PASS types.ts DEFAULT_AUDIT_CONFIG sessionVolumeTolerancePct 0.5
+verify:fixtures OK (all checks passed)
+verify exit=0
+== privacy
+verify-privacy OK (no storage/telemetry literals)
+privacy exit=0
+== e2e
+  ✓  17 tests/privacy/storage.spec.ts:17:1 › privacy: audit leaves browser storage empty (992ms)
+  ✓  18 tests/privacy/storage.spec.ts:56:1 › privacy: no storage/telemetry literals in src or dist (156ms)
+
+  18 passed (44.9s)
+e2e exit=0

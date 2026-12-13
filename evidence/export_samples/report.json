@@ -1,0 +1,164 @@
+{
+  "schema_version": "actionaudit.report/v1",
+  "app_version": "0.1.0",
+  "created_at": "2026-12-13T02:00:00.000Z",
+  "input_manifest": [
+    {
+      "role": "prices",
+      "file_name": "prices.csv",
+      "sha256": "7a50440526feca4d07aa26d41950b384cd10b98991230a1427df7b900ae0abd3",
+      "bytes": 264,
+      "rows": 4
+    },
+    {
+      "role": "actions",
+      "file_name": "actions.csv",
+      "sha256": "5fffb9de03d59a6de002d52f8c06d66fcc5d3ae04f503cc834459bded7d461d0",
+      "bytes": 211,
+      "rows": 2
+    }
+  ],
+  "config": {
+    "price_basis": "UNADJUSTED",
+    "volume_basis": "UNADJUSTED",
+    "adj_close_semantics": "TOTAL_RETURN_ADJUSTED",
+    "dividends_field_semantics": "UNKNOWN",
+    "price_tolerance_pct": 8,
+    "volume_support_tolerance_pct": 45,
+    "session_price_tolerance_pct": 0.1,
+    "session_volume_tolerance_pct": 0.5
+  },
+  "summary": {
+    "consistent": 0,
+    "suspected_anomaly": 0,
+    "confirmed_inconsistency": 0,
+    "indeterminate": 1
+  },
+  "findings": [
+    {
+      "id": "F-0001",
+      "category": "DISTRIBUTION",
+      "status": "INDETERMINATE",
+      "severity": "LOW",
+      "symbol": "SYNTH",
+      "event_date": "2026-06-15",
+      "hypothesis": "SYNTH distribution ex-date 2026-06-15: observed Adj Close multiplier 0.958, total-distribution expectation 0.958 (ordinary 1.2, capital gain 3). Matching interpretations: TOTAL, UNKNOWN_COUNTED. The Dividends field semantics are undeclared, so the matching interpretation cannot be selected as the verdict.",
+      "supporting_evidence": [
+        {
+          "formula_id": "DIST.ACTION_RECORD",
+          "observed": "cashDividend=1.2, ordinary=1.2, capitalGain=3, returnOfCapital=0, unknown=0",
+          "row_refs": [
+            {
+              "file": "actions.csv",
+              "row": 2
+            },
+            {
+              "file": "actions.csv",
+              "row": 3
+            }
+          ],
+          "explanation": "Cash distribution records declare distributions on 2026-06-15; same-day records are merged."
+        },
+        {
+          "formula_id": "DIST.ADJ_FACTOR",
+          "observed": "0.958",
+          "row_refs": [
+            {
+              "file": "prices.csv",
+              "row": 3
+            },
+            {
+              "file": "prices.csv",
+              "row": 4
+            }
+          ],
+          "explanation": "F_prev = AdjClose/Close = 0.958 and F_ex = 1, so m_observed = F_prev/F_ex."
+        },
+        {
+          "formula_id": "DIST.MULTIPLIER_MATCH",
+          "observed": "0.958",
+          "expected": "0.958",
+          "row_refs": [
+            {
+              "file": "prices.csv",
+              "row": 3
+            },
+            {
+              "file": "prices.csv",
+              "row": 4
+            }
+          ],
+          "explanation": "The observed multiplier matches the ordinary dividends plus capital-gain distributions counted once interpretation (1 - D/P_prev with D = 4.2)."
+        },
+        {
+          "formula_id": "DIST.MULTIPLIER_MATCH",
+          "observed": "0.958",
+          "expected": "0.958",
+          "row_refs": [
+            {
+              "file": "prices.csv",
+              "row": 3
+            },
+            {
+              "file": "prices.csv",
+              "row": 4
+            }
+          ],
+          "explanation": "The observed multiplier matches the ordinary, capital-gain, and unknown distributions counted once interpretation (1 - D/P_prev with D = 4.2)."
+        }
+      ],
+      "counter_evidence": [
+        {
+          "formula_id": "DIST.MULTIPLIER_MISMATCH",
+          "observed": "0.958",
+          "expected": "0.988",
+          "row_refs": [
+            {
+              "file": "prices.csv",
+              "row": 3
+            },
+            {
+              "file": "prices.csv",
+              "row": 4
+            }
+          ],
+          "explanation": "The observed multiplier does not match the ordinary cash dividends only interpretation (residual 0.03)."
+        },
+        {
+          "formula_id": "DIST.MULTIPLIER_MISMATCH",
+          "observed": "0.958",
+          "expected": "0.928",
+          "row_refs": [
+            {
+              "file": "prices.csv",
+              "row": 3
+            },
+            {
+              "file": "prices.csv",
+              "row": 4
+            }
+          ],
+          "explanation": "The observed multiplier does not match the capital-gain distributions counted twice interpretation (residual 0.03)."
+        }
+      ],
+      "alternatives": [
+        "The provider Adj Close semantics may differ from the declared semantics.",
+        "A distribution may be misclassified in the source records.",
+        "Close and Adj Close may come from different data vintages.",
+        "The ex-date may be misaligned with the price rows."
+      ],
+      "missing_evidence": [
+        "The Dividends field semantics are undeclared."
+      ]
+    }
+  ],
+  "limitations": [
+    "Session labels are taken as given in the input and are never inferred.",
+    "Split windows use a 5-trading-day median heuristic; volume is weak corroboration only and can never confirm a split.",
+    "Distribution multiplier matching uses a fixed 0.1% relative tolerance.",
+    "Vendor basis declarations (price basis, volume basis, Adj Close semantics, and Dividends field semantics) are trusted as declared and are not independently verified.",
+    "No external data is fetched; the audit uses only the supplied files.",
+    "Raw input data is not modified; the report only describes the supplied rows."
+  ],
+  "raw_data_modified": false
+}

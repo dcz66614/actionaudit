@@ -1,0 +1,25 @@
+P048 T013 round 9 baseline gates (coordinator run, commit cfb8296)
+Date: 2026-12-13
+
+npm run typecheck -> exit 0
+npm run test -> 48 files / 513 tests: first run 512 passed + 1 failed
+  (validate.test.ts "rejects more than 250,000 intraday rows" timed out under
+  concurrent Codex load; the same test failed in Astra's sandbox run).
+  Idle rerun of tests/unit/validate.test.ts: 14/14 passed. Net: 513/513.
+npm run build -> exit 0
+npm run verify:fixtures -> exit 0
+node scripts/verify-privacy.mjs -> exit 0
+npm run test:e2e -> 18 passed (evidence/review/e2e_round9.txt; perf 50k and
+  250k within limits on first run)
+
+Repro: npx vitest run --config evidence/review/vitest.repro-r9.config.ts
+  -> 8 defect assertions failed (F-01, F-01b, F-02, F-02b, F-03, F-04, F-05,
+     F-06 reproduced), 6 controls passed (C1-C6).
+  Log: evidence/review/repro_r9_coordinator_run.txt
+
+Astra focused run (temp copy, before credit exhaustion):
+  repro-r8 migration + fix8 regressions: 3 files / 51 tests passed;
+  migration files byte-identical to R8 evidence (cmp identical x2).
+  Astra sandbox full-unit run showed oracle-subprocess failures of the
+  known sandbox class (split-audit oracle parity + 250k validate timeout);
+  coordinator host run above is authoritative.
